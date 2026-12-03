@@ -37,6 +37,14 @@ export const projects: Project[] = [
     image: screenshot('projekt-vpu-2026', 'Startseite der Online-Plattform VPU-Vorbereitung mit Testplatz-Foto und Erstgespräch-Knopf'),
   },
   {
+    title: 'Inventurklar',
+    text: 'Inventur-App für Produktions- und Lagerbetriebe: Etikett aufs Material kleben, mit dem Handy scannen, gezählte Menge eintragen. Die Bestandsliste zeigt, was da sein soll, was gezählt wurde und wo es abweicht. Listen kommen aus Excel und gehen als Excel-Datei mit Protokoll zurück ins Büro.',
+    branche: 'Handwerk, Produktion, Lager',
+    leistung: 'Web-App im Abo, Etikettendruck, Excel-Import und -Export',
+    website: { label: 'inventurklar.com', href: 'https://inventurklar.com' },
+    image: screenshot('projekt-inventurklar', 'Startseite der Inventur-App Inventurklar mit Beispiel einer Bestandsliste'),
+  },
+  {
     title: 'Alpine Ride',
     text: 'Website mit Fixpreis-Rechner und Online-Buchung für einen Tiroler Transferdienst: Strecke wählen, Preis sehen, in zwei Minuten buchen – dreisprachig in Deutsch, Englisch und Niederländisch.',
     branche: 'Tourismus, Transferdienst',
