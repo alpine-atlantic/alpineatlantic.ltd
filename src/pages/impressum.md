@@ -47,6 +47,12 @@ UID: CY60018021Q
 
 Die MJ Marketing LTD ist Ansprechpartnerin für Aufsichtsbehörden und betroffene Personen in der Europäischen Union bei Fragen zur Verarbeitung personenbezogener Daten.
 
+## Verbraucherstreitbeilegung
+
+Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+
+Ein Link zur EU-Plattform für Online-Streitbeilegung entfällt: Die Plattform wurde am 20. Juli 2025 eingestellt (Verordnung (EU) 2024/3228).
+
 ## Haftungshinweis
 
 Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.

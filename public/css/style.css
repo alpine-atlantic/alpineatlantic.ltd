@@ -1,24 +1,36 @@
 /* ==========================================================================
    Alpine Atlantic LLC – Stylesheet „Typenschild“ (Design-Handoff 21.10.2026)
-   Papier, Tinte, Platin. Ein Akzent (Oxidrot) nur auf Handlungsaufruf und Hover.
+   Seit 09.12.2026 in den Logofarben: Navy und Bronze. Kopf, Startbereich und Fuß dunkel,
+   der Rest auf Papier; der ganze Auftritt lässt sich in den Dunkelmodus umschalten.
    Hierarchie über Linienstärke: 1px Tinte = Hauptblock, Haarlinie = Unterblock.
    ========================================================================== */
 
 :root {
+  /* Logofarben */
+  --navy: #152637;
+  --bronze: #CFAD64;
+
   --papier: #FAF8F4;
   --papier-2: #F2EFE9;
-  --tinte: #1C1B19;
-  --tinte-2: #5A5751;
-  --platin: #DCD9D3;
-  --platin-2: #A9A59D;
+  --flaeche: #FFFFFF;          /* Karten, Formulare */
+  --tinte: #152637;
+  --tinte-2: #4E5A66;
+  --platin: #D5DCE3;           /* Schrift auf dunklen Flächen */
+  --platin-2: #A3B0BD;
   --linie: #D9D4CB;
-  --linie-dunkel: #3A3833;
-  --rand: #8F8A80;
+  --linie-dunkel: #2E4458;
+  --rand: #8A8F95;
   --unterstrich: #B8B2A7;
-  --akzent: #A8412A;
-  --akzent-hover: #8E3522;
+  --akzent: #7A5C26;           /* Bronze, dunkel genug für Schrift auf Papier */
+  --akzent-hover: #5F471C;
+  --knopf: var(--bronze);      /* Handlungsaufrufe in Logo-Bronze mit Navy-Schrift */
+  --knopf-hover: #BF9A4E;
+  --auf-knopf: var(--navy);
+  --nacht: var(--navy);        /* dunkle Bänder, Kopf- und Fußzeile */
+  --nacht-2: #0F1C29;
   --weiss: #FFFFFF;
   --whatsapp: #25D366;
+  --serif: Georgia, 'Times New Roman', serif;
 
   --sans: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
   --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
@@ -28,6 +40,24 @@
   --abschnitt: clamp(64px, 9vw, 120px);
   --kopf-inhalt: clamp(32px, 4vw, 56px);
 }
+
+/* Dunkle Bereiche (Kopfzeile, Startbereich) und Dunkelmodus: dieselben Regeln, andere Werte */
+.dunkel, html[data-theme="dark"] {
+  --papier: #152637;
+  --papier-2: #1B2F44;
+  --flaeche: #1B2F44;
+  --tinte: #F3F1EC;
+  --tinte-2: #AEB9C4;
+  --linie: #2E4458;
+  --rand: #71849A;
+  --unterstrich: #56697D;
+  --akzent: var(--bronze);
+  --akzent-hover: #DCC07F;
+  --nacht: #0F1C29;
+  --nacht-2: #0A1520;
+  color-scheme: dark;
+}
+.dunkel { background: var(--papier); color: var(--tinte); }
 
 /* ---------- Grundlagen ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -66,9 +96,9 @@ input::placeholder, textarea::placeholder { color: var(--rand); opacity: 1; }
 }
 
 /* ---------- Typografie ---------- */
-h1 { margin: 0; font: 500 clamp(36px, 5.4vw, 64px)/1.05 var(--sans); letter-spacing: -.02em; max-width: 14ch; }
+h1 { margin: 0; font: 400 clamp(38px, 5.6vw, 68px)/1.06 var(--serif); letter-spacing: -.01em; max-width: 14ch; }
 .h1-wide { max-width: 22ch; }
-h2 { margin: 0; font: 500 clamp(28px, 3.4vw, 40px)/1.1 var(--sans); letter-spacing: -.015em; max-width: 22ch; }
+h2 { margin: 0; font: 400 clamp(30px, 3.6vw, 44px)/1.12 var(--serif); letter-spacing: -.005em; max-width: 22ch; }
 h3 { margin: 0; font: 500 20px/1.3 var(--sans); letter-spacing: -.01em; }
 .lead { margin: 0; font: 400 clamp(18px, 1.8vw, 21px)/1.5 var(--sans); color: var(--tinte-2); max-width: 52ch; }
 .text { margin: 0; font: 400 17px/1.6 var(--sans); color: var(--tinte); max-width: 62ch; }
@@ -78,13 +108,13 @@ h3 { margin: 0; font: 500 20px/1.3 var(--sans); letter-spacing: -.01em; }
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 26px;
   border: 0; border-radius: 2px;
-  background: var(--akzent); color: var(--weiss);
-  font: 500 16px/1 var(--sans); text-decoration: none; white-space: nowrap;
+  background: var(--knopf); color: var(--auf-knopf);
+  font: 600 16px/1 var(--sans); text-decoration: none; white-space: nowrap;
   cursor: pointer; transition: background-color .15s, color .15s;
   gap: 10px;
 }
 .btn .ico { width: 18px; height: 18px; }
-.btn:hover { background: var(--akzent-hover); color: var(--weiss); }
+.btn:hover { background: var(--knopf-hover); color: var(--auf-knopf); }
 .btn-header { min-height: 44px; padding: 0 18px; font-size: 14px; gap: 8px; }
 .btn-header .ico { width: 16px; height: 16px; }
 .btn-outline {
@@ -112,7 +142,7 @@ a:hover .ico-go { transform: translateX(3px); }
 .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: -.15em; flex: none; }
 
 /* ---------- Infoleiste (nur Desktop) ---------- */
-.topbar { display: none; background: var(--tinte); color: var(--platin-2); font: 400 13px/1 var(--sans); }
+.topbar { display: none; background: var(--nacht-2); color: var(--platin-2); font: 400 13px/1 var(--sans); }
 .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: 36px; }
 .topbar-links { display: flex; align-items: center; gap: 24px; }
 .topbar-links > span, .topbar-links > a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -124,23 +154,35 @@ a:hover .ico-go { transform: translateX(3px); }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(250, 248, 244, .9);
+  background: rgba(21, 38, 55, .94);
   -webkit-backdrop-filter: saturate(140%) blur(10px); backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--linie);
   transition: box-shadow .2s;
 }
-.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(28, 27, 25, .08); }
+.site-header.is-scrolled { box-shadow: 0 6px 24px rgba(5, 12, 20, .35); }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   height: clamp(60px, 8vw, 68px);
 }
 .wordmark {
   display: inline-flex; align-items: center; gap: 10px;
-  font: 500 14px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--tinte); text-decoration: none; white-space: nowrap; padding: 10px 0;
+  font: 700 15px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--weiss); text-decoration: none; white-space: nowrap; padding: 8px 0;
 }
-.wordmark:hover { color: var(--akzent); }
-.wordmark-logo { width: 28px; height: 28px; border-radius: 3px; flex: none; }
+/* Wortmarke halb Weiß, halb Bronze wie im Logo */
+.wordmark .wm-a { color: var(--weiss); }
+.wordmark .wm-b { color: var(--bronze); }
+.wordmark .wm-c { color: var(--platin-2); font-size: .78em; letter-spacing: .1em; }
+.wordmark:hover .wm-a { color: var(--bronze); }
+.wordmark-logo { width: 44px; height: 33px; flex: none; }
+/* Handys: Wortmarke ohne „LLC“ und etwas kleiner, damit Umschalter, Termin und Menü daneben passen */
+@media (max-width: 420px) {
+  .wordmark .wm-c { display: none; }
+  .wordmark { font-size: 13px; letter-spacing: .04em; gap: 8px; }
+  .wordmark-logo { width: 34px; height: 26px; }
+  .header-inner { gap: 12px; }
+  .header-actions { gap: 6px; }
+}
 .nav { display: none; gap: 28px; }
 .nav a { font: 400 15px/1 var(--sans); color: var(--tinte); text-decoration: none; padding: 14px 0; }
 .nav a:hover, .nav a.is-active { color: var(--akzent); }
@@ -167,7 +209,8 @@ a:hover .ico-go { transform: translateX(3px); }
 }
 /* Sehr schmale Geräte (bis 360 px): Wortmarke kleiner, Knöpfe dürfen umbrechen */
 @media (max-width: 360px) {
-  .wordmark { font-size: 12px; letter-spacing: .1em; gap: 8px; }
+  .wordmark { font-size: 12px; letter-spacing: .02em; gap: 6px; }
+  .wordmark-logo { width: 30px; height: 23px; }
   .btn:not(.btn-header) { white-space: normal; text-align: center; line-height: 1.25; padding-top: 12px; padding-bottom: 12px; }
   /* lange deutsche Wörter (z. B. in Ablauf-Listen) trennen statt überlaufen */
   main { hyphens: auto; overflow-wrap: break-word; }
@@ -211,15 +254,18 @@ html.mnav-offen .wa-float { display: none; }
 .section-label { display: flex; justify-content: space-between; gap: 16px; }
 /* Bänder: setzen Abschnitte farblich ab und geben der langen Seite Rhythmus */
 .section.band { margin-top: var(--abschnitt); padding-bottom: var(--abschnitt); background: var(--papier-2); }
-.section.band-dark { background: var(--tinte); color: var(--platin); }
+.section.band-dark { background: var(--nacht); color: var(--platin); }
 .band-dark h2, .band-dark h3 { color: var(--weiss); }
-.band-dark .mono { color: var(--platin-2); }
+.band-dark .mono { color: var(--bronze); }
 .band + .section:not(.band) { padding-top: var(--abschnitt); }
 .band .entry, .band .branch { background: var(--papier); }
-.band .entry:hover, .band .branch:hover { background: var(--weiss); }
+.band .entry:hover, .band .branch:hover { background: var(--flaeche); }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(48px, 8vw, 112px); }
+.hero.dunkel { padding-bottom: clamp(48px, 6vw, 88px); }
+.hero.dunkel .mono { color: var(--bronze); }
+.hero.dunkel .promises li span:last-child { color: var(--tinte-2); }
 .hero-grid { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px); align-items: flex-end; }
 .hero-text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-top: 8px; }
@@ -269,11 +315,11 @@ html.mnav-offen .wa-float { display: none; }
 .service-num { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px/1 var(--mono); letter-spacing: .08em; color: var(--tinte-2); }
 .service-icon {
   display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
-  border: 1px solid var(--linie); border-radius: 2px; background: var(--weiss); color: var(--akzent);
+  border: 1px solid var(--linie); border-radius: 2px; background: var(--flaeche); color: var(--akzent);
   box-shadow: 0 1px 2px rgba(28, 27, 25, .05); transition: background-color .15s, color .15s, border-color .15s;
 }
 .service-icon .ico { width: 22px; height: 22px; }
-.service-row:hover .service-icon { background: var(--akzent); border-color: var(--akzent); color: var(--weiss); }
+.service-row:hover .service-icon { background: var(--knopf); border-color: var(--knopf); color: var(--auf-knopf); }
 .service-text { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .service-text h3 a { color: inherit; text-decoration: none; }
 .service-text h3 a:hover { color: var(--akzent); }
@@ -342,7 +388,7 @@ html.mnav-offen .wa-float { display: none; }
 .faq-hint p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
 .faq-hint-icon {
   display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
-  border: 1px solid var(--linie); border-radius: 2px; background: var(--weiss); color: var(--akzent);
+  border: 1px solid var(--linie); border-radius: 2px; background: var(--flaeche); color: var(--akzent);
 }
 .faq-hint-icon .ico { width: 24px; height: 24px; }
 .faq-hint-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
@@ -361,14 +407,14 @@ html.mnav-offen .wa-float { display: none; }
 }
 .contact-form {
   flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; position: relative; margin: 0;
-  padding: clamp(24px, 3vw, 40px); background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px;
+  padding: clamp(24px, 3vw, 40px); background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px;
   box-shadow: 0 10px 30px rgba(28, 27, 25, .05);
 }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; font: 500 14px/1.3 var(--sans); }
 .field input, .field textarea {
   width: 100%; height: 48px; padding: 0 14px;
-  border: 1px solid var(--rand); border-radius: 2px; background: var(--weiss);
+  border: 1px solid var(--rand); border-radius: 2px; background: var(--flaeche);
   color: var(--tinte); font: 400 16px/1 var(--sans); transition: border-color .15s;
 }
 .field textarea { height: auto; min-height: 140px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
@@ -379,7 +425,7 @@ html.mnav-offen .wa-float { display: none; }
 .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .form-actions { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-top: 4px; }
 .form-submit { min-width: 200px; }
-.form-submit[disabled] { background: var(--akzent-hover); cursor: progress; }
+.form-submit[disabled] { background: var(--knopf-hover); cursor: progress; }
 .form-status { display: none; margin: 0; padding: 14px 16px; border-left: 2px solid var(--tinte); background: var(--papier-2); font: 400 15px/1.5 var(--sans); color: var(--tinte); max-width: 56ch; }
 .form-status.ok, .form-status.err { display: block; }
 .form-status.err { border-left-color: var(--akzent); }
@@ -399,7 +445,7 @@ html.mnav-offen .wa-float { display: none; }
 .direct-item.rule { border-top: 1px solid var(--linie); padding-top: 24px; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--tinte); color: var(--platin); border-top: 3px solid var(--akzent); overflow: hidden; }
+.site-footer { background: var(--nacht); color: var(--platin); border-top: 3px solid var(--bronze); overflow: hidden; }
 .footer-inner { padding: clamp(56px, 7vw, 88px) var(--gutter) 88px; /* Platz für den schwebenden WhatsApp-Knopf */ display: flex; flex-direction: column; gap: clamp(40px, 5vw, 56px); }
 .footer-top { display: flex; flex-wrap: wrap; gap: 48px 64px; justify-content: space-between; }
 .footer-brand { flex: 1 1 300px; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
@@ -432,14 +478,14 @@ html.mnav-offen .wa-float { display: none; }
 .footer-top-link .ico { width: 14px; height: 14px; transition: transform .15s; }
 .footer-top-link:hover .ico { transform: translateY(-2px); }
 /* Großer Schriftzug als Abschluss – rein dekorativ, füllt per textLength genau die Breite */
-.footer-mark { display: block; width: 100%; height: auto; margin-top: clamp(8px, 2vw, 24px); fill: var(--linie-dunkel); font: 600 160px var(--sans); letter-spacing: -.03em; user-select: none; }
+.footer-mark { display: block; width: 100%; height: auto; margin-top: clamp(8px, 2vw, 24px); fill: #23384D; font: 600 160px var(--sans); letter-spacing: -.03em; user-select: none; }
 
 /* ---------- Schwebender WhatsApp-Knopf (Variante A: Pille) ---------- */
 .wa-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 20;
   display: inline-flex; align-items: center; gap: 10px;
   height: 48px; padding: 0 20px 0 16px; border-radius: 999px;
-  background: var(--tinte); color: var(--platin);
+  background: var(--nacht); color: var(--platin);
   font: 500 15px/1 var(--sans); text-decoration: none;
   box-shadow: 0 0 0 1px var(--tinte-2), 0 2px 12px rgba(28, 27, 25, .22);
 }
@@ -466,7 +512,7 @@ html.mnav-offen .wa-float { display: none; }
 
 .subbody { flex: 1 1 480px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 72px); }
 .block { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 88px; }
-.block h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; max-width: none; }
+.block h2 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.15; max-width: none; }
 .block h3 { margin-top: 8px; }
 .block p { margin: 0; font: 400 17px/1.6 var(--sans); color: var(--tinte); }
 .block p a { text-underline-offset: 3px; }
@@ -524,7 +570,7 @@ html.mnav-offen .wa-float { display: none; }
 .entry, .branch {
   display: flex; flex-direction: column; gap: 10px;
   padding: 24px 24px 22px; border: 1px solid var(--linie); border-top: 1px solid var(--tinte);
-  border-radius: 2px; background: var(--weiss); color: var(--tinte); text-decoration: none;
+  border-radius: 2px; background: var(--flaeche); color: var(--tinte); text-decoration: none;
   transition: border-color .15s, background-color .15s, transform .2s, box-shadow .2s;
 }
 .entry:hover, .branch:hover { border-color: var(--tinte); background: var(--papier-2); color: var(--tinte); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(28, 27, 25, .08); }
@@ -594,7 +640,7 @@ html.mnav-offen .wa-float { display: none; }
 
 /* ---------- Kundenstimmen (unter den Projekten) ---------- */
 .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 64px); }
-.testimonial { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 28px; background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px; }
+.testimonial { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 28px; background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px; }
 .testimonial blockquote { margin: 0; }
 .testimonial blockquote p { margin: 0; font: 400 17px/1.55 var(--sans); color: var(--tinte); }
 .testimonial blockquote p::before { content: "„"; } .testimonial blockquote p::after { content: "“"; }
@@ -617,7 +663,7 @@ html.mnav-offen .wa-float { display: none; }
 .termin-box { min-height: 420px; }
 .termin-consent {
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 560px;
-  padding: clamp(24px, 3vw, 40px); background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px;
+  padding: clamp(24px, 3vw, 40px); background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px;
 }
 .termin-consent h2 { font-size: clamp(22px, 2.4vw, 28px); }
 .termin-consent p { margin: 0; font: 400 15px/1.6 var(--sans); color: var(--tinte-2); }
@@ -626,3 +672,32 @@ html.mnav-offen .wa-float { display: none; }
 .calendly-inline-widget { min-width: 320px; height: 760px; border: 1px solid var(--linie); border-radius: 2px; overflow: hidden; }
 .calendly-inline-widget[hidden], .termin-consent[hidden] { display: none; }
 @media (max-width: 899px) { .termin-layout { grid-template-columns: minmax(0, 1fr); } .termin-info { order: 2; } }
+
+/* ---------- Umschalter Hell/Dunkel (Kopfzeile) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; width: 44px; padding: 0; border: 1px solid var(--linie); border-radius: 2px; flex: none;
+  background: transparent; color: var(--tinte); font: 500 14px/1 var(--sans); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--bronze); color: var(--bronze); }
+.theme-toggle .ico { width: 18px; height: 18px; }
+.theme-toggle .ico-sun, html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .ico-sun { display: inline-block; }
+.theme-toggle[hidden] { display: none; }
+/* Nur Symbol; die Beschriftung bleibt für Screenreader und als Tooltip (title) */
+.theme-toggle .theme-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* bis 360 px: die drei Kopf-Knöpfe etwas kleiner */
+@media (max-width: 360px) {
+  .site-header .btn-header, .site-header .theme-toggle, .site-header .mnav-toggle { width: 40px; height: 40px; min-height: 40px; }
+  .site-header .header-inner { gap: 8px; }
+  .site-header .header-actions { gap: 4px; }
+  .site-header .wordmark { letter-spacing: 0; }
+}
+
+/* Dunkelmodus: Kopfzeile hebt sich etwas ab, Bilder nicht grell */
+html[data-theme="dark"] .site-header { background: rgba(15, 28, 41, .94); }
+html[data-theme="dark"] .hero.dunkel { background: var(--papier); }
+html[data-theme="dark"] .section.band { background: var(--nacht); }
+
+/* Rubrikmarke über Rechtstexten (wie yutt.de) */
+.legal-kicker { display: inline-block; margin: 0 0 18px !important; padding: 6px 10px; border-radius: 2px; background: var(--papier-2); border: 1px solid var(--linie); color: var(--akzent) !important; }

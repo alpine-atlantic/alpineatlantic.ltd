@@ -7,6 +7,7 @@ import { site, ui, nav, header, serviceMenu } from '../data/site';
 import { branches } from '../data/branches';
 import { homeHref, telHref, mailHref, whatsappHref, nbsp } from '../lib/links';
 import Icon from './Icon.astro';
+import WordmarkInhalt from './WordmarkInhalt.astro';
 
 interface Props {
   /** Auf der Startseite zeigen Anker direkt auf die Abschnitte, sonst auf /#…. */
@@ -37,11 +38,11 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
   </div>
 </div>
 
-<header class="site-header">
+<header class="site-header dunkel">
   <div class="container header-inner">
     {onHome
-      ? <a href="#start" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkTop}`}><img src={`/assets/logo.svg?v=${site.assetVersion.icons}`} alt="" width="28" height="28" class="wordmark-logo">{site.brand}</a>
-      : <a href="/" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkHome}`}><img src={`/assets/logo.svg?v=${site.assetVersion.icons}`} alt="" width="28" height="28" class="wordmark-logo">{site.brand}</a>}
+      ? <a href="#start" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkTop}`}><WordmarkInhalt /></a>
+      : <a href="/" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkHome}`}><WordmarkInhalt /></a>}
 
     <nav class="nav" aria-label={ui.mainNav}>
       {nav.map((item) =>
@@ -72,6 +73,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="theme-toggle" hidden data-label-hell={ui.theme.light}><Icon name="moon" class="ico-moon" /><Icon name="sun" class="ico-sun" /><span class="theme-lbl">{ui.theme.dark}</span></button>
       <a href={site.terminPage} class="btn btn-header"><Icon name="calendar" /><span class="lbl-long">{ui.headerCta.long}</span><span class="lbl-short">{ui.headerCta.short}</span></a>
       <details class="mnav">
         <summary class="mnav-toggle"><Icon name="menu" class="ico-menu" /><Icon name="x-close" class="ico-close" /><span class="sr-only">{header.menuOpen}</span></summary>
@@ -115,5 +117,27 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
       if (e.key === 'Escape' && menue.open) { menue.open = false; menue.querySelector('summary').focus(); }
     });
     window.addEventListener('resize', function () { if (window.innerWidth >= 900 && menue.open) menue.open = false; });
+  })();
+  // Hell/Dunkel umschalten (Wahl bleibt in localStorage); ohne JavaScript bleibt der Knopf verborgen.
+  (function () {
+    var knopf = document.querySelector('.theme-toggle');
+    if (!knopf) return;
+    var root = document.documentElement;
+    var lbl = knopf.querySelector('.theme-lbl');
+    // Beschriftung nennt immer, was ein Klick bewirkt (daher kein aria-pressed)
+    var beschriften = function (dunkel) {
+      lbl.textContent = dunkel ? knopf.dataset.hell : knopf.dataset.dunkel;
+      knopf.title = lbl.textContent;
+    };
+    var setzen = function (dunkel) {
+      if (dunkel) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      beschriften(dunkel);
+      try { localStorage.setItem('farbmodus', dunkel ? 'dunkel' : 'hell'); } catch (e) {}
+    };
+    knopf.dataset.dunkel = lbl.textContent;
+    knopf.dataset.hell = knopf.getAttribute('data-label-hell');
+    knopf.hidden = false;
+    beschriften(root.getAttribute('data-theme') === 'dark');
+    knopf.addEventListener('click', function () { setzen(root.getAttribute('data-theme') !== 'dark'); });
   })();
 </script>

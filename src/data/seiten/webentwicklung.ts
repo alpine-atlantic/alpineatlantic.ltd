@@ -44,7 +44,9 @@ const seite: SubPage = {
             ],
             [
               { text: 'Online-Shops:', strong: true },
-              ' Verkaufen ohne Umwege – mit Zahlungsanbindung, Versandlogik und Auswertungen',
+              ' Verkaufen ohne Umwege – mit Zahlungsanbindung, Versandlogik und Auswertungen. Für ',
+              { text: 'Shopware', href: '/shopware' },
+              ' vom neuen Shop bis zum Umzug von Shopware 5',
             ],
             [
               { text: 'Individuelle CRM-Systeme:', strong: true },

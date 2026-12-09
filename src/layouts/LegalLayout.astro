@@ -3,11 +3,12 @@
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
-  frontmatter: { title: string; description: string; noindex?: boolean };
+  frontmatter: { title: string; description: string; noindex?: boolean; kicker?: string };
 }
 
 const { frontmatter: fm } = Astro.props;
 ---
 <BaseLayout title={fm.title} description={fm.description} noindex={fm.noindex} mainClass="legal" waFloat={false}>
+  {(fm.kicker ?? 'Rechtliches') && <p class="mono legal-kicker">{fm.kicker ?? 'Rechtliches'}</p>}
   <slot />
 </BaseLayout>

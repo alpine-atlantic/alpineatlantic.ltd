@@ -125,7 +125,11 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Linux-Server bei gängigen Anbietern – virtuelle Server und dedizierte Maschinen – mit nginx oder Apache, PHP, MySQL bzw. MariaDB und Node.js. Darauf typischerweise WooCommerce, Shopware oder WordPress sowie selbst entwickelte Anwendungen.',
+          text: [
+            'Linux-Server bei gängigen Anbietern – virtuelle Server und dedizierte Maschinen – mit nginx oder Apache, PHP, MySQL bzw. MariaDB und Node.js. Darauf typischerweise WooCommerce, ',
+            { text: 'Shopware', href: '/shopware' },
+            ' oder WordPress sowie selbst entwickelte Anwendungen.',
+          ],
         },
         {
           type: 'p',

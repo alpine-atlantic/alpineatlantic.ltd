@@ -4,6 +4,7 @@ import { allServices } from '../data/services';
 import { branches } from '../data/branches';
 import { homeHref, whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
 import Icon from './Icon.astro';
+import WordmarkInhalt from './WordmarkInhalt.astro';
 
 interface Props {
   onHome?: boolean;
@@ -37,7 +38,7 @@ const cur = (h: string) => (h === aktiv ? 'page' : undefined);
   <div class="container footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <span class="wordmark">{site.brand}</span>
+        <span class="wordmark"><WordmarkInhalt /></span>
         <p>{ui.footerBrandText}</p>
         <ul class="footer-contact">
           <li><Icon name="calendar" /><a href={site.terminPage}>{footer.calendlyLabel}</a></li>

@@ -125,4 +125,5 @@ export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'sche
 export const catalogExtra: { title: string; page: string }[] = [
   { title: 'SPS-Fehlersuche', page: '/sps-fehlersuche' },
   { title: 'Externer SPS-Programmierer', page: '/sps-programmierer' },
+  { title: 'Shopware-Entwicklung und Migration', page: '/shopware' },
 ];

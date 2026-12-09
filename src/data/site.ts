@@ -7,9 +7,9 @@ export const site = {
   url: 'https://alpineatlantic.ltd',
   lang: 'de',
   locale: 'de_DE',
-  themeColor: '#FAF8F4',
+  themeColor: '#152637',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '4', style: '45', icons: '2' },
+  assetVersion: { fonts: '4', style: '46', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   year: 2026,
 
@@ -41,7 +41,8 @@ export const site = {
     title: 'IT-Dienstleister für SPS, Software & KI | Alpine Atlantic',
     description:
       'IT-Dienstleister für Industrie und Mittelstand in AT, DE, CH: SPS-Programmierung, Software, KI-Automatisierung, Websites und Serverwartung zum Festpreis.',
-    ogImage: '/assets/og-alpine-atlantic.jpg',
+    /** Neuer Dateiname bei jeder Änderung – Facebook, LinkedIn und WhatsApp cachen Vorschaubilder lange */
+    ogImage: '/assets/og-alpine-atlantic-2026-12.jpg',
     ogImageAlt:
       'Alpine Atlantic – Steuerungstechnik und Software aus einer Hand, IT-Dienstleister für Österreich, Deutschland und die Schweiz',
     ogImageWidth: 1200,
@@ -54,9 +55,9 @@ export const site = {
 
   /** Angaben, die nur ins Schema.org-Markup gehen. */
   schema: {
-    logo: '/assets/logo.svg?v=2',
+    logo: '/assets/logo.svg?v=3',
     /** Rastergrafik fürs Organization-Logo (Google akzeptiert dort kein SVG) */
-    logoPng: '/assets/icon-512.png',
+    logoPng: '/assets/icon-512.png?v=3',
     image: '/assets/ambrosius-portrait-quadrat.jpg',
     description:
       'IT-Dienstleister für kleine und mittlere Betriebe: SPS-Programmierung, Software-Entwicklung, KI-Automatisierung, Website-, Shop- und App-Entwicklung, SEO, Engineering & Automotive-Software, 24h technischer Support.',
@@ -78,6 +79,8 @@ export const ui = {
   footerBrandText:
     'Software- und Engineering-Dienstleister für kleine und mittlere Betriebe in Österreich, Deutschland und der Schweiz.',
   waFloat: 'WhatsApp',
+  /** Umschalter in der Kopfzeile (wie yutt.de) */
+  theme: { dark: 'Dunkel darstellen', light: 'Hell darstellen' },
   waAria: `Per WhatsApp schreiben: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Gemeinsame Beschriftungen der Leistungs- und Branchenseiten */
@@ -125,6 +128,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
     links: [
       { label: 'KI-Automatisierung', href: '/ki-automatisierung', hint: 'Angebote, Rechnungen, Dokumente' },
       { label: 'Website, Shop, CRM & App', href: '/webentwicklung', hint: 'Zahlung nach Fertigstellung möglich' },
+      { label: 'Shopware', href: '/shopware', hint: 'Shopware 6, Umzug von Shopware 5, Plugins' },
       { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo', hint: 'Gefunden werden – auch in KI-Antworten' },
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },
       { label: 'Website-Check', href: '/website-check', hint: 'Kostenlos und unverbindlich' },

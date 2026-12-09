@@ -73,6 +73,7 @@ const v = site.assetVersion;
   <meta name="copyright" content={site.meta.copyright}>
   <meta name="facebook-domain-verification" content={site.facebookDomainVerification}>
   <meta name="theme-color" content={site.themeColor}>
+  <script is:inline>try{if(localStorage.getItem('farbmodus')==='dunkel')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={site.name}>
   <meta property="og:title" content={title}>
