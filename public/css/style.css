@@ -32,8 +32,9 @@
   --whatsapp: #25D366;
   --serif: Georgia, 'Times New Roman', serif;
 
-  --sans: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+  /* Schrift seit 09.12.2026 Inter (Untitled UI) – Farben, Rundungen und Komponenten-Optik in untitledui.css */
+  --sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --mono: var(--sans);
 
   --container: 1200px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -673,22 +674,10 @@ html.mnav-offen .wa-float { display: none; }
 .calendly-inline-widget[hidden], .termin-consent[hidden] { display: none; }
 @media (max-width: 899px) { .termin-layout { grid-template-columns: minmax(0, 1fr); } .termin-info { order: 2; } }
 
-/* ---------- Umschalter Hell/Dunkel (Kopfzeile) ---------- */
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 44px; width: 44px; padding: 0; border: 1px solid var(--linie); border-radius: 2px; flex: none;
-  background: transparent; color: var(--tinte); font: 500 14px/1 var(--sans); cursor: pointer;
-}
-.theme-toggle:hover { border-color: var(--bronze); color: var(--bronze); }
-.theme-toggle .ico { width: 18px; height: 18px; }
-.theme-toggle .ico-sun, html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
-html[data-theme="dark"] .theme-toggle .ico-sun { display: inline-block; }
-.theme-toggle[hidden] { display: none; }
-/* Nur Symbol; die Beschriftung bleibt für Screenreader und als Tooltip (title) */
-.theme-toggle .theme-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* bis 360 px: die drei Kopf-Knöpfe etwas kleiner */
+/* Umschalter Hell/Dunkel: siehe untitledui.css (Textknopf wie yutt.de) */
+/* bis 360 px: die Kopf-Knöpfe etwas kleiner */
 @media (max-width: 360px) {
-  .site-header .btn-header, .site-header .theme-toggle, .site-header .mnav-toggle { width: 40px; height: 40px; min-height: 40px; }
+  .site-header .btn-header, .site-header .mnav-toggle { width: 40px; height: 40px; min-height: 40px; }
   .site-header .header-inner { gap: 8px; }
   .site-header .header-actions { gap: 4px; }
   .site-header .wordmark { letter-spacing: 0; }

@@ -9,7 +9,7 @@ export const site = {
   locale: 'de_DE',
   themeColor: '#152637',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '4', style: '46', icons: '3' },
+  assetVersion: { fonts: '5', style: '47', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   year: 2026,
 
@@ -79,8 +79,8 @@ export const ui = {
   footerBrandText:
     'Software- und Engineering-Dienstleister für kleine und mittlere Betriebe in Österreich, Deutschland und der Schweiz.',
   waFloat: 'WhatsApp',
-  /** Umschalter in der Kopfzeile (wie yutt.de) */
-  theme: { dark: 'Dunkel darstellen', light: 'Hell darstellen' },
+  /** Umschalter Hell/Dunkel (wie yutt.de): sichtbar nur das Wort, der Zusatz ist für Screenreader */
+  theme: { dark: 'Dunkel', light: 'Hell', suffix: 'darstellen' },
   waAria: `Per WhatsApp schreiben: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Gemeinsame Beschriftungen der Leistungs- und Branchenseiten */

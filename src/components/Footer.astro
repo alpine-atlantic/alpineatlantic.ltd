@@ -5,6 +5,7 @@ import { branches } from '../data/branches';
 import { homeHref, whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
 import Icon from './Icon.astro';
 import WordmarkInhalt from './WordmarkInhalt.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   onHome?: boolean;
@@ -74,6 +75,7 @@ const cur = (h: string) => (h === aktiv ? 'page' : undefined);
       </div>
       <div class="footer-legal">
         {footer.legal.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+        <ThemeToggle class="theme-toggle-fuss" />
         <a href="#" class="footer-top-link">{footer.toTop}<Icon name="arrow-up" /></a>
       </div>
     </div>

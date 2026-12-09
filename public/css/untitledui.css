@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Untitled-UI-Schicht (09.12.2026, wie schadensboerse.at/.de): Inter, Untitled-Farbskalen,
+   Rundungen, Schatten und Komponenten-Optik. Wird nach style.css geladen und überschreibt nur
+   das Aussehen – Aufbau und Abstände bleiben in style.css. Markenfarbe ist die Logo-Bronze,
+   die Grautöne sind Untitleds „Gray modern“ (kühles Blaugrau, passt zum Navy des Logos).
+   Neue Komponenten-Optik hier ergänzen, nicht in style.css.
+   ========================================================================== */
+
+:root {
+  /* Untitled UI „Gray modern“ */
+  --uu-gray-25: #FCFCFD; --uu-gray-50: #F8FAFC; --uu-gray-100: #EEF2F6; --uu-gray-200: #E3E8EF;
+  --uu-gray-300: #CDD5DF; --uu-gray-400: #9AA4B2; --uu-gray-500: #697586; --uu-gray-600: #4B5565;
+  --uu-gray-700: #364152; --uu-gray-800: #202939; --uu-gray-900: #121926; --uu-gray-950: #0D121C;
+  /* Markenskala aus der Logo-Bronze #CFAD64 (= 400) */
+  --uu-brand-25: #FDFBF6; --uu-brand-50: #FAF5EA; --uu-brand-100: #F3E8CF; --uu-brand-200: #E9D6A9;
+  --uu-brand-300: #DDC284; --uu-brand-400: #CFAD64; --uu-brand-500: #BE974A; --uu-brand-600: #A07C37;
+  --uu-brand-700: #7A5C26; --uu-brand-800: #5F471C; --uu-brand-900: #463415;
+
+  --uu-shadow-xs: 0 1px 2px rgba(10, 13, 18, .05);
+  --uu-shadow-sm: 0 1px 3px rgba(10, 13, 18, .1), 0 1px 2px -1px rgba(10, 13, 18, .1);
+  --uu-shadow-md: 0 4px 6px -1px rgba(10, 13, 18, .1), 0 2px 4px -2px rgba(10, 13, 18, .06);
+  --uu-shadow-lg: 0 12px 16px -4px rgba(10, 13, 18, .08), 0 4px 6px -2px rgba(10, 13, 18, .03), 0 2px 2px -1px rgba(10, 13, 18, .04);
+  --uu-skeuo: inset 0 0 0 1px rgba(10, 13, 18, .18), inset 0 -2px 0 rgba(10, 13, 18, .05);
+  --uu-r-sm: 6px; --uu-r-md: 8px; --uu-r-lg: 10px; --uu-r-xl: 12px; --uu-r-2xl: 16px;
+
+  /* Schrift */
+  --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--sans);
+
+  /* Bedeutungen (hell) – dieselben Namen wie in style.css */
+  --papier: #FFFFFF;
+  --papier-2: var(--uu-gray-50);
+  --flaeche: #FFFFFF;
+  --tinte: var(--uu-gray-900);
+  --tinte-2: var(--uu-gray-600);
+  --tinte-3: var(--uu-gray-500);        /* Hinweise, Zähler, Pfadzeile */
+  --tinte-sek: var(--uu-gray-700);      /* Beschriftungen, Zweitknöpfe */
+  --linie: var(--uu-gray-200);
+  --rand: var(--uu-gray-300);
+  --rand-knopf: var(--uu-gray-300);
+  --unterstrich: var(--uu-gray-300);
+  --akzent: var(--uu-brand-700);
+  --akzent-hover: var(--uu-brand-800);
+  --knopf: var(--uu-brand-400);
+  --knopf-hover: var(--uu-brand-500);
+  --eyebrow: var(--uu-brand-700);
+  --marke-weich: var(--uu-brand-50);
+  --marke-weich-rand: var(--uu-brand-200);
+  --ring: rgba(207, 173, 100, .32);
+  --ok-bg: #ECFDF3; --ok-rand: #ABEFC6; --ok-text: #067647;
+  --err-bg: #FEF3F2; --err-rand: #FECDCA; --err-text: #B42318; --err-feld: #FDA29B;
+}
+
+/* Dunkle Bereiche (Kopfzeile, Startbereich) und Dunkelmodus */
+.dunkel, html[data-theme="dark"] {
+  --tinte-3: #8DA0B3;
+  --tinte-sek: #D5DCE3;
+  --rand-knopf: #3A5168;
+  --eyebrow: var(--uu-brand-300);
+  --marke-weich: rgba(207, 173, 100, .12);
+  --marke-weich-rand: rgba(207, 173, 100, .32);
+  --ring: rgba(207, 173, 100, .3);
+  --ok-bg: rgba(23, 178, 106, .12); --ok-rand: rgba(23, 178, 106, .4); --ok-text: #75E0A7;
+  --err-bg: rgba(240, 68, 56, .12); --err-rand: rgba(240, 68, 56, .4); --err-text: #FDA29B; --err-feld: #F97066;
+  --uu-shadow-xs: 0 1px 2px rgba(0, 0, 0, .25);
+  --uu-shadow-lg: 0 12px 16px -4px rgba(0, 0, 0, .35), 0 4px 6px -2px rgba(0, 0, 0, .2);
+}
+
+/* Farben gleiten beim Umschalten kurz über (wie yutt.de), sonst keine Dauer-Übergänge */
+@media (prefers-reduced-motion: no-preference) {
+  html.farbwechsel, html.farbwechsel *, html.farbwechsel *::before, html.farbwechsel *::after {
+    transition: background-color .25s, color .25s, border-color .25s, fill .25s !important;
+  }
+}
+
+/* ---------- Typografie ---------- */
+body { font-feature-settings: 'cv11', 'ss01'; }
+h1 { font: 600 clamp(36px, 5.2vw, 60px)/1.1 var(--sans); letter-spacing: -.02em; }
+h2 { font: 600 clamp(28px, 3.4vw, 36px)/1.22 var(--sans); letter-spacing: -.02em; }
+h3 { font-weight: 600; }
+.block h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.27; }
+.legal h1 { font-size: clamp(30px, 3.4vw, 36px); line-height: 1.22; }
+.legal h2 { font-weight: 600; }
+@media (max-width: 480px) { h1 { font-size: clamp(30px, 8.4vw, 36px); } }
+:focus-visible { outline: 2px solid var(--uu-brand-400); outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--tinte-3); }
+
+/* Kleine Überzeilen („Eyebrow“): halbfett, Markenfarbe – statt der früheren Mono-Versalien */
+.mono { font: 600 14px/1.43 var(--sans); letter-spacing: 0; text-transform: none; color: var(--eyebrow); }
+/* Neutrale Kleintexte: Bildunterschriften, Pfadzeile, Angaben, Kontaktwege */
+figcaption.mono, .pathline, .subfacts dt, .direct-item > .mono, .testimonial .mono, .contact-form .mono, .legal > p.mono:not(.legal-kicker) {
+  font-weight: 500; color: var(--tinte-3);
+}
+.pathline a { color: var(--tinte-2); }
+.section-label span + span { font-weight: 500; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
+.service-num { font: 500 14px/1 var(--sans); letter-spacing: 0; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
+.facts dt { font: 500 14px/1.6 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinte-3); }
+.footer-col .mono { font-weight: 600; color: var(--platin-2); }
+
+/* Startbereich: Überzeile als Untitled-Badge mit Punkt */
+.hero-text > .mono {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 10px; border-radius: 16px;
+  background: var(--marke-weich); border: 1px solid var(--marke-weich-rand);
+  font-weight: 500;
+}
+.hero-text > .mono::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--uu-brand-400); box-shadow: 0 0 0 3px rgba(207, 173, 100, .22); }
+.hero.dunkel .promises li .mono { color: var(--tinte); }
+
+/* Rubrikmarke über Rechtstexten: Badge */
+.legal-kicker {
+  display: inline-flex; padding: 2px 10px; border-radius: 16px;
+  background: var(--marke-weich); border: 1px solid var(--marke-weich-rand);
+  font: 500 14px/20px var(--sans);
+}
+
+/* ---------- Knöpfe ---------- */
+.btn {
+  min-height: 48px; padding: 12px 20px; border-radius: var(--uu-r-md);
+  font: 600 16px/24px var(--sans);
+  box-shadow: inset 0 0 0 1px rgba(10, 13, 18, .18), inset 0 0 0 2px rgba(255, 255, 255, .14), inset 0 -2px 0 rgba(10, 13, 18, .05), var(--uu-shadow-xs);
+  transition: background-color .1s linear, color .1s linear;
+}
+.btn-header { min-height: 40px; padding: 10px 14px; font-size: 14px; line-height: 20px; }
+@media (max-width: 479px) { .btn-header { width: 44px; min-height: 44px; padding: 0; } }
+.btn-outline {
+  background: var(--flaeche); color: var(--tinte-sek);
+  border: 1px solid var(--rand-knopf); box-shadow: var(--uu-skeuo), var(--uu-shadow-xs);
+}
+.btn-outline:hover { background: var(--papier-2); color: var(--tinte); }
+
+.textlink { font: 600 15px/20px var(--sans); color: var(--akzent); text-decoration: none; }
+.textlink:hover { color: var(--akzent-hover); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: currentColor; }
+.entry-more { font-weight: 600; color: var(--akzent); text-decoration: none; }
+.entry:hover .entry-more, .branch:hover .entry-more { text-decoration: underline; text-underline-offset: 4px; }
+.direct-item > a { font-weight: 600; color: var(--akzent); text-decoration: none; }
+.direct-item > a:hover { color: var(--akzent-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Kopfzeile ---------- */
+.nav { gap: 2px; align-items: center; }
+.nav > a, .nav-drop > a { font: 600 15px/20px var(--sans); color: var(--platin); padding: 8px 10px; border-radius: var(--uu-r-sm); white-space: nowrap; }
+@media (max-width: 1279px) { .nav > a, .nav-drop > a { padding: 8px 8px; } }
+.nav > a::after, .nav-drop > a::after { display: none; }
+.nav > a:hover, .nav-drop:hover > a, .nav-drop:focus-within > a { color: var(--weiss); background: rgba(255, 255, 255, .07); }
+.nav > a.is-active, .nav-drop > a.is-active { color: var(--bronze); }
+@media (max-width: 1099px) { .nav > a, .nav-drop > a { font-size: 14px; padding: 8px 7px; } }
+.nav-menu { border: 1px solid var(--linie); border-radius: var(--uu-r-xl); box-shadow: var(--uu-shadow-lg); padding: 8px; }
+.nav-menu-wide { padding: 12px; }
+.nav-menu a { border-radius: var(--uu-r-md); }
+.nav-label { font-weight: 600; }
+.nav-menu a.nav-all { border-radius: 0; font-weight: 600; color: var(--akzent); }
+.mnav-toggle { border-color: var(--rand-knopf); border-radius: var(--uu-r-md); }
+.mnav-group a { font-weight: 500; }
+
+/* ---------- Umschalter Hell/Dunkel (wie yutt.de: Textknopf mit halb gefülltem Kreis) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  min-height: 40px; padding: 6px 10px; border: 0; border-radius: var(--uu-r-md);
+  background: transparent; color: var(--tinte); font: 500 14px/20px var(--sans); cursor: pointer;
+}
+.theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle .ico { width: 16px; height: 16px; stroke-width: 2.25; }
+.theme-toggle .ico path + path { fill: currentColor; stroke: none; }
+.theme-toggle .tt-hell, html[data-theme="dark"] .theme-toggle .tt-dunkel { display: none; }
+html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
+/* Kopfzeile: erst ab 900 px (auf dem Handy steht er im Menü und in der Fußzeile) */
+.theme-toggle-kopf { display: none; }
+@media (min-width: 900px) { .theme-toggle-kopf:not([hidden]) { display: inline-flex; } }
+.mnav-theme { padding-top: 14px; }
+.mnav-theme .theme-toggle { margin-left: -10px; }
+.footer-legal .theme-toggle { min-height: 0; padding: 4px 0; color: var(--platin-2); font: 400 13px/1.5 var(--sans); }
+.footer-legal .theme-toggle:hover { color: var(--weiss); }
+@media (max-width: 899px) { .footer-legal .theme-toggle { padding: 10px 0; } }
+
+/* ---------- Karten, Kästen, Bilder ---------- */
+.entry, .branch {
+  padding: 24px; border: 1px solid var(--linie); border-radius: var(--uu-r-xl);
+  box-shadow: var(--uu-shadow-xs);
+}
+.entry:hover, .branch:hover { border-color: var(--rand-knopf); background: var(--flaeche); box-shadow: var(--uu-shadow-lg); }
+.band .entry:hover, .band .branch:hover { background: var(--flaeche); }
+.entry-title { font: 600 20px/1.5 var(--sans); letter-spacing: 0; }
+
+.contact-form { border: 1px solid var(--linie); border-radius: var(--uu-r-2xl); box-shadow: var(--uu-shadow-lg); }
+.cta-box { border-radius: var(--uu-r-2xl); }
+.faq-hint { border: 1px solid var(--linie); border-radius: var(--uu-r-2xl); background: var(--papier-2); }
+.testimonial, .termin-consent { border: 1px solid var(--linie); border-radius: var(--uu-r-xl); box-shadow: var(--uu-shadow-xs); }
+.calendly-inline-widget { border-radius: var(--uu-r-xl); }
+
+.sps-media img, .about-figure img, .block figure img { border-radius: var(--uu-r-xl); }
+.project-media { border-radius: var(--uu-r-xl); }
+.hero-photo img { border-radius: var(--uu-r-xl); }
+.hero-photo::after { border-radius: calc(var(--uu-r-xl) + 8px); }
+
+/* „Featured Icon“ (Stil „modern“): Leistungen, FAQ-Hinweis */
+.service-icon, .faq-hint-icon {
+  border: 1px solid var(--rand-knopf); border-radius: var(--uu-r-lg);
+  background: var(--flaeche); color: var(--tinte-sek); box-shadow: var(--uu-skeuo), var(--uu-shadow-xs);
+}
+
+/* ---------- Formular ---------- */
+.field { gap: 6px; font: 500 14px/20px var(--sans); color: var(--tinte-sek); }
+.field input, .field textarea {
+  height: 44px; padding: 10px 14px; border: 1px solid var(--rand-knopf); border-radius: var(--uu-r-md);
+  box-shadow: var(--uu-shadow-xs); font: 400 16px/24px var(--sans);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { height: auto; min-height: 140px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--uu-brand-300); box-shadow: var(--uu-shadow-xs), 0 0 0 4px var(--ring); }
+.field [aria-invalid="true"] { border-color: var(--err-feld); }
+.field [aria-invalid="true"]:focus { box-shadow: var(--uu-shadow-xs), 0 0 0 4px rgba(240, 68, 56, .24); }
+.form-status { border: 1px solid var(--linie); border-radius: var(--uu-r-xl); background: var(--papier-2); }
+.form-status.ok { border-color: var(--ok-rand); background: var(--ok-bg); color: var(--ok-text); }
+.form-status.err { border-color: var(--err-rand); background: var(--err-bg); color: var(--err-text); }
+
+/* ---------- Listen ---------- */
+/* Häkchen im Kreis (Untitled „check-circle“) */
+.checks li { padding-left: 40px; }
+.checks li > .ico, .fit li > .ico {
+  width: 24px; height: 24px; padding: 5px; border-radius: 50%;
+  background: var(--marke-weich); color: var(--akzent); stroke-width: 2.6;
+}
+.checks li > .ico { top: 15px; }
+.fit li { padding-left: 38px; }
+.fit li > .ico { top: 12px; }
+.fit-nein li > .ico { background: var(--papier-2); color: var(--tinte-3); }
+.checks li strong, .ablauf li strong { font-weight: 600; }
+
+/* Nummerierter Ablauf: Ziffer im Kreis */
+.ablauf li { align-items: flex-start; gap: 16px; }
+.ablauf li::before {
+  flex: 0 0 32px; height: 32px; margin-top: -4px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--marke-weich); border: 1px solid var(--marke-weich-rand);
+  color: var(--akzent); font: 600 13px/1 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+
+/* FAQ: Plus/Minus im Kreis */
+.faq summary { font: 600 18px/1.55 var(--sans); letter-spacing: 0; }
+.faq summary .ico { width: 24px; height: 24px; padding: 3px; border: 1.75px solid currentColor; border-radius: 50%; color: var(--tinte-3); }
+.faq summary:hover .ico { color: var(--akzent); }

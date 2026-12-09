@@ -73,7 +73,7 @@ const v = site.assetVersion;
   <meta name="copyright" content={site.meta.copyright}>
   <meta name="facebook-domain-verification" content={site.facebookDomainVerification}>
   <meta name="theme-color" content={site.themeColor}>
-  <script is:inline>try{if(localStorage.getItem('farbmodus')==='dunkel')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <script is:inline>try{if(localStorage.getItem('farbmodus')==='dunkel'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0F1C29')}}catch(e){}</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={site.name}>
   <meta property="og:title" content={title}>
@@ -93,10 +93,10 @@ const v = site.assetVersion;
   <link rel="icon" href={`/assets/logo.svg?v=${v.icons}`} type="image/svg+xml">
   <link rel="apple-touch-icon" href={`/assets/icon-180.png?v=${v.icons}`}>
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/jetbrains-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href={`/css/fonts.css?v=${v.fonts}`}>
   <link rel="stylesheet" href={`/css/style.css?v=${v.style}`}>
+  <link rel="stylesheet" href={`/css/untitledui.css?v=${v.style}`}>
 </head>
 <body>
 <!--email_off-->
@@ -110,5 +110,24 @@ const v = site.assetVersion;
 
 <Footer onHome={onHome} current={[canonical, ...parents]} waText={waText} waLabel={waLabel} waFloat={waFloat} />
 <!--/email_off-->
+<script is:inline>
+  // Hell/Dunkel wie auf yutt.de: Textknopf in Kopfzeile, Handy-Menü und Fußzeile. Die Wahl bleibt in
+  // localStorage, die Browserleiste färbt sich mit, Farben gleiten kurz über. Ohne JavaScript bleiben die Knöpfe verborgen.
+  (function () {
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (knopf) {
+      knopf.hidden = false;
+      knopf.addEventListener('click', function () {
+        var dunkel = root.getAttribute('data-theme') !== 'dark';
+        root.classList.add('farbwechsel');
+        if (dunkel) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+        if (meta) meta.setAttribute('content', dunkel ? '#0F1C29' : '#152637'); // hell = site.themeColor
+        try { localStorage.setItem('farbmodus', dunkel ? 'dunkel' : 'hell'); } catch (e) {}
+        setTimeout(function () { root.classList.remove('farbwechsel'); }, 300);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
