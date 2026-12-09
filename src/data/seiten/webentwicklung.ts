@@ -102,7 +102,7 @@ const seite: SubPage = {
           text: [
             'Beispiel aus der Praxis: Für die Immobilienagentur ',
             { text: 'Prince Properties', href: 'https://www.prince.properties', external: true },
-            ' in Pattaya haben wir Website und CRM zusammen gebaut. Objekte, Kontakte und Besichtigungstermine werden im CRM gepflegt; freigegebene Objekte erscheinen automatisch als Anzeige auf der Website, in Deutsch, Englisch und Thai.',
+            ' in Pattaya haben wir die Website in Deutsch, Englisch und Thai gebaut und betreiben den Server: Objekte zum Kaufen und Mieten mit Fotos, Ratgeber für Käufer aus dem Ausland und Anfragen, die direkt bei der Agentur ankommen.',
           ],
         },
       ],
