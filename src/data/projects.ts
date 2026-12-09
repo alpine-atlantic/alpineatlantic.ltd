@@ -13,12 +13,12 @@ export interface Project {
   image: Image;
 }
 
-/** Projektbilder liegen als name.webp (1400 px) und name-800.webp vor. */
+/** Projektbilder liegen als name.webp (1400 px) und name-800.webp (800 px) vor; sizes entspricht der echten Kartenbreite. */
 function screenshot(name: string, alt: string): Image {
   return {
     src: `/assets/${name}.webp`,
     srcset: `/assets/${name}-800.webp 800w, /assets/${name}.webp 1400w`,
-    sizes: '(max-width: 1100px) 100vw, 680px',
+    sizes: '(min-width: 1200px) 528px, (min-width: 1000px) 44vw, 92vw', // zwei Spalten ab ~1000 px, max. 528 px breit
     alt,
     width: 1400,
     height: 875,

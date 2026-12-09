@@ -7,9 +7,11 @@ export const site = {
   url: 'https://alpineatlantic.ltd',
   lang: 'de',
   locale: 'de_DE',
-  themeColor: '#152637',
+  /** Browserleiste: hell wie die weiße Kopfzeile, dunkel wie der Dunkelmodus (setzt das Skript im <head>). */
+  themeColor: '#FFFFFF',
+  themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '48', icons: '3' },
+  assetVersion: { fonts: '5', style: '49', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   year: 2026,
 
@@ -79,8 +81,8 @@ export const ui = {
   footerBrandText:
     'Software- und Engineering-Dienstleister für kleine und mittlere Betriebe in Österreich, Deutschland und der Schweiz.',
   waFloat: 'WhatsApp',
-  /** Umschalter Hell/Dunkel (wie yutt.de): sichtbar nur das Wort, der Zusatz ist für Screenreader */
-  theme: { dark: 'Dunkel', light: 'Hell', suffix: 'darstellen' },
+  /** Umschalter Hell/Dunkel (wie yutt.de): sichtbar ist das Wort, zu dem gewechselt wird; Screenreader hören den festen Namen „aria“ plus gedrückt/nicht gedrückt */
+  theme: { dark: 'Dunkel', light: 'Hell', aria: 'Dunkel darstellen' },
   waAria: `Per WhatsApp schreiben: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Sprachumschalter */

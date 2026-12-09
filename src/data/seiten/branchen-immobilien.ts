@@ -61,7 +61,7 @@ const seite: SubPage = {
           image: {
             src: '/assets/projekt-prince-properties-2026.webp',
             srcset: '/assets/projekt-prince-properties-2026-800.webp 800w, /assets/projekt-prince-properties-2026.webp 1400w',
-            sizes: '(max-width: 1100px) 100vw, 680px',
+            sizes: '(max-width: 760px) 100vw, 720px',
             alt: 'Startseite der Immobilienagentur Prince Properties mit Blick auf die Bucht von Pattaya',
             width: 1400,
             height: 875,

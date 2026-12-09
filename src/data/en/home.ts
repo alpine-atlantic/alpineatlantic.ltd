@@ -117,7 +117,7 @@ export const sections = [
   { id: 'leistungen', titleId: 'leistungen-title', label: 'Services', title: 'What we do for your business' },
   { id: 'branchen', titleId: 'branchen-title', label: 'Industries', title: 'Where we feel at home', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Are we a good fit?', title: 'Honest up front: who we work for' },
-  { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', className: 'band band-dark' },
+  { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', className: 'band band-ton' },
   { id: 'projekte', titleId: 'projekte-title', label: 'Projects', title: 'Projects that show how we work' },
   { id: 'ueber-uns', titleId: 'ueber-title', label: 'About us', title: 'Two worlds, one contact' },
   { id: 'faq', titleId: 'faq-title', label: 'FAQ', title: 'What clients ask us before the first call', className: 'band' },

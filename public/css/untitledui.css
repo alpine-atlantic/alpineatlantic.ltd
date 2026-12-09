@@ -33,7 +33,7 @@
   --flaeche: #FFFFFF;
   --tinte: var(--uu-gray-900);
   --tinte-2: var(--uu-gray-600);
-  --tinte-3: var(--uu-gray-500);        /* Hinweise, Zähler, Pfadzeile */
+  --tinte-3: #5F6B7C;                   /* Hinweise, Zähler, Pfadzeile – zwischen Gray 500 und 600, damit auch auf Gray 100 ≥ 4,5:1 */
   --tinte-sek: var(--uu-gray-700);      /* Beschriftungen, Zweitknöpfe */
   --linie: var(--uu-gray-200);
   --rand: var(--uu-gray-300);
@@ -49,10 +49,48 @@
   --ring: rgba(207, 173, 100, .32);
   --ok-bg: #ECFDF3; --ok-rand: #ABEFC6; --ok-text: #067647;
   --err-bg: #FEF3F2; --err-rand: #FECDCA; --err-text: #B42318; --err-feld: #FDA29B;
+
+  /* „Rahmen“: Infoleiste, Kopfzeile, Startbereich, Ablauf, Fußzeile, WhatsApp-Knopf.
+     Hell: Weiß und kühles Hellgrau, Logo in Navy und dunklerer Bronze. Dunkel: Werte im Block darunter. */
+  color-scheme: light;
+  --leiste: var(--uu-gray-100);
+  --kopf: rgba(255, 255, 255, .94);
+  --kopf-schatten: 0 6px 24px rgba(16, 24, 40, .08);
+  --hero-flaeche: var(--uu-gray-50);
+  --band-ton: var(--uu-gray-100);
+  --ton-linie: var(--uu-gray-300);
+  --fuss: var(--uu-gray-50);
+  --fuss-marke: var(--uu-gray-200);
+  --rahmen-text: var(--uu-gray-700);
+  --rahmen-text-2: var(--uu-gray-600);
+  --rahmen-stark: var(--uu-gray-900);
+  --rahmen-linie: var(--uu-gray-200);
+  --rahmen-hover: rgba(10, 13, 18, .05);
+  --wortmarke: #152637;
+  --logo-bronze: var(--uu-brand-600);
+  --logo-welle: #152637;
+  --wa: #FFFFFF; --wa-text: var(--uu-gray-700); --wa-ring: var(--uu-gray-300); --wa-hover: var(--uu-gray-50);
 }
 
-/* Dunkle Bereiche (Kopfzeile, Startbereich) und Dunkelmodus */
-.dunkel, html[data-theme="dark"] {
+/* Dunkelmodus (die Rahmen-Werte entsprechen genau dem früheren, fest dunklen Kopf und Fuß) */
+html[data-theme="dark"] {
+  --leiste: #0A1520;
+  --kopf: rgba(15, 28, 41, .94);
+  --kopf-schatten: 0 6px 24px rgba(5, 12, 20, .35);
+  --hero-flaeche: #152637;
+  --band-ton: #0F1C29;
+  --ton-linie: #2E4458;
+  --fuss: #0F1C29;
+  --fuss-marke: #23384D;
+  --rahmen-text: #D5DCE3;
+  --rahmen-text-2: #A3B0BD;
+  --rahmen-stark: #FFFFFF;
+  --rahmen-linie: #2E4458;
+  --rahmen-hover: rgba(255, 255, 255, .07);
+  --wortmarke: #FFFFFF;
+  --logo-bronze: #CFAD64;
+  --logo-welle: #F2F4F5;
+  --wa: #0F1C29; --wa-text: #D5DCE3; --wa-ring: #AEB9C4; --wa-hover: #2E4458;
   --tinte-3: #8DA0B3;
   --tinte-sek: #D5DCE3;
   --rand-knopf: #3A5168;
@@ -95,7 +133,7 @@ figcaption.mono, .pathline, .subfacts dt, .direct-item > .mono, .testimonial .mo
 .section-label span + span { font-weight: 500; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
 .service-num { font: 500 14px/1 var(--sans); letter-spacing: 0; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
 .facts dt { font: 500 14px/1.6 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinte-3); }
-.footer-col .mono { font-weight: 600; color: var(--platin-2); }
+.footer-col .mono { font-weight: 600; color: var(--rahmen-text-2); }
 
 /* Startbereich: Überzeile als Untitled-Badge mit Punkt */
 .hero-text > .mono {
@@ -105,7 +143,7 @@ figcaption.mono, .pathline, .subfacts dt, .direct-item > .mono, .testimonial .mo
   font-weight: 500;
 }
 .hero-text > .mono::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--uu-brand-400); box-shadow: 0 0 0 3px rgba(207, 173, 100, .22); }
-.hero.dunkel .promises li .mono { color: var(--tinte); }
+.hero .promises li .mono { color: var(--tinte); }
 
 /* Rubrikmarke über Rechtstexten: Badge */
 .legal-kicker {
@@ -138,11 +176,11 @@ figcaption.mono, .pathline, .subfacts dt, .direct-item > .mono, .testimonial .mo
 
 /* ---------- Kopfzeile ---------- */
 .nav { gap: 2px; align-items: center; }
-.nav > a, .nav-drop > a { font: 600 15px/20px var(--sans); color: var(--platin); padding: 8px 10px; border-radius: var(--uu-r-sm); white-space: nowrap; }
+.nav > a, .nav-drop > a { font: 600 15px/20px var(--sans); color: var(--rahmen-text); padding: 8px 10px; border-radius: var(--uu-r-sm); white-space: nowrap; }
 @media (max-width: 1279px) { .nav > a, .nav-drop > a { padding: 8px 8px; } }
 .nav > a::after, .nav-drop > a::after { display: none; }
-.nav > a:hover, .nav-drop:hover > a, .nav-drop:focus-within > a { color: var(--weiss); background: rgba(255, 255, 255, .07); }
-.nav > a.is-active, .nav-drop > a.is-active { color: var(--bronze); }
+.nav > a:hover, .nav-drop:hover > a, .nav-drop:focus-within > a { color: var(--rahmen-stark); background: var(--rahmen-hover); }
+.nav > a.is-active, .nav-drop > a.is-active { color: var(--akzent); }
 @media (max-width: 1099px) { .nav > a, .nav-drop > a { font-size: 14px; padding: 8px 7px; } }
 .nav-menu { border: 1px solid var(--linie); border-radius: var(--uu-r-xl); box-shadow: var(--uu-shadow-lg); padding: 8px; }
 .nav-menu-wide { padding: 12px; }
@@ -173,8 +211,8 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .mnav-panel .mnav-lang { min-height: 40px; padding: 6px 10px; border: 0; color: var(--tinte); font: 500 14px/20px var(--sans); }
 .mnav-lang:hover, .topbar-lang:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mnav-lang .ico { width: 16px; height: 16px; stroke-width: 2.25; }
-.footer-legal .theme-toggle { min-height: 0; padding: 4px 0; color: var(--platin-2); font: 400 13px/1.5 var(--sans); }
-.footer-legal .theme-toggle:hover { color: var(--weiss); }
+.footer-legal .theme-toggle { min-height: 0; padding: 4px 0; color: var(--rahmen-text-2); font: 400 13px/1.5 var(--sans); }
+.footer-legal .theme-toggle:hover { color: var(--rahmen-stark); }
 @media (max-width: 899px) { .footer-legal .theme-toggle { padding: 10px 0; } }
 
 /* ---------- Karten, Kästen, Bilder ---------- */

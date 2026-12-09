@@ -81,7 +81,8 @@ const v = site.assetVersion;
   <meta name="copyright" content={site.meta.copyright}>
   <meta name="facebook-domain-verification" content={site.facebookDomainVerification}>
   <meta name="theme-color" content={site.themeColor}>
-  <script is:inline>try{if(localStorage.getItem('farbmodus')==='dunkel'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0F1C29')}}catch(e){}</script>
+  {/* Vor dem CSS: Modus setzen, bevor etwas gezeichnet wird (kein Aufblitzen). Gespeicherte Wahl vor Systemeinstellung. */}
+  <script is:inline define:vars={{ hell: site.themeColor, dunkel: site.themeColorDark }}>var w=null;try{w=localStorage.getItem('farbmodus')}catch(e){}var d=w==='dunkel'||(w!=='hell'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').setAttribute('content',d?dunkel:hell);window.__farben={hell:hell,dunkel:dunkel};</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content={site.name}>
   <meta property="og:title" content={title}>
@@ -122,21 +123,43 @@ const v = site.assetVersion;
 <!--/email_off-->
 <script is:inline>
   // Hell/Dunkel wie auf yutt.de: Textknopf in Kopfzeile, Handy-Menü und Fußzeile. Die Wahl bleibt in
-  // localStorage, die Browserleiste färbt sich mit, Farben gleiten kurz über. Ohne JavaScript bleiben die Knöpfe verborgen.
+  // localStorage ("farbmodus": "hell"/"dunkel"); ohne Wahl gilt die Systemeinstellung und folgt ihr auch live.
+  // Offene Tabs gleichen sich über das storage-Ereignis ab. Browserleiste färbt sich mit, Farben gleiten kurz über.
+  // Ohne JavaScript bleiben die Knöpfe verborgen.
   (function () {
     var root = document.documentElement;
     var meta = document.querySelector('meta[name="theme-color"]');
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (knopf) {
+    var farben = window.__farben || { hell: '#FFFFFF', dunkel: '#0F1C29' };
+    var system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var knoepfe = document.querySelectorAll('[data-theme-toggle]');
+    var gespeichert = function () { try { return localStorage.getItem('farbmodus'); } catch (e) { return null; } };
+    var setze = function (dunkel, sanft) {
+      if (sanft) {
+        root.classList.add('farbwechsel');
+        setTimeout(function () { root.classList.remove('farbwechsel'); }, 300);
+      }
+      if (dunkel) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', dunkel ? farben.dunkel : farben.hell);
+      knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', dunkel ? 'true' : 'false'); });
+    };
+    setze(root.getAttribute('data-theme') === 'dark', false);
+    knoepfe.forEach(function (knopf) {
       knopf.hidden = false;
       knopf.addEventListener('click', function () {
         var dunkel = root.getAttribute('data-theme') !== 'dark';
-        root.classList.add('farbwechsel');
-        if (dunkel) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-        if (meta) meta.setAttribute('content', dunkel ? '#0F1C29' : '#152637'); // hell = site.themeColor
+        setze(dunkel, true);
         try { localStorage.setItem('farbmodus', dunkel ? 'dunkel' : 'hell'); } catch (e) {}
-        setTimeout(function () { root.classList.remove('farbwechsel'); }, 300);
       });
     });
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'farbmodus' && e.key !== null) return;
+      var w = gespeichert();
+      setze(w === 'dunkel' || (w !== 'hell' && !!system && system.matches), true);
+    });
+    if (system) {
+      var folgen = function (e) { if (!gespeichert()) setze(e.matches, true); };
+      if (system.addEventListener) system.addEventListener('change', folgen); else if (system.addListener) system.addListener(folgen);
+    }
   })();
 </script>
 </body>

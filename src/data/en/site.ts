@@ -42,8 +42,8 @@ export const ui = {
   footerBrandText:
     'Software and engineering services for small and medium-sized businesses in Austria, Germany and Switzerland.',
   waFloat: 'WhatsApp',
-  /** Light/dark switch: only the word is visible, the suffix is for screen readers */
-  theme: { dark: 'Dark', light: 'Light', suffix: 'mode' },
+  /** Light/dark switch: the visible word is the target mode; screen readers get the fixed name “aria” plus pressed/not pressed */
+  theme: { dark: 'Dark', light: 'Light', aria: 'Dark mode' },
   waAria: `Message us on WhatsApp: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Language switch */
