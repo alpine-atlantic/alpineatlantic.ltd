@@ -60,7 +60,7 @@
   --band-ton: var(--uu-gray-100);
   --ton-linie: var(--uu-gray-300);
   --fuss: var(--uu-gray-50);
-  --fuss-marke: var(--uu-gray-200);
+  --fuss-marke: var(--uu-brand-600); --fuss-marke-deckkraft: .3;
   --rahmen-text: var(--uu-gray-700);
   --rahmen-text-2: var(--uu-gray-600);
   --rahmen-stark: var(--uu-gray-900);
@@ -81,7 +81,7 @@ html[data-theme="dark"] {
   --band-ton: #0F1C29;
   --ton-linie: #2E4458;
   --fuss: #0F1C29;
-  --fuss-marke: #23384D;
+  --fuss-marke: #CFAD64; --fuss-marke-deckkraft: .34;
   --rahmen-text: #D5DCE3;
   --rahmen-text-2: #A3B0BD;
   --rahmen-stark: #FFFFFF;

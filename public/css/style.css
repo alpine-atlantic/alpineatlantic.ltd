@@ -470,6 +470,7 @@ html.mnav-offen .wa-float { display: none; }
 }
 .footer-col a:hover, .footer-col a[aria-current="page"], .footer-linkbtn:hover { color: var(--rahmen-stark); text-decoration-color: var(--akzent); }
 .footer-linkbtn { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.footer-nowrap { white-space: nowrap; }
 .footer-linkbtn[hidden] { display: none; }
 .footer-col a .ico { width: .8em; height: .8em; margin-left: .35em; vertical-align: -.05em; color: var(--rahmen-text-2); }
 /* Pillen-Knopf „Alle Leistungen“ (wie yutt.de) */
@@ -496,7 +497,12 @@ html.mnav-offen .wa-float { display: none; }
 .footer-top-link .ico { width: 14px; height: 14px; transition: transform .15s; }
 .footer-top-link:hover .ico { transform: translateY(-2px); }
 /* Großer Schriftzug als Abschluss – rein dekorativ, füllt per textLength genau die Breite */
-.footer-mark { display: block; width: 100%; height: auto; margin-top: clamp(8px, 2vw, 24px); fill: var(--fuss-marke); font: 600 160px var(--sans); letter-spacing: -.03em; user-select: none; }
+.footer-mark { display: block; width: 100%; height: auto; margin-top: clamp(8px, 3vw, 32px); font: 600 160px var(--sans); letter-spacing: -.03em; user-select: none; }
+.footer-mark .fm-oben { stop-color: var(--fuss-marke); stop-opacity: var(--fuss-marke-deckkraft); }
+.footer-mark .fm-unten { stop-color: var(--fuss-marke); stop-opacity: 0; }
+/* Schriftzug läuft unten aus der Seite: kein Innenabstand unter ihm (Handy: mehr Luft über ihm für den WhatsApp-Knopf) */
+.footer-inner { padding-bottom: 0; }
+@media (max-width: 600px) { .footer-mark { margin-top: 40px; } }
 
 /* ---------- Schwebender WhatsApp-Knopf (Variante A: Pille) ---------- */
 .wa-float {

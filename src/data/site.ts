@@ -11,7 +11,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '50', icons: '3' },
+  assetVersion: { fonts: '5', style: '51', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung

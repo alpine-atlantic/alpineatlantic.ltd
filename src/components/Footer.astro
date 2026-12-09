@@ -93,7 +93,7 @@ const mitAuswahl = Boolean(site.analyticsToken);
         <ul>
           <li><a href={mailHref()}>{site.email}</a></li>
           <li><a href={telHref}>{nbsp(site.phone.display)}</a></li>
-          <li><a href={whatsappHref()} target="_blank" rel="noopener">{nbsp(`${ui.whatsappFooter} ${site.whatsapp.display}`)}</a></li>
+          <li><a href={whatsappHref()} target="_blank" rel="noopener">{ui.whatsappFooter} <span class="footer-nowrap">{nbsp(site.whatsapp.display)}</span></a></li>
           {footer.contactLinks.map((l) =>
             l.external
               ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}<Icon name="arrow-ext" /></a></li>
@@ -114,7 +114,8 @@ const mitAuswahl = Boolean(site.analyticsToken);
         <a href="#" class="footer-top-link">{footer.toTop}<Icon name="arrow-up" /></a>
       </div>
     </div>
-    <svg class="footer-mark" viewBox="0 0 1000 124" aria-hidden="true" focusable="false"><text x="0" y="112" textLength="1000" lengthAdjust="spacingAndGlyphs">{site.brand}</text></svg>
+    {/* Abschluss: großer Schriftzug mit Bronze-Verlauf, der nach unten ausblendet und am Seitenende angeschnitten ist */}
+    <svg class="footer-mark" viewBox="0 0 1000 104" aria-hidden="true" focusable="false"><defs><linearGradient id="footer-mark-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fm-oben"/><stop offset=".95" class="fm-unten"/></linearGradient></defs><text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#footer-mark-verlauf)">{site.brand}</text></svg>
   </div>
 </footer>
 
