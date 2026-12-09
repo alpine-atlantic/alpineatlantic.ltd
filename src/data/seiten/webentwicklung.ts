@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/webentwicklung',
   title: 'Website, Shop, CRM & App für KMU | Alpine Atlantic',
-  description: 'Websites, Online-Shops, CRM-Tools nach Maß und Apps für kleine und mittlere Betriebe – schnell, sauber, zum Festpreis. Zahlung nach Fertigstellung möglich.',
+  description: 'Websites, Online-Shops, CRM-Tools nach Maß und Apps für KMU – schnell, sauber, zum Festpreis. Websites auf Wunsch erst nach Fertigstellung bezahlen.',
   waText: 'Hallo! Ich interessiere mich für Web- oder App-Entwicklung.',
   breadcrumb: [
     { name: 'Leistungen', href: '/#leistungen' },
@@ -20,13 +20,13 @@ const seite: SubPage = {
     title: 'Website, Shop, CRM & App – Entwicklung aus einer Hand',
     lead: [
       'Ihr Betrieb braucht keine fünf Dienstleister, die sich gegenseitig die Schuld zuschieben. Wir entwickeln Ihre digitalen Werkzeuge als verbundenes System: von der Website über den Online-Shop bis zum CRM, das Ihre Abläufe wirklich abbildet. ',
-      { text: 'Zahlung nach Fertigstellung möglich.', strong: true },
+      { text: 'Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.', strong: true },
     ],
   },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },
-    { label: 'Zahlung', value: 'Nach Fertigstellung möglich' },
+    { label: 'Zahlung', value: 'Bei Websites nach Fertigstellung möglich' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
     { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
   ],
@@ -202,7 +202,7 @@ const seite: SubPage = {
       a: 'Eine professionelle Firmen-Website ist bei uns typischerweise in ein bis zwei Wochen online – inklusive Texten, rechtlichen Seiten und Suchmaschinen-Grundausstattung. Shops und individuelle Systeme dauern je nach Umfang länger; den Zeitplan bekommen Sie vorab mit dem Festpreis.',
     },
     {
-      q: 'Was unterscheidet euch von einem Baukasten wie Wix oder Jimdo?',
+      q: 'Was unterscheidet Sie von einem Baukasten wie Wix oder Jimdo?',
       a: 'Baukästen sind schnell, aber austauschbar und oft langsam. Wir entwickeln individuell: schneller Seitenaufbau, sauberes Design, auf Ihre Abläufe zugeschnitten – und mit einem Ansprechpartner, der auch nach dem Start erreichbar bleibt.',
     },
     {

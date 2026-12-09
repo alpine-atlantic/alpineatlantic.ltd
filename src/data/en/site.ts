@@ -93,7 +93,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
     title: 'Software, AI & web',
     links: [
       { label: 'AI automation', href: '/en/ai-automation', hint: 'Quotes, invoices, documents' },
-      { label: 'Website, shop, CRM & app', href: '/en/web-development', hint: 'Pay on completion available' },
+      { label: 'Website, shop, CRM & app', href: '/en/web-development', hint: 'Websites: pay on completion' },
       { label: 'Shopware', href: '/en/shopware', hint: 'Shopware 6, migration from Shopware 5, plugins' },
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },

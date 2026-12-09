@@ -116,15 +116,15 @@ const seite: SubPage = {
   ],
   faq: [
     {
-      q: 'Übernehmt ihr auch kleine Engineering-Projekte?',
+      q: 'Übernehmen Sie auch kleine Engineering-Projekte?',
       a: 'Ausdrücklich ja. Vom kompakten Automatisierungs-Kleinprojekt bis zur Großanlage – wir kalkulieren jedes Projekt einzeln und sagen ehrlich, ob sich der Aufwand für Sie lohnt.',
     },
     {
-      q: 'Was gehört für euch zu Automotive-Software?',
+      q: 'Was gehört bei Ihnen zu Automotive-Software?',
       a: 'Software-Entwicklung rund um Fahrzeug und Fertigung: Steuerungs- und Prüfsoftware, Testautomatisierung, Datenauswertung und Werkzeuge, die Entwicklungs- und Produktionsprozesse im Automotive-Umfeld schneller und zuverlässiger machen.',
     },
     {
-      q: 'Wie stellt ihr die Qualität sicher?',
+      q: 'Wie stellen Sie die Qualität sicher?',
       a: 'Durch strukturiertes Vorgehen: klare Spezifikation vor der Umsetzung, saubere Dokumentation und gründliche Tests vor der Übergabe. Sie erhalten Software, die auch der Nächste noch versteht und warten kann.',
     },
   ],

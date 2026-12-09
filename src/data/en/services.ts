@@ -42,7 +42,7 @@ export const services: Service[] = [
     footerLabel: 'Web development',
     text: [
       'Complete development from a single source – websites and online shops, custom CRM tools and mobile apps that load fast and fit the way your business works. ',
-      { text: 'Pay on completion available.', strong: true },
+      { text: 'Websites can be paid for on completion.', strong: true },
     ],
     cta: { label: 'Learn more', href: '/en/web-development', ariaLabel: 'Learn more: web development' },
   },

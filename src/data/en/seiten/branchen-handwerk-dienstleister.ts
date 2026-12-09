@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/industries/trades-services',
   title: 'Websites & Software for Skilled Trades | Alpine Atlantic',
-  description: 'Websites that get found locally and software that cuts office work – for skilled trades and service businesses. Fixed price, pay on completion.',
+  description: 'Websites that get found locally and software that cuts office work – for skilled trades and service businesses. Fixed price; pay for websites on completion.',
   waText: 'Hi! I’m interested in a free initial consultation.',
   breadcrumb: [
     { name: 'Industries', href: '/en#branchen' },
@@ -22,7 +22,7 @@ const seite: SubPage = {
   },
   layoutLabel: 'Industry: skilled trades & services',
   facts: [
-    { label: 'Price', value: 'Fixed price, payment on completion available' },
+    { label: 'Price', value: 'Fixed price; websites can be paid for on completion' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
     { label: 'Availability', value: '24/7 by phone and WhatsApp' },
   ],
@@ -78,7 +78,7 @@ const seite: SubPage = {
     },
     {
       id: 'zahlung',
-      title: 'Payment on completion available',
+      title: 'Pay for your website on completion',
       content: [
         {
           type: 'p',

@@ -130,7 +130,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
     title: 'Software, KI & Web',
     links: [
       { label: 'KI-Automatisierung', href: '/ki-automatisierung', hint: 'Angebote, Rechnungen, Dokumente' },
-      { label: 'Website, Shop, CRM & App', href: '/webentwicklung', hint: 'Zahlung nach Fertigstellung möglich' },
+      { label: 'Website, Shop, CRM & App', href: '/webentwicklung', hint: 'Websites: Zahlung nach Fertigstellung' },
       { label: 'Shopware', href: '/shopware', hint: 'Shopware 6, Umzug von Shopware 5, Plugins' },
       { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo', hint: 'Gefunden werden – auch in KI-Antworten' },
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },

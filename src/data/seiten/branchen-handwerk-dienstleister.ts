@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/branchen/handwerk-dienstleister',
   title: 'Website & Software für Handwerk | Alpine Atlantic',
-  description: 'Websites, die in der Region gefunden werden, und Software, die Büroarbeit abnimmt – für Handwerk und Dienstleister. Festpreis, Zahlung nach Fertigstellung.',
+  description: 'Websites, die in der Region gefunden werden, und Software gegen Büroarbeit – für Handwerk und Dienstleister. Festpreis, Website-Zahlung nach Fertigstellung.',
   waText: 'Hallo! Ich interessiere mich für eine kostenlose Erstberatung.',
   breadcrumb: [
     { name: 'Branchen', href: '/#branchen' },
@@ -22,7 +22,7 @@ const seite: SubPage = {
   },
   layoutLabel: 'Branche Handwerk & Dienstleister',
   facts: [
-    { label: 'Preis', value: 'Festpreis, Zahlung nach Fertigstellung möglich' },
+    { label: 'Preis', value: 'Festpreis; Websites auf Wunsch erst nach Fertigstellung bezahlen' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
     { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
   ],
@@ -78,7 +78,7 @@ const seite: SubPage = {
     },
     {
       id: 'zahlung',
-      title: 'Zahlung nach Fertigstellung möglich',
+      title: 'Website erst nach Fertigstellung bezahlen',
       content: [
         {
           type: 'p',

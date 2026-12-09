@@ -71,7 +71,7 @@ export const services: Service[] = [
     footerLabel: 'Webentwicklung',
     text: [
       'Komplette Entwicklung aus einer Hand – Websites und Online-Shops, CRM-Tools nach Maß und mobile Apps, die schnell laden und auf die Abläufe Ihres Betriebs zugeschnitten sind. ',
-      { text: 'Zahlung nach Fertigstellung möglich.', strong: true },
+      { text: 'Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.', strong: true },
     ],
     cta: { label: 'Mehr erfahren', href: '/webentwicklung', ariaLabel: 'Mehr erfahren: Webentwicklung' },
   },

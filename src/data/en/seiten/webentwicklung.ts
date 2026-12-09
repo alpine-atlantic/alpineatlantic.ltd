@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/web-development',
   title: 'Websites, Online Stores, CRM & Apps | Alpine Atlantic',
-  description: 'Websites, online stores, custom CRM tools and apps for small and medium-sized businesses – fast, clean, fixed price. Pay on completion available.',
+  description: 'Websites, online stores, custom CRM tools and apps for small and medium-sized businesses – fast, clean, fixed price. Websites can be paid for on completion.',
   waText: 'Hello! I’m interested in web or app development.',
   breadcrumb: [
     { name: 'Services', href: '/en#leistungen' },
@@ -20,13 +20,13 @@ const seite: SubPage = {
     title: 'Websites, Online Stores, CRM & Apps – All from One Team',
     lead: [
       'Your business doesn’t need five different providers blaming each other. We build your digital tools as one connected system: from your website and online store to a CRM that truly reflects how you work. ',
-      { text: 'Payment on completion available.', strong: true },
+      { text: 'Websites can be paid for on completion.', strong: true },
     ],
   },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Fixed price after initial consultation' },
-    { label: 'Payment', value: 'On completion available' },
+    { label: 'Payment', value: 'For websites: on completion' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
     { label: 'Availability', value: '24/7 by phone and WhatsApp' },
   ],
