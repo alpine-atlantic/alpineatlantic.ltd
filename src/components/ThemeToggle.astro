@@ -4,12 +4,13 @@
  * zu dem gewechselt wird. Steht in Kopfzeile (ab 900 px), Handy-Menü und Fußzeile; das Skript in
  * BaseLayout.astro bedient alle Exemplare. Welches Wort sichtbar ist, regelt das CSS über data-theme.
  */
-import { ui } from '../data/site';
+import { inhalte } from '../inhalte';
 
 interface Props {
   class?: string;
 }
 const { class: extra } = Astro.props;
+const { ui } = inhalte(Astro.url);
 ---
 <button type="button" class:list={['theme-toggle', extra]} data-theme-toggle hidden>
   <svg class="ico ico-kontrast" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/><path d="M12 18.5a6.5 6.5 0 1 0 0-13v13Z"/></svg>

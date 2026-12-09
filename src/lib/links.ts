@@ -1,8 +1,8 @@
 import { site } from '../data/site';
 
-/** Anker der Startseite (#…) bekommen auf Unterseiten ein / vorangestellt. */
-export function homeHref(href: string, onHome: boolean): string {
-  return !onHome && href.startsWith('#') ? `/${href}` : href;
+/** Anker der Startseite (#…) bekommen auf Unterseiten die Startseite der Sprache vorangestellt (/ oder /en/). */
+export function homeHref(href: string, onHome: boolean, home = '/'): string {
+  return !onHome && href.startsWith('#') ? `${home}${href}` : href;
 }
 
 /** Absolute Adresse für Canonical, og:url und Schema.org. */

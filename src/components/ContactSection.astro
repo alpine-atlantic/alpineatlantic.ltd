@@ -1,11 +1,12 @@
 ---
-import { site } from '../data/site';
-import { contact as c } from '../data/contact';
+import { inhalte } from '../inhalte';
 import { whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
 import Section from './Section.astro';
 import RichText from './RichText.astro';
 import Icon from './Icon.astro';
 import type { Field } from '../data/contact';
+
+const { site, contact: c } = inhalte(Astro.url);
 
 const input = (f: Field) => ({
   type: f.type,

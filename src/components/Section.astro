@@ -1,12 +1,14 @@
 ---
 /** Rahmen eines Startseiten-Abschnitts mit Kopfzeile „Label · 01 / 08“ und Überschrift. */
-import { sections, type SectionId, type SectionMeta } from '../data/sections';
+import type { SectionId, SectionMeta } from '../data/sections';
+import { inhalte } from '../inhalte';
 import { pad } from '../lib/links';
 
 interface Props {
   id: SectionId;
 }
 
+const { sections } = inhalte(Astro.url);
 const index = sections.findIndex((s) => s.id === Astro.props.id);
 const s: SectionMeta = sections[index];
 ---

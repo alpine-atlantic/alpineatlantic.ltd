@@ -1,0 +1,17 @@
+---
+/** Builds every file in src/data/en/seiten/ as its own English subpage (address = path in the file). */
+import type { GetStaticPaths } from 'astro';
+import type { SubPage as SubPageData } from '../../data/types';
+import SubPage from '../../components/SubPage.astro';
+
+export const getStaticPaths = (() => {
+  const dateien = import.meta.glob<{ default: SubPageData }>('../../data/en/seiten/*.ts', { eager: true });
+  return Object.values(dateien).map(({ default: seite }) => {
+    if (!seite.path.startsWith('/en/')) throw new Error(`Englische Seite ohne /en/-Pfad: ${seite.path}`);
+    return { params: { seite: seite.path.replace(/^\/en\//, '') }, props: { seite } };
+  });
+}) satisfies GetStaticPaths;
+
+const { seite } = Astro.props;
+---
+<SubPage seite={seite} />

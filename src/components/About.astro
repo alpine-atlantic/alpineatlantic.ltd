@@ -1,8 +1,9 @@
 ---
-import { about } from '../data/about';
+import { inhalte } from '../inhalte';
 import Section from './Section.astro';
 import Img from './Img.astro';
 import Icon from './Icon.astro';
+const { about } = inhalte(Astro.url);
 ---
 <Section id="ueber-uns">
   <div class="about">

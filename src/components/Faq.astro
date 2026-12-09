@@ -1,10 +1,10 @@
 ---
-import { site, ui } from '../data/site';
-import { faq, faqHint } from '../data/faq';
+import { inhalte } from '../inhalte';
 import { whatsappHref } from '../lib/links';
 import Section from './Section.astro';
 import FaqList from './FaqList.astro';
 import Icon from './Icon.astro';
+const { site, ui, faq, faqHint } = inhalte(Astro.url);
 ---
 <Section id="faq">
   <div class="faq-layout">

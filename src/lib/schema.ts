@@ -1,7 +1,6 @@
 /** Schema.org-Knoten, erzeugt aus den Inhaltsdateien – Änderungen dort landen automatisch im Markup. */
-import { site, ui } from '../data/site';
-import { allServices, catalogExtra } from '../data/services';
 import type { FaqItem } from '../data/faq';
+import type { Inhalte } from '../inhalte';
 import { absUrl } from './links';
 
 type Node = Record<string, unknown>;
@@ -9,11 +8,11 @@ type Node = Record<string, unknown>;
 const home = absUrl('/');
 export const ids = {
   organisation: `${home}#organisation`,
-  website: `${home}#website`,
   founder: `${home}#gruender`,
 };
 
-export function organisation(): Node {
+export function organisation(d: Inhalte): Node {
+  const { site, allServices, catalogExtra } = d;
   return {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ids.organisation,
@@ -58,7 +57,8 @@ export function organisation(): Node {
 }
 
 /** Gründer als eigener Knoten – Organisation und Seiten verweisen per @id darauf. */
-export function founder(): Node {
+export function founder(d: Inhalte): Node {
+  const { site } = d;
   return {
     '@type': 'Person',
     '@id': ids.founder,
@@ -67,12 +67,16 @@ export function founder(): Node {
     image: absUrl(site.schema.image),
     worksFor: { '@id': ids.organisation },
     sameAs: [site.linkedin],
-    knowsAbout: ['SPS-Programmierung', 'Steuerungstechnik', 'Softwareentwicklung', 'KI-Automatisierung', 'Webentwicklung', 'Suchmaschinenoptimierung'],
+    knowsAbout:
+      d.lang === 'en'
+        ? ['PLC programming', 'Control engineering', 'Software development', 'AI automation', 'Web development', 'Search engine optimization']
+        : ['SPS-Programmierung', 'Steuerungstechnik', 'Softwareentwicklung', 'KI-Automatisierung', 'Webentwicklung', 'Suchmaschinenoptimierung'],
   };
 }
 
 /** WebPage-Knoten für die aktuelle Seite. */
-export function webPage(url: string, name: string, description: string): Node {
+export function webPage(d: Inhalte, url: string, name: string, description: string): Node {
+  const { site } = d;
   return {
     '@type': 'WebPage',
     '@id': `${url}#seite`,
@@ -80,17 +84,21 @@ export function webPage(url: string, name: string, description: string): Node {
     name,
     description,
     inLanguage: site.lang,
-    isPartOf: { '@id': ids.website },
+    isPartOf: { '@id': websiteId(d) },
     about: { '@id': ids.organisation },
     publisher: { '@id': ids.organisation },
   };
 }
 
-export function website(): Node {
+/** Je Sprache ein WebSite-Knoten (/ und /en/). */
+const websiteId = (d: Inhalte) => `${absUrl(d.home)}#website`;
+
+export function website(d: Inhalte): Node {
+  const { site } = d;
   return {
     '@type': 'WebSite',
-    '@id': ids.website,
-    url: home,
+    '@id': websiteId(d),
+    url: absUrl(d.home),
     name: site.name,
     inLanguage: site.lang,
     publisher: { '@id': ids.organisation },
@@ -111,10 +119,10 @@ export function faqPage(items: FaqItem[], pageUrl: string = home): Node {
 }
 
 /** Breadcrumb einer Unterseite: Startseite › Zwischenstufen › Seite. */
-export function breadcrumbList(steps: { name: string; href: string }[]): Node {
+export function breadcrumbList(d: Inhalte, steps: { name: string; href: string }[]): Node {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: ui.sub.breadcrumbHome, href: '/' }, ...steps].map((s, i) => ({
+    itemListElement: [{ name: d.ui.sub.breadcrumbHome, href: d.home }, ...steps].map((s, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: s.name,
@@ -123,15 +131,37 @@ export function breadcrumbList(steps: { name: string; href: string }[]): Node {
   };
 }
 
-export function service(s: { name: string; serviceType: string; description: string }, path: string): Node {
+export function service(d: Inhalte, s: { name: string; serviceType: string; description: string }, path: string): Node {
   return {
     '@type': 'Service',
     name: s.name,
     serviceType: s.serviceType,
     provider: { '@id': ids.organisation },
-    areaServed: [...ui.sub.serviceArea],
+    areaServed: [...d.ui.sub.serviceArea],
     url: absUrl(path),
     description: s.description,
+  };
+}
+
+/** Ratgeber-Beitrag (Article) – Autor ist der Gründer, Herausgeber die Organisation. */
+export function article(
+  d: Inhalte,
+  a: { headline: string; description: string; image: string; datePublished: string; dateModified: string },
+  path: string,
+): Node {
+  const url = absUrl(path);
+  return {
+    '@type': 'Article',
+    '@id': `${url}#artikel`,
+    headline: a.headline,
+    description: a.description,
+    image: absUrl(a.image),
+    datePublished: a.datePublished,
+    dateModified: a.dateModified,
+    inLanguage: d.site.lang,
+    author: { '@id': ids.founder },
+    publisher: { '@id': ids.organisation },
+    mainEntityOfPage: { '@id': `${url}#seite` },
   };
 }
 

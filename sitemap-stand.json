@@ -1,7 +1,7 @@
 {
   "https://alpineatlantic.ltd/": {
-    "lastmod": "2026-12-04",
-    "hash": "a9e62e36c1808063"
+    "lastmod": "2026-12-09",
+    "hash": "3d9905fdda2eb7a7"
   },
   "https://alpineatlantic.ltd/agb": {
     "lastmod": "2026-12-09",
@@ -16,12 +16,80 @@
     "hash": "e5454f4750e67df0"
   },
   "https://alpineatlantic.ltd/branchen/immobilien": {
-    "lastmod": "2026-11-02",
-    "hash": "5058b88c3adb37a4"
+    "lastmod": "2026-12-09",
+    "hash": "0730a746a7abe629"
   },
   "https://alpineatlantic.ltd/branchen/maschinen-anlagenbau": {
     "lastmod": "2026-11-05",
     "hash": "a9b1f5b7fc7a60be"
+  },
+  "https://alpineatlantic.ltd/en": {
+    "lastmod": "2026-12-09",
+    "hash": "09262979073fab4c"
+  },
+  "https://alpineatlantic.ltd/en/ai-automation": {
+    "lastmod": "2026-12-09",
+    "hash": "fdf42c18116b2666"
+  },
+  "https://alpineatlantic.ltd/en/automotive-software": {
+    "lastmod": "2026-12-09",
+    "hash": "603f6ab1ba9a0310"
+  },
+  "https://alpineatlantic.ltd/en/book-a-call": {
+    "lastmod": "2026-12-09",
+    "hash": "8b83018892ab4c9c"
+  },
+  "https://alpineatlantic.ltd/en/google-core-update": {
+    "lastmod": "2026-12-09",
+    "hash": "5941c135d4c6e904"
+  },
+  "https://alpineatlantic.ltd/en/industries/machine-building": {
+    "lastmod": "2026-12-09",
+    "hash": "89f513e8a1f17042"
+  },
+  "https://alpineatlantic.ltd/en/industries/real-estate": {
+    "lastmod": "2026-12-09",
+    "hash": "5018350914a8a12d"
+  },
+  "https://alpineatlantic.ltd/en/industries/trades-services": {
+    "lastmod": "2026-12-09",
+    "hash": "7665f1a29756f8b2"
+  },
+  "https://alpineatlantic.ltd/en/plc-programmer": {
+    "lastmod": "2026-12-09",
+    "hash": "0abca049cde4afe8"
+  },
+  "https://alpineatlantic.ltd/en/plc-programming": {
+    "lastmod": "2026-12-09",
+    "hash": "2855230e5aa1b788"
+  },
+  "https://alpineatlantic.ltd/en/plc-troubleshooting": {
+    "lastmod": "2026-12-09",
+    "hash": "31d90f28837bb699"
+  },
+  "https://alpineatlantic.ltd/en/server-maintenance": {
+    "lastmod": "2026-12-09",
+    "hash": "5c48a52700d5c53d"
+  },
+  "https://alpineatlantic.ltd/en/shopware": {
+    "lastmod": "2026-12-09",
+    "hash": "840e51fcae0d2c26"
+  },
+  "https://alpineatlantic.ltd/en/terms": {
+    "lastmod": "2026-12-09",
+    "hash": "9de2e7e5b5860355"
+  },
+  "https://alpineatlantic.ltd/en/web-development": {
+    "lastmod": "2026-12-09",
+    "hash": "c2ccc2cb58129659"
+  },
+  "https://alpineatlantic.ltd/en/website-check": {
+    "lastmod": "2026-12-09",
+    "hash": "15392ed94ecb0365"
+  },
+  "https://alpineatlantic.ltd/google-core-update": {
+    "lastmod": "2026-12-09",
+    "hash": "24c6427cff3afefc"
   },
   "https://alpineatlantic.ltd/ki-automatisierung": {
     "lastmod": "2026-11-12",
@@ -53,7 +121,7 @@
   },
   "https://alpineatlantic.ltd/webentwicklung": {
     "lastmod": "2026-12-09",
-    "hash": "9dc6cd673974ee55"
+    "hash": "7bf9209f00458aa0"
   },
   "https://alpineatlantic.ltd/website-check": {
     "lastmod": "2026-11-12",

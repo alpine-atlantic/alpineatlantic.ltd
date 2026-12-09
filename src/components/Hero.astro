@@ -1,7 +1,8 @@
 ---
-import { hero } from '../data/hero';
+import { inhalte } from '../inhalte';
 import Img from './Img.astro';
 import Icon from './Icon.astro';
+const { hero } = inhalte(Astro.url);
 ---
 <section class="hero dunkel" aria-labelledby="hero-title">
   <div class="container">

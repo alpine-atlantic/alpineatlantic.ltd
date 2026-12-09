@@ -1,14 +1,16 @@
 ---
 /** Layout der Markdown-Seiten (Impressum, Datenschutz, AGB, 404): Fließtext in <main class="legal">. */
 import BaseLayout from './BaseLayout.astro';
+import { inhalte } from '../inhalte';
 
 interface Props {
   frontmatter: { title: string; description: string; noindex?: boolean; kicker?: string };
 }
 
 const { frontmatter: fm } = Astro.props;
+const kicker = fm.kicker ?? inhalte(Astro.url).ui.sub.legalKicker;
 ---
 <BaseLayout title={fm.title} description={fm.description} noindex={fm.noindex} mainClass="legal" waFloat={false}>
-  {(fm.kicker ?? 'Rechtliches') && <p class="mono legal-kicker">{fm.kicker ?? 'Rechtliches'}</p>}
+  {kicker && <p class="mono legal-kicker">{kicker}</p>}
   <slot />
 </BaseLayout>

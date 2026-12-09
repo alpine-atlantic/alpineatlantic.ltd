@@ -3,8 +3,8 @@
  * Kopfzeile: Infoleiste (nur Desktop), Logo + Wortmarke, Navigation mit Ausklappmenüs für Leistungen und Branchen,
  * Termin-Knopf und Handy-Menü (<details> – funktioniert auch ohne JavaScript).
  */
-import { site, ui, nav, header, serviceMenu } from '../data/site';
-import { branches } from '../data/branches';
+import { inhalte } from '../inhalte';
+import { gegenstueck } from '../i18n';
 import { homeHref, telHref, mailHref, whatsappHref, nbsp } from '../lib/links';
 import Icon from './Icon.astro';
 import WordmarkInhalt from './WordmarkInhalt.astro';
@@ -18,7 +18,10 @@ interface Props {
 }
 
 const { onHome = false, current = [] } = Astro.props;
-const href = (h: string) => homeHref(h, onHome);
+const { site, ui, nav, header, serviceMenu, branches, home } = inhalte(Astro.url);
+const href = (h: string) => homeHref(h, onHome, home);
+/** Dieselbe Seite in der anderen Sprache; ohne Gegenstück die dortige Startseite. */
+const andere = gegenstueck(current[0] ?? Astro.url.pathname)?.href ?? (home === '/' ? '/en' : '/');
 const serviceHrefs = serviceMenu.flatMap((g) => g.links.map((l) => l.href));
 const branchHrefs = branches.map((b) => b.href);
 const aktiv = (art?: 'services' | 'branches') =>
@@ -30,6 +33,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
     <div class="topbar-links">
       <a href={mailHref()}><Icon name="mail" />{site.email}</a>
       <span><Icon name="clock" />{header.topbar.available}</span>
+      <a href={andere} hreflang={ui.language.short.toLowerCase()} lang={ui.language.short.toLowerCase()} aria-label={ui.language.aria} class="topbar-lang"><Icon name="globe" />{ui.language.label}</a>
     </div>
     <div class="topbar-links">
       <a href={telHref}><Icon name="phone" />{nbsp(site.phone.display)}</a>
@@ -43,7 +47,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
   <div class="container header-inner">
     {onHome
       ? <a href="#start" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkTop}`}><WordmarkInhalt /></a>
-      : <a href="/" class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkHome}`}><WordmarkInhalt /></a>}
+      : <a href={home} class="wordmark" aria-label={`${site.brand} – ${ui.wordmarkHome}`}><WordmarkInhalt /></a>}
 
     <nav class="nav" aria-label={ui.mainNav}>
       {nav.map((item) =>
@@ -91,7 +95,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
             <span class="mono">{header.menuGroups.company}</span>
             {einfacheLinks.map((l) => <a href={href(l.href)}>{l.label}</a>)}
           </div>
-          <div class="mnav-theme"><ThemeToggle /></div>
+          <div class="mnav-theme"><ThemeToggle /><a href={andere} hreflang={ui.language.short.toLowerCase()} lang={ui.language.short.toLowerCase()} aria-label={ui.language.aria} class="mnav-lang"><Icon name="globe" />{ui.language.label}</a></div>
           <div class="mnav-contact">
             <a href={site.terminPage} class="btn"><Icon name="calendar" />{ui.headerCta.long}</a>
             <a href={telHref} class="btn btn-outline"><Icon name="phone" />{header.call}</a>

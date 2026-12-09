@@ -1,7 +1,8 @@
 ---
 /** Kundenstimmen unter den Projekten – wird nur gerendert, wenn Zitate vorhanden sind. */
-import { testimonials } from '../data/testimonials';
+import { inhalte } from '../inhalte';
 import Icon from './Icon.astro';
+const { testimonials } = inhalte(Astro.url);
 ---
 {testimonials.length > 0 && (
   <div class="testimonials">

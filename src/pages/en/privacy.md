@@ -1,0 +1,91 @@
+---
+layout: ../../layouts/LegalLayout.astro
+title: "Privacy Policy – Alpine Atlantic LLC"
+description: "Privacy policy of Alpine Atlantic LLC: which data we process, for what purpose, and what rights you have."
+noindex: true
+kicker: "Legal"
+---
+
+# Privacy Policy
+
+*This is a convenience translation. The German version is legally binding: [Datenschutzerklärung (German)](/datenschutz)*
+
+## 1. Controller
+
+Alpine Atlantic LLC\
+1209 Mountain Road Pl NE, Ste N\
+Albuquerque, NM 87110, USA\
+Email: [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd)
+
+## 2. Representative in the European Union
+
+As we have no establishment in the EU, we have designated the following representative in the European Union pursuant to Art.&nbsp;27 GDPR:
+
+MJ Marketing LTD\
+Makedonias 5, Sunrise Complex, House 5\
+7080 Pyla, Larnaca, Cyprus\
+Registration number: HE 448541\
+VAT ID: CY60018021Q
+
+MJ Marketing LTD is the point of contact for supervisory authorities and data subjects in the European Union regarding questions on the processing of personal data. You may also contact us directly with any data protection concerns.
+
+## 3. Collection and Processing of Data
+
+When you visit this website, the hosting provider automatically processes technical access data (e.g.&nbsp;IP address, date and time of access, page accessed, browser type). This data is technically necessary to deliver the website and to ensure its stability and security (Art.&nbsp;6(1)(f) GDPR).
+
+## 4. Hosting
+
+This website is delivered via Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA). Cloudflare processes access data as a processor. Cloudflare is certified under the EU-U.S. Data Privacy Framework; the transfer to the USA is based on the adequacy decision of the European Commission (Art.&nbsp;45 GDPR). Further information can be found in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.
+
+## 5. Contact by Email and Telephone
+
+If you contact us by email or telephone, we process your details (e.g.&nbsp;name, email address, telephone number, content of the message) in order to handle your enquiry. The legal basis is Art.&nbsp;6(1)(b) GDPR insofar as your enquiry relates to a contract or its initiation, and otherwise our legitimate interest in responding to enquiries (Art.&nbsp;6(1)(f) GDPR). The data is deleted as soon as it is no longer required for handling the enquiry and no statutory retention obligations apply.
+
+## 6. Contact via WhatsApp
+
+You can reach us via WhatsApp. The WhatsApp button on this website is a simple link; data is only transferred once you click it and send us a message. For users in the EU, the provider of the service is WhatsApp Ireland Limited (Dublin, Ireland), a company of Meta Platforms, Inc. (USA). In doing so, we process your telephone number, your WhatsApp name and the content of your messages; WhatsApp itself additionally processes metadata of the communication and may transfer data to the USA. Meta Platforms, Inc. is certified under the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR).
+
+The legal basis for our processing is Art.&nbsp;6(1)(b) GDPR for enquiries relating to an order, and otherwise Art.&nbsp;6(1)(f) GDPR. If you do not wish to use WhatsApp, you can equally reach us by email, telephone or via the contact form. Information on data processing by WhatsApp can be found in the <a href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noopener">WhatsApp privacy policy</a>.
+
+<h2 id="calendly">7. Online Appointment Booking via Calendly</h2>
+
+For the free initial consultation, you can book an appointment via Calendly on our page /en/book-a-call. The provider is Calendly LLC (USA). The appointment calendar is embedded in our website but is only loaded once you consent to this by clicking “Load calendar”; until then, no data is transferred to Calendly. After loading, your browser transmits your IP address to Calendly, and Calendly sets its own cookies. When you book, Calendly processes the details you enter there (name, email address, telephone number, preferred appointment and your message) and makes them available to us to prepare the conversation.
+
+The legal basis for loading the calendar is your consent (Art.&nbsp;6(1)(a) GDPR, § 165(3) TKG 2021); you can withdraw it at any time by leaving the page or deleting the cookies in your browser. The legal basis for the booking itself is Art.&nbsp;6(1)(b) GDPR (initiation of a contract). Calendly is certified under the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR) and additionally bases transfers on EU Standard Contractual Clauses. Further information can be found in the <a href="https://calendly.com/legal/privacy-notice" rel="noopener">Calendly privacy notice</a>. If you do not wish to use Calendly, simply do not load the calendar and arrange the appointment by email, telephone, WhatsApp or via the contact form.
+
+## 8. Contact Form
+
+You can send us an enquiry via the contact form on our website. The details you enter are processed: name, email address and – if provided – company, telephone number, preferred contact times and the content of your message.
+
+The legal basis is Art.&nbsp;6(1)(b) GDPR insofar as your enquiry relates to a contract or its initiation, and otherwise our legitimate interest in responding to enquiries (Art.&nbsp;6(1)(f) GDPR). Separate consent is not required for this.
+
+Your enquiry is transmitted to us by email via the email delivery service Resend (Resend, Inc., USA), which acts as a processor on our behalf. Resend is certified under the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR); in addition, EU Standard Contractual Clauses have been agreed with Resend (Art.&nbsp;46(2)(c) GDPR). We do not store your enquiry in a database of our own; it is received exclusively in our email inbox and is deleted as soon as it is no longer required for handling and no statutory retention obligations prevent this.
+
+The form contains a field invisible to you to fend off automated spam submissions. No personal data is collected in this process.
+
+## 9. Processing in the USA
+
+Alpine Atlantic LLC has its registered office in the USA. Data that you provide to us via this website, by email, telephone or WhatsApp is therefore processed by us in the USA; our email inbox is operated by a provider in the USA. For the USA, an adequacy decision of the European Commission exists only for companies certified under the EU-U.S. Data Privacy Framework. For the service providers we use, the respective basis is stated above.
+
+## 10. Cookies, Fonts and Audience Measurement
+
+This website does not set any tracking cookies and does not integrate any advertising networks. Third-party cookies are only set if you expressly load the Calendly appointment calendar on the page /en/book-a-call (see section 7).
+
+**Cloudflare Web Analytics** is used to measure visitor numbers. This service works without cookies and without cross-device recognition; only aggregated metrics such as page views and loading times are collected. The legal basis is our legitimate interest in a technically stable website that meets users’ needs (Art.&nbsp;6(1)(f) GDPR). The provider is Cloudflare, Inc. Further information can be found in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.
+
+The fonts used are delivered from our own server. When you access the website, no connection is therefore established to Google Fonts or other external font providers; your IP address is not transmitted to third parties for this purpose.
+
+## 11. Your Rights
+
+You have the following rights:
+
+- access to the data stored about you (Art. 15 GDPR)
+- rectification of inaccurate data (Art. 16 GDPR)
+- erasure (Art. 17 GDPR) and restriction of processing (Art. 18 GDPR)
+- data portability (Art. 20 GDPR)
+- objection to the processing (Art. 21 GDPR)
+- lodging a complaint with a data protection supervisory authority
+
+To exercise your rights, an email to [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd) is sufficient.
+
+*Last updated: November 2026*

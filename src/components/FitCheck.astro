@@ -1,8 +1,9 @@
 ---
-import { fit } from '../data/fit';
+import { inhalte } from '../inhalte';
 import Section from './Section.astro';
 import Icon from './Icon.astro';
 
+const { fit } = inhalte(Astro.url);
 const columns = [
   { cls: 'fit fit-ja', icon: 'check' as const, ...fit.yes },
   { cls: 'fit fit-nein', icon: 'x-close' as const, ...fit.no },

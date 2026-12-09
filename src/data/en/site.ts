@@ -1,0 +1,137 @@
+/** English version of site.ts: company data, contact channels, navigation, footer and meta defaults. */
+import type { Link } from '../types';
+import { site as de } from '../site';
+
+export const site = {
+  ...de,
+  lang: 'en',
+  locale: 'en_US',
+  whatsapp: {
+    ...de.whatsapp,
+    defaultText: 'Hello! I’m interested in a free initial consultation.',
+  },
+  /** Booking page with the embedded calendar – every appointment button points here */
+  terminPage: '/en/book-a-call',
+  founder: { ...de.founder, roleDe: 'Managing Director' },
+
+  meta: {
+    ...de.meta,
+    title: 'PLC, Software & AI Services for SMEs | Alpine Atlantic',
+    description:
+      'IT and engineering services for industry and SMEs in Austria, Germany and Switzerland: PLC programming, software, AI automation, websites and server maintenance at a fixed price.',
+    ogImageAlt:
+      'Alpine Atlantic – control engineering and software from a single source, IT services for Austria, Germany and Switzerland',
+  },
+
+  schema: {
+    ...de.schema,
+    description:
+      'IT services for small and medium-sized businesses: PLC programming, software development, AI automation, website, shop and app development, SEO, engineering & automotive software, 24/7 technical support.',
+    areaServed: ['Austria', 'Germany', 'Switzerland'],
+    offerCatalogName: 'Services',
+  },
+} as const;
+
+/** Recurring labels in header, footer and controls. */
+export const ui = {
+  wordmarkTop: 'back to top',
+  wordmarkHome: 'to the home page',
+  mainNav: 'Main navigation',
+  headerCta: { long: 'Book a consultation', short: 'Book a call' },
+  footerNav: 'Footer',
+  footerBrandText:
+    'Software and engineering services for small and medium-sized businesses in Austria, Germany and Switzerland.',
+  waFloat: 'WhatsApp',
+  /** Light/dark switch: only the word is visible, the suffix is for screen readers */
+  theme: { dark: 'Dark', light: 'Light', suffix: 'mode' },
+  waAria: `Message us on WhatsApp: ${site.whatsapp.display}`,
+  whatsappFooter: 'WhatsApp',
+  /** Language switch */
+  language: { label: 'Deutsch', short: 'DE', aria: 'Diese Seite auf Deutsch' },
+  /** Shared labels of the service and industry pages */
+  sub: {
+    pathAria: 'Path',
+    heroCta: 'Book a free consultation',
+    tocTitle: 'On this page',
+    faqTitle: 'Frequently asked questions',
+    breadcrumbHome: 'Home',
+    ctaTag: 'Free initial consultation',
+    ctaMain: 'Book a consultation online',
+    ctaForm: 'Use the contact form',
+    ctaMail: 'Send an email',
+    ctaWhatsapp: 'WhatsApp',
+    phoneShort: 'Tel.',
+    serviceArea: ['AT', 'DE', 'CH'],
+    legalKicker: 'Legal',
+  },
+} as const;
+
+/** Header: info bar (desktop only), logo, mobile menu. */
+export const header = {
+  topbar: {
+    available: 'Available 24/7',
+    check: { label: 'Free website check', href: '/en/website-check' } as Link,
+  },
+  menuOpen: 'Menu',
+  menuGroups: { services: 'Services', branches: 'Industries', company: 'Company' },
+  menuAllServices: { label: 'All services at a glance', href: '#leistungen' } as Link,
+  call: 'Call',
+};
+
+/** “Services” dropdown: two groups with a short line per service. */
+export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[] = [
+  {
+    title: 'Industry & control engineering',
+    links: [
+      { label: 'PLC programming', href: '/en/plc-programming', hint: 'New builds, extensions, retrofits' },
+      { label: 'PLC troubleshooting', href: '/en/plc-troubleshooting', hint: 'Machine down? Help around the clock' },
+      { label: 'External PLC programmer', href: '/en/plc-programmer', hint: 'Extra capacity when you need it' },
+      { label: 'Engineering & automotive', href: '/en/automotive-software', hint: 'From small jobs to large plants' },
+    ],
+  },
+  {
+    title: 'Software, AI & web',
+    links: [
+      { label: 'AI automation', href: '/en/ai-automation', hint: 'Quotes, invoices, documents' },
+      { label: 'Website, shop, CRM & app', href: '/en/web-development', hint: 'Pay on completion available' },
+      { label: 'Shopware', href: '/en/shopware', hint: 'Shopware 6, migration from Shopware 5, plugins' },
+      { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
+      { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
+      { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
+    ],
+  },
+];
+
+/** Main navigation. Anchors (#…) point to sections of the home page; on subpages /en/ is prepended. */
+export const nav: (Link & { dropdown?: 'branches' | 'services' })[] = [
+  { label: 'Services', href: '#leistungen', dropdown: 'services' },
+  { label: 'Industries', href: '#branchen', dropdown: 'branches' },
+  { label: 'Process', href: '#ablauf' },
+  { label: 'Projects', href: '#projekte' },
+  { label: 'About', href: '#ueber-uns' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+/** Footer. The “Services” and “Industries” columns come from services.ts and branches.ts. */
+export const footer = {
+  headings: { services: 'Services', branches: 'Industries', company: 'Company' },
+  company: [
+    { label: 'Process', href: '#ablauf' },
+    { label: 'Projects', href: '#projekte' },
+    { label: 'About us', href: '#ueber-uns' },
+    { label: 'FAQ', href: '#faq' },
+    { label: 'Contact form', href: '#kontakt' },
+    { label: 'Guide: Google updates', href: '/en/google-core-update' },
+    { label: 'LinkedIn', href: site.linkedin, external: true },
+    { label: 'GitHub', href: site.github, external: true },
+  ] as Link[],
+  calendlyLabel: 'Book a consultation',
+  location: 'Albuquerque, New Mexico, USA',
+  area: 'For businesses in Austria, Germany and Switzerland',
+  toTop: 'Back to top',
+  legal: [
+    { label: 'Legal notice', href: '/en/imprint' },
+    { label: 'Privacy', href: '/en/privacy' },
+    { label: 'Terms', href: '/en/terms' },
+  ] as Link[],
+};

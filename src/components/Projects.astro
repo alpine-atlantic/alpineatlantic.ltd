@@ -1,11 +1,12 @@
 ---
-import { projects, projectLabel, factLabels } from '../data/projects';
+import { inhalte } from '../inhalte';
 import { pad } from '../lib/links';
 import Section from './Section.astro';
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 import RichText from './RichText.astro';
 import Testimonials from './Testimonials.astro';
+const { projects, projectLabel, factLabels } = inhalte(Astro.url);
 ---
 <Section id="projekte">
   <div class="projects">

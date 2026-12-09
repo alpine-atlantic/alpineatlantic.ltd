@@ -1,0 +1,70 @@
+/** English project references. Images are shared with the German version; only texts differ. */
+import type { Project } from '../projects';
+import { projects as de } from '../projects';
+
+export const projectLabel = 'Project';
+export const factLabels = { branche: 'Industry', leistung: 'Service', website: 'Website' };
+
+/** Same order as the German list – image, link and website label are taken from there. */
+const texte: Pick<Project, 'title' | 'text' | 'branche' | 'leistung'>[] & { alt: string }[] = [
+  {
+    title: 'VPU preparation',
+    text: 'Online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
+    branche: 'Traffic psychology, e-learning',
+    leistung: 'Web development, online training, payment processing',
+    alt: 'Home page of the VPU preparation platform with a photo of a test station and a button for the free initial call',
+  },
+  {
+    title: 'Inventurklar',
+    text: 'Stocktaking app for production and warehouse businesses: stick a label on the material, scan it with a phone, enter the counted quantity. The stock list shows what should be there, what was counted and where it differs. Lists come in from Excel and go back to the office as an Excel file with a log.',
+    branche: 'Trades, production, warehousing',
+    leistung: 'Subscription web app, label printing, Excel import and export',
+    alt: 'Home page of the stocktaking app Inventurklar with an example stock list',
+  },
+  {
+    title: 'Alpine Ride',
+    text: 'Website with a fixed-price calculator and online booking for a Tyrolean transfer service: pick a route, see the price, book in two minutes – in five languages: German, English, Dutch, Danish and Russian.',
+    branche: 'Tourism, transfer service',
+    leistung: 'Website, price calculator, online booking',
+    alt: 'Home page of the transfer website Alpine Ride with a booking form for Innsbruck airport transfers',
+  },
+  {
+    title: 'Beet & Wasser',
+    text: 'Raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
+    branche: 'Gardening, online magazine',
+    leistung: 'Website, fill calculator, SEO',
+    alt: 'Home page of the raised-bed magazine Beet & Wasser with an illustration of a gardener watering a raised bed',
+  },
+  {
+    title: 'Mary Jane Austria',
+    text: 'Journal for cannabis culture in Austria: glossary, guides, recipes with food-grade hemp and legal topics – including the archive of the initiative for fair THC limits in road traffic.',
+    branche: 'Online magazine, cannabis culture',
+    leistung: 'Magazine website, SEO',
+    alt: 'Home page of the magazine Mary Jane Austria with entry points to glossary, guides, recipes and law',
+  },
+  {
+    title: 'Prince Properties',
+    text: 'Trilingual website (German, English, Thai) for a real estate agency in Pattaya: properties to buy and rent with photos, guides for buyers from abroad, and inquiries sent straight to the agency.',
+    branche: 'Real estate, Thailand',
+    leistung: 'Multilingual website, server & hosting',
+    alt: 'Home page of Prince Properties with a night view over the bay of Pattaya',
+  },
+  {
+    title: 'Schadensbörse',
+    text: [
+      'Consumer guide for Germany with more than 100 pages on cancellations, damage claims, housing, cars and starting a business, including a guide to how Germans can ',
+      { text: 'set up a US LLC', href: 'https://schadensboerse.de/us-llc-gruenden' },
+      ' (in German). Built as a static site, with instant search, templates and its own classifieds market.',
+    ],
+    branche: 'Consumer guide',
+    leistung: 'Website, search, classifieds, SEO',
+    alt: 'Home page of the consumer guide Schadensbörse with a button for writing a free cancellation letter',
+  },
+];
+
+if (texte.length !== de.length) throw new Error('en/projects.ts: number of projects differs from the German list');
+
+export const projects: Project[] = de.map((p, i) => {
+  const { alt, ...t } = texte[i];
+  return { ...p, ...t, image: { ...p.image, alt } };
+});

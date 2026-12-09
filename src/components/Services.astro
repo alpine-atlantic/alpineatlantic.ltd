@@ -1,10 +1,11 @@
 ---
-import { focusService as f, services } from '../data/services';
+import { inhalte } from '../inhalte';
 import { pad } from '../lib/links';
 import Section from './Section.astro';
 import Img from './Img.astro';
 import RichText from './RichText.astro';
 import Icon from './Icon.astro';
+const { focusService: f, services } = inhalte(Astro.url);
 ---
 <Section id="leistungen">
   <div class="sps-block">

@@ -9,8 +9,8 @@ import FaqList from './FaqList.astro';
 import RichText from './RichText.astro';
 import Icon from './Icon.astro';
 import type { SubPage } from '../data/types';
-import { site, ui } from '../data/site';
-import { breadcrumbList, service } from '../lib/schema';
+import { inhalte } from '../inhalte';
+import { breadcrumbList, service, article } from '../lib/schema';
 import { whatsappHref, mailHref } from '../lib/links';
 
 interface Props {
@@ -18,6 +18,8 @@ interface Props {
 }
 
 const { seite: s } = Astro.props;
+const d = inhalte(s.path);
+const { site, ui } = d;
 const t = ui.sub;
 
 const toc = [
@@ -28,14 +30,17 @@ const toc = [
 ];
 
 const schema = [
-  breadcrumbList([...(s.breadcrumb ?? []), { name: s.breadcrumbName, href: s.path }]),
-  ...(s.service ? [service(s.service, s.path)] : []),
+  breadcrumbList(d, [...(s.breadcrumb ?? []), { name: s.breadcrumbName, href: s.path }]),
+  ...(s.service ? [service(d, s.service, s.path)] : []),
+  ...(s.article ? [article(d, { headline: s.hero.title, description: s.description, ...s.article }, s.path)] : []),
 ];
 ---
 <BaseLayout
   title={s.title}
   description={s.description}
   canonical={s.path}
+  ogImage={s.article?.ogImage}
+  ogImageAlt={s.article?.ogImageAlt}
   faq={s.faq}
   schema={schema}
   waText={s.waText}
@@ -83,7 +88,7 @@ const schema = [
       <div class="cta-actions">
         <a href={site.terminPage} class="btn"><Icon name="calendar" />{t.ctaMain}</a>
         <div class="cta-grid">
-          <a href="/#kontakt" class="btn btn-outline"><Icon name="edit" />{t.ctaForm}</a>
+          <a href={`${d.home}#kontakt`} class="btn btn-outline"><Icon name="edit" />{t.ctaForm}</a>
           <a href={mailHref(s.cta.mailSubject)} class="btn btn-outline"><Icon name="mail" />{t.ctaMail}</a>
           <a href={whatsappHref(s.waText)} class="btn btn-outline" target="_blank" rel="noopener"><Icon name="message-chat" />{t.ctaWhatsapp}</a>
         </div>

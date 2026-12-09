@@ -167,8 +167,12 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 /* Kopfzeile: erst ab 900 px (auf dem Handy steht er im Menü und in der Fußzeile) */
 .theme-toggle-kopf { display: none; }
 @media (min-width: 900px) { .theme-toggle-kopf:not([hidden]) { display: inline-flex; } }
-.mnav-theme { padding-top: 14px; }
-.mnav-theme .theme-toggle { margin-left: -10px; }
+.mnav-theme { padding-top: 14px; display: flex; align-items: center; gap: 4px; margin-left: -10px; }
+/* Sprachumschalter (Deutsch/English): gleiche Optik wie der Hell/Dunkel-Knopf */
+.mnav-panel .mnav-lang, .topbar-lang { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.mnav-panel .mnav-lang { min-height: 40px; padding: 6px 10px; border: 0; color: var(--tinte); font: 500 14px/20px var(--sans); }
+.mnav-lang:hover, .topbar-lang:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mnav-lang .ico { width: 16px; height: 16px; stroke-width: 2.25; }
 .footer-legal .theme-toggle { min-height: 0; padding: 4px 0; color: var(--platin-2); font: 400 13px/1.5 var(--sans); }
 .footer-legal .theme-toggle:hover { color: var(--weiss); }
 @media (max-width: 899px) { .footer-legal .theme-toggle { padding: 10px 0; } }

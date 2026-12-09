@@ -1,7 +1,6 @@
 ---
-import { site, ui, footer } from '../data/site';
-import { allServices } from '../data/services';
-import { branches } from '../data/branches';
+import { inhalte } from '../inhalte';
+import { gegenstueck } from '../i18n';
 import { homeHref, whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
 import Icon from './Icon.astro';
 import WordmarkInhalt from './WordmarkInhalt.astro';
@@ -22,6 +21,7 @@ interface Props {
   waFloat?: boolean;
 }
 
+const { site, ui, footer, allServices, branches, home } = inhalte(Astro.url);
 const {
   onHome = false,
   current = [],
@@ -29,7 +29,8 @@ const {
   waLabel = ui.waFloat,
   waFloat = true,
 } = Astro.props;
-const href = (h: string) => homeHref(h, onHome);
+const href = (h: string) => homeHref(h, onHome, home);
+const andere = gegenstueck(current[0] ?? Astro.url.pathname)?.href ?? (home === '/' ? '/en' : '/');
 const serviceLinks = allServices.filter((s) => s.page && s.footerLabel);
 const footerHrefs = [...serviceLinks.map((s) => s.page), ...branches.map((b) => b.href), ...footer.legal.map((l) => l.href)];
 const aktiv = current.find((p) => footerHrefs.includes(p));
@@ -75,6 +76,7 @@ const cur = (h: string) => (h === aktiv ? 'page' : undefined);
       </div>
       <div class="footer-legal">
         {footer.legal.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
+        <a href={andere} hreflang={ui.language.short.toLowerCase()} lang={ui.language.short.toLowerCase()} aria-label={ui.language.aria}>{ui.language.label}</a>
         <ThemeToggle class="theme-toggle-fuss" />
         <a href="#" class="footer-top-link">{footer.toTop}<Icon name="arrow-up" /></a>
       </div>

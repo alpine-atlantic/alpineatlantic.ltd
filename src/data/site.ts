@@ -9,7 +9,7 @@ export const site = {
   locale: 'de_DE',
   themeColor: '#152637',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '47', icons: '3' },
+  assetVersion: { fonts: '5', style: '48', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   year: 2026,
 
@@ -83,6 +83,8 @@ export const ui = {
   theme: { dark: 'Dunkel', light: 'Hell', suffix: 'darstellen' },
   waAria: `Per WhatsApp schreiben: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
+  /** Sprachumschalter */
+  language: { label: 'English', short: 'EN', aria: 'This page in English' },
   /** Gemeinsame Beschriftungen der Leistungs- und Branchenseiten */
   sub: {
     pathAria: 'Pfad',
@@ -97,6 +99,7 @@ export const ui = {
     ctaWhatsapp: 'WhatsApp',
     phoneShort: 'Tel.',
     serviceArea: ['AT', 'DE', 'CH'],
+    legalKicker: 'Rechtliches',
   },
 } as const;
 
@@ -155,6 +158,7 @@ export const footer = {
     { label: 'Über uns', href: '#ueber-uns' },
     { label: 'Häufige Fragen', href: '#faq' },
     { label: 'Kontaktformular', href: '#kontakt' },
+    { label: 'Ratgeber: Google-Updates', href: '/google-core-update' },
     { label: 'LinkedIn', href: site.linkedin, external: true },
     { label: 'GitHub', href: site.github, external: true },
   ] as Link[],

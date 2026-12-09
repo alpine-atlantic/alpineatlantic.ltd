@@ -3,7 +3,8 @@
  * Grundgerüst jeder Seite: <head> mit Meta-, Open-Graph- und Schema.org-Angaben, SVG-Sprite,
  * Kopf- und Fußzeile. Unterseiten setzen title, description und canonical; der Rest hat Standardwerte.
  */
-import { site } from '../data/site';
+import { inhalte } from '../inhalte';
+import { fassungen } from '../i18n';
 import type { FaqItem } from '../data/faq';
 import { absUrl } from '../lib/links';
 import { organisation, founder, website, webPage, faqPage, graphJson } from '../lib/schema';
@@ -38,6 +39,8 @@ interface Props {
   mainClass?: string;
 }
 
+const d = inhalte(Astro.url);
+const { site } = d;
 const {
   title = site.meta.title,
   description = site.meta.description,
@@ -57,7 +60,9 @@ const {
 
 const url = absUrl(canonical);
 const image = absUrl(ogImage);
-const graph = graphJson([organisation(), founder(), website(), webPage(url, title, description), ...(faq ? [faqPage(faq, url)] : []), ...schema]);
+const graph = graphJson([organisation(d), founder(d), website(d), webPage(d, url, title, description), ...(faq ? [faqPage(faq, url)] : []), ...schema]);
+/** hreflang nur für indexierbare Seiten mit Gegenstück in der anderen Sprache */
+const paar = noindex ? undefined : fassungen(canonical);
 const v = site.assetVersion;
 ---
 <!DOCTYPE html>
@@ -69,6 +74,9 @@ const v = site.assetVersion;
   <meta name="description" content={description}>
   <meta name="robots" content={noindex ? 'noindex, follow' : site.meta.robots}>
   {!noindex && <link rel="canonical" href={url}>}
+  {paar && <link rel="alternate" hreflang="de" href={absUrl(paar.de)}>}
+  {paar && <link rel="alternate" hreflang="en" href={absUrl(paar.en)}>}
+  {paar && <link rel="alternate" hreflang="x-default" href={absUrl(paar.de)}>}
   <meta name="author" content={site.meta.author}>
   <meta name="copyright" content={site.meta.copyright}>
   <meta name="facebook-domain-verification" content={site.facebookDomainVerification}>
@@ -84,6 +92,7 @@ const v = site.assetVersion;
   <meta property="og:image:width" content={String(site.meta.ogImageWidth)}>
   <meta property="og:image:height" content={String(site.meta.ogImageHeight)}>
   <meta property="og:locale" content={site.locale}>
+  {paar && <meta property="og:locale:alternate" content={d.lang === 'en' ? 'de_DE' : 'en_US'}>}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
