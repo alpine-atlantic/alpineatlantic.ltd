@@ -11,8 +11,15 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '49', icons: '3' },
+  assetVersion: { fonts: '5', style: '50', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
+  /**
+   * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
+   * in der Datenschutzauswahl. Leer = keine Reichweitenmessung, dann erscheint auch keine Datenschutzauswahl.
+   */
+  analyticsToken: '04396602e05f416b97f172359322cb5d',
+  /** Registrierung der LLC – wie im Impressum */
+  registration: { state: 'New Mexico', entityId: '0008085271' },
   year: 2026,
 
   email: 'info@alpineatlantic.ltd',
@@ -87,6 +94,16 @@ export const ui = {
   whatsappFooter: 'WhatsApp',
   /** Sprachumschalter */
   language: { label: 'English', short: 'EN', aria: 'This page in English' },
+  /** Datenschutzauswahl (erscheint nur, wenn site.analyticsToken gesetzt ist) */
+  consent: {
+    title: 'Datenschutzauswahl',
+    text: 'Wir speichern nur notwendige Einstellungen wie Ihre Wahl zwischen Hell und Dunkel. Die Reichweitenmessung mit Cloudflare Web Analytics (ohne Cookies) läuft nur mit Ihrer Einwilligung.',
+    more: 'Mehr in der Datenschutzerklärung',
+    moreHref: '/datenschutz#reichweitenmessung',
+    necessary: 'Nur notwendig',
+    allow: 'Analytics erlauben',
+    settings: 'Cookie-Einstellungen',
+  },
   /** Gemeinsame Beschriftungen der Leistungs- und Branchenseiten */
   sub: {
     pathAria: 'Pfad',
@@ -153,21 +170,28 @@ export const nav: (Link & { dropdown?: 'branches' | 'services' })[] = [
 
 /** Fußzeile. Die Spalten „Leistungen“ und „Branchen“ entstehen aus services.ts und branches.ts. */
 export const footer = {
-  headings: { services: 'Leistungen', branches: 'Branchen', company: 'Unternehmen' },
+  headings: { services: 'Leistungen', branches: 'Branchen', company: 'Unternehmen', legal: 'Rechtliches', contact: 'Kontakt' },
+  /** Pillen-Knopf unter der Leistungsspalte (wie yutt.de) */
+  allServices: { label: 'Alle Leistungen', href: '#leistungen' } as Link,
   company: [
     { label: 'Ablauf', href: '#ablauf' },
     { label: 'Projekte', href: '#projekte' },
     { label: 'Über uns', href: '#ueber-uns' },
     { label: 'Häufige Fragen', href: '#faq' },
-    { label: 'Kontaktformular', href: '#kontakt' },
     { label: 'Ratgeber: Google-Updates', href: '/google-core-update' },
+  ] as Link[],
+  /** Spalte „Kontakt“: nach E-Mail, Telefon und WhatsApp */
+  contactLinks: [
+    { label: 'Kontaktformular', href: '#kontakt' },
     { label: 'LinkedIn', href: site.linkedin, external: true },
     { label: 'GitHub', href: site.github, external: true },
   ] as Link[],
-  /** Kontaktwege unter der Markenbeschreibung */
+  /** Knöpfe rechts neben der Marke */
   calendlyLabel: 'Erstgespräch buchen',
+  /** Anschrift und Registrierung unter der Markenbeschreibung (wie foxx-ai.com) */
+  addressLines: ['1209 Mountain Road Pl NE, Ste N', 'Albuquerque, NM 87110, USA'],
+  registration: `Registriert in ${site.registration.state}, USA. Entity ID ${site.registration.entityId}`,
   /** Unterste Zeile */
-  location: 'Albuquerque, New Mexico, USA',
   area: 'Für Betriebe in Österreich, Deutschland und der Schweiz',
   toTop: 'Nach oben',
   legal: [

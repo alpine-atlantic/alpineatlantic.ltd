@@ -68,7 +68,17 @@ Die Alpine Atlantic LLC hat ihren Sitz in den USA. Daten, die Sie uns über dies
 
 Diese Website setzt keine Tracking-Cookies und bindet keine Werbenetzwerke ein. Cookies von Drittanbietern entstehen nur, wenn Sie auf der Seite /termin den Terminkalender von Calendly ausdrücklich laden (siehe Abschnitt 7).
 
-Zur Messung der Zugriffszahlen kommt **Cloudflare Web Analytics** zum Einsatz. Dieser Dienst arbeitet ohne Cookies und ohne geräteübergreifende Wiedererkennung; es werden ausschließlich aggregierte Kennzahlen wie Seitenaufrufe und Ladezeiten erhoben. Rechtsgrundlage ist unser berechtigtes Interesse an einer technisch stabilen und bedarfsgerechten Website (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Anbieter ist Cloudflare, Inc. Weitere Informationen finden Sie in der <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Datenschutzerklärung von Cloudflare</a>.
+<h3 id="lokale-einstellungen">Lokal gespeicherte Einstellungen</h3>
+
+Ihr Browser speichert im lokalen Speicher (localStorage) zwei Einstellungen: Ihre Wahl zwischen heller und dunkler Darstellung und Ihre Entscheidung in der Datenschutzauswahl samt Datum. Diese Angaben bleiben auf Ihrem Gerät und werden nicht an uns übermittelt. Sie sind unbedingt erforderlich, damit die Website die von Ihnen ausdrücklich gewählten Einstellungen beibehält (§ 165 Abs.&nbsp;3 TKG 2021, § 25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG); eine Einwilligung ist dafür nicht nötig. Sie können die Angaben jederzeit über die Einstellungen Ihres Browsers löschen.
+
+<h3 id="reichweitenmessung">Reichweitenmessung – nur mit Ihrer Einwilligung</h3>
+
+Wenn Sie in der Datenschutzauswahl auf „Analytics erlauben“ klicken, laden wir **Cloudflare Web Analytics**. Ohne diese Einwilligung wird das Messskript nicht geladen. Der Dienst arbeitet ohne Cookies und ohne geräteübergreifende Wiedererkennung; erhoben werden nur zusammengefasste Kennzahlen wie Seitenaufrufe, verweisende Seite, Land, Gerätetyp und Ladezeiten. Beim Laden des Skripts wird Ihre IP-Adresse technisch bedingt an Cloudflare übermittelt; nach Angaben von Cloudflare wird sie nicht zur Wiedererkennung oder Profilbildung verwendet.
+
+Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO, § 165 Abs.&nbsp;3 TKG 2021, § 25 Abs.&nbsp;1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen: Klicken Sie in der Fußzeile auf „Cookie-Einstellungen“ und wählen Sie „Nur notwendig“. Ihre Entscheidung gilt zwölf Monate; danach fragen wir erneut. Anbieter ist Cloudflare, Inc. (USA); Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert (Art.&nbsp;45 DSGVO). Weitere Informationen finden Sie in der <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Datenschutzerklärung von Cloudflare</a>.
+
+<h3 id="schriften">Schriften</h3>
 
 Die verwendeten Schriftarten werden von unserem eigenen Server ausgeliefert. Beim Aufruf der Website wird daher keine Verbindung zu Google Fonts oder anderen externen Schriftanbietern hergestellt; Ihre IP-Adresse wird zu diesem Zweck nicht an Dritte übermittelt.
 
@@ -85,4 +95,4 @@ Sie haben das Recht auf:
 
 Zur Ausübung Ihrer Rechte genügt eine E-Mail an [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd).
 
-*Stand: November 2026*
+*Stand: Dezember 2026*

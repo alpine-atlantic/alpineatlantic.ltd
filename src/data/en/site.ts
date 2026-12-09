@@ -48,6 +48,16 @@ export const ui = {
   whatsappFooter: 'WhatsApp',
   /** Language switch */
   language: { label: 'Deutsch', short: 'DE', aria: 'Diese Seite auf Deutsch' },
+  /** Privacy choice (only shown when site.analyticsToken is set) */
+  consent: {
+    title: 'Privacy choice',
+    text: 'We only store necessary settings such as your choice between light and dark. Audience measurement with Cloudflare Web Analytics (no cookies) only runs with your consent.',
+    more: 'More in the privacy policy',
+    moreHref: '/en/privacy#audience-measurement',
+    necessary: 'Necessary only',
+    allow: 'Allow analytics',
+    settings: 'Cookie settings',
+  },
   /** Shared labels of the service and industry pages */
   sub: {
     pathAria: 'Path',
@@ -114,19 +124,23 @@ export const nav: (Link & { dropdown?: 'branches' | 'services' })[] = [
 
 /** Footer. The “Services” and “Industries” columns come from services.ts and branches.ts. */
 export const footer = {
-  headings: { services: 'Services', branches: 'Industries', company: 'Company' },
+  headings: { services: 'Services', branches: 'Industries', company: 'Company', legal: 'Legal', contact: 'Contact' },
+  allServices: { label: 'All services', href: '#leistungen' } as Link,
   company: [
     { label: 'Process', href: '#ablauf' },
     { label: 'Projects', href: '#projekte' },
     { label: 'About us', href: '#ueber-uns' },
     { label: 'FAQ', href: '#faq' },
-    { label: 'Contact form', href: '#kontakt' },
     { label: 'Guide: Google updates', href: '/en/google-core-update' },
+  ] as Link[],
+  contactLinks: [
+    { label: 'Contact form', href: '#kontakt' },
     { label: 'LinkedIn', href: site.linkedin, external: true },
     { label: 'GitHub', href: site.github, external: true },
   ] as Link[],
   calendlyLabel: 'Book a consultation',
-  location: 'Albuquerque, New Mexico, USA',
+  addressLines: ['1209 Mountain Road Pl NE, Ste N', 'Albuquerque, NM 87110, USA'],
+  registration: `Registered in ${site.registration.state}, USA. Entity ID ${site.registration.entityId}`,
   area: 'For businesses in Austria, Germany and Switzerland',
   toTop: 'Back to top',
   legal: [

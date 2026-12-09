@@ -133,7 +133,6 @@ figcaption.mono, .pathline, .subfacts dt, .direct-item > .mono, .testimonial .mo
 .section-label span + span { font-weight: 500; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
 .service-num { font: 500 14px/1 var(--sans); letter-spacing: 0; color: var(--tinte-3); font-variant-numeric: tabular-nums; }
 .facts dt { font: 500 14px/1.6 var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinte-3); }
-.footer-col .mono { font-weight: 600; color: var(--rahmen-text-2); }
 
 /* Startbereich: Überzeile als Untitled-Badge mit Punkt */
 .hero-text > .mono {

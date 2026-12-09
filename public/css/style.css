@@ -443,32 +443,51 @@ html.mnav-offen .wa-float { display: none; }
 .direct-item .name { font: 400 16px/1.5 var(--sans); color: var(--tinte); }
 .direct-item.rule { border-top: 1px solid var(--linie); padding-top: 24px; }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (Dezember 2026, nach yutt.de und foxx-ai.com) ---------- */
 .site-footer { background: var(--fuss); color: var(--rahmen-text); border-top: 3px solid var(--bronze); overflow: hidden; }
 .footer-inner { padding: clamp(56px, 7vw, 88px) var(--gutter) 88px; /* Platz für den schwebenden WhatsApp-Knopf */ display: flex; flex-direction: column; gap: clamp(40px, 5vw, 56px); }
-.footer-top { display: flex; flex-wrap: wrap; gap: 48px 64px; justify-content: space-between; }
-.footer-brand { flex: 1 1 300px; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
+/* Kopf: Marke mit Anschrift und Registrierung links, die beiden Hauptwege rechts */
+.footer-head { display: flex; flex-wrap: wrap; gap: 32px 64px; justify-content: space-between; align-items: flex-start; }
+.footer-brand { flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 18px; }
 .footer-brand .wordmark { color: var(--wortmarke); padding: 0; }
-.footer-brand p { margin: 0; font: 400 15px/1.6 var(--sans); color: var(--rahmen-text-2); }
-/* Kontaktwege unter der Markenbeschreibung */
-.footer-contact { list-style: none; margin: 4px 0 0; padding: 20px 0 0; border-top: 1px solid var(--rahmen-linie); display: flex; flex-direction: column; gap: 12px; }
-.footer-contact li { display: flex; align-items: center; gap: 12px; }
-.footer-contact .ico { width: 16px; height: 16px; color: var(--rahmen-text-2); }
-.footer-contact a { font: 400 15px/1.4 var(--sans); color: var(--rahmen-text); text-decoration: none; white-space: nowrap; padding: 2px 0; }
-.footer-contact a:hover { color: var(--rahmen-stark); text-decoration: underline; text-underline-offset: 4px; }
-.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; flex: 2 1 520px; }
-.footer-col { display: flex; flex-direction: column; gap: 14px; }
-.footer-col .mono { color: var(--rahmen-text-2); line-height: 1; padding-bottom: 4px; }
-.footer-col a { font: 400 15px/1.4 var(--sans); color: var(--rahmen-text); text-decoration: none; padding: 3px 0; overflow-wrap: anywhere; }
+.footer-brand p { margin: 0; font: 400 15px/1.6 var(--sans); color: var(--rahmen-text); }
+.footer-address { display: flex; flex-direction: column; gap: 2px; font: 400 14px/1.55 var(--sans); font-style: normal; color: var(--rahmen-text-2); }
+.footer-reg { margin-top: 8px; }
+.footer-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Spalten unter einer Verlaufslinie, Überschriften klein in Versalien und Bronze */
+.footer-nav {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 40px 32px;
+  padding-top: clamp(40px, 5vw, 56px);
+  background: linear-gradient(90deg, transparent, var(--ton-linie) 15%, var(--ton-linie) 85%, transparent) top / 100% 1px no-repeat;
+}
+.footer-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.footer-heading { margin: 0; max-width: none; font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--akzent); }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+/* Links dezent unterstrichen (wie foxx-ai.com), beim Überfahren Bronze */
+.footer-col a, .footer-linkbtn {
+  font: 400 15px/1.45 var(--sans); color: var(--rahmen-text); overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ton-linie); text-underline-offset: 5px;
+}
+.footer-col a:hover, .footer-col a[aria-current="page"], .footer-linkbtn:hover { color: var(--rahmen-stark); text-decoration-color: var(--akzent); }
+.footer-linkbtn { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.footer-linkbtn[hidden] { display: none; }
 .footer-col a .ico { width: .8em; height: .8em; margin-left: .35em; vertical-align: -.05em; color: var(--rahmen-text-2); }
-.footer-col a:hover, .footer-col a[aria-current="page"] { color: var(--rahmen-stark); text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 600px) { .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Pillen-Knopf „Alle Leistungen“ (wie yutt.de) */
+.footer-col a.footer-pill {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+  min-height: 44px; padding: 10px 18px; border: 1px solid var(--ton-linie); border-radius: 999px;
+  font-weight: 600; color: var(--rahmen-stark); text-decoration: none;
+}
+.footer-col a.footer-pill:hover { border-color: var(--akzent); }
+.footer-col a.footer-pill .ico { width: 16px; height: 16px; margin: 0; color: currentColor; }
+@media (max-width: 1099px) { .footer-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; } }
 .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px;
   border-top: 1px solid var(--rahmen-linie); padding-top: 24px;
   font: 400 13px/1.5 var(--sans); color: var(--rahmen-text-2);
 }
-.footer-meta, .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.footer-meta, .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0; }
 .footer-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .footer-meta .ico { width: 14px; height: 14px; }
 .footer-bottom a { color: var(--rahmen-text-2); text-decoration: none; padding: 4px 0; }
@@ -490,6 +509,24 @@ html.mnav-offen .wa-float { display: none; }
 }
 .wa-float:hover { background: var(--wa-hover); color: var(--rahmen-stark); }
 .wa-float .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--whatsapp); flex: none; }
+
+/* ---------- Datenschutzauswahl (wie foxx-ai.com): Karte unten rechts, zwei gleich große Knöpfe ---------- */
+.datenschutz {
+  position: fixed; right: 20px; bottom: 20px; z-index: 30; width: min(420px, calc(100vw - 40px));
+  display: flex; flex-direction: column; gap: 10px; padding: 20px;
+  background: var(--flaeche); color: var(--tinte); border: 1px solid var(--linie); border-radius: var(--uu-r-xl, 12px);
+  box-shadow: var(--uu-shadow-lg);
+}
+.datenschutz[hidden] { display: none; }
+.datenschutz-titel { margin: 0; max-width: none; font: 600 17px/1.3 var(--sans); letter-spacing: 0; }
+.datenschutz-text { margin: 0; font: 400 14px/1.55 var(--sans); color: var(--tinte-2); }
+.datenschutz-text a { color: var(--tinte); text-underline-offset: 3px; }
+.datenschutz-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 6px; }
+.datenschutz .btn { min-height: 44px; padding: 10px 14px; font-size: 15px; line-height: 1.25; white-space: normal; text-align: center; }
+.datenschutz .datenschutz-noetig { background: var(--tinte); color: var(--papier); }
+.datenschutz .datenschutz-noetig:hover { background: var(--tinte-sek); color: var(--papier); }
+html.datenschutz-offen .wa-float { display: none; }
+@media (max-width: 479px) { .datenschutz { left: 12px; right: 12px; bottom: 12px; width: auto; } }
 
 /* ---------- Leistungs-Unterseiten ---------- */
 .subhero { padding-top: clamp(48px, 8vw, 112px); display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px); }
@@ -622,10 +659,9 @@ html.mnav-offen .wa-float { display: none; }
 /* Handy und Tablet: Tippflächen mindestens ~40 px hoch. Wo nötig gleicht ein negativer Rand den
    zusätzlichen Innenabstand aus, damit sich das Layout nicht sichtbar verschiebt. */
 @media (max-width: 899px) {
-  .footer-col { gap: 0; }
-  .footer-col .mono { padding-bottom: 10px; }
-  .footer-col a, .footer-contact a, .footer-bottom a { padding: 10px 0; }
-  .footer-contact { gap: 0; }
+  .footer-col ul { gap: 0; }
+  .footer-col li > a, .footer-linkbtn { display: inline-block; padding: 9px 0; }
+  .footer-bottom a { padding: 10px 0; }
   .footer-legal { gap: 0 20px; }
   .subnav nav a { padding: 10px 0; }
   .pathline a { display: inline-block; padding: 12px 0; margin: -12px 0; }
@@ -655,10 +691,12 @@ html.mnav-offen .wa-float { display: none; }
 .termin-alt { display: flex; flex-direction: column; gap: 10px; }
 .termin-alt-title { font: 500 18px/1.3 var(--sans); }
 .termin-alt p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
-.termin-contact { border-top: 0; padding-top: 4px; }
-.termin-contact .ico { color: var(--akzent); }
-.termin-contact a { color: var(--tinte); }
-.termin-contact a:hover { color: var(--akzent); }
+.termin-contact { list-style: none; margin: 4px 0 0; padding: 4px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.termin-contact li { display: flex; align-items: center; gap: 12px; }
+.termin-contact .ico { width: 16px; height: 16px; color: var(--akzent); }
+.termin-contact a { font: 400 15px/1.4 var(--sans); color: var(--tinte); text-decoration: none; white-space: nowrap; padding: 2px 0; }
+.termin-contact a:hover { color: var(--akzent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 899px) { .termin-contact { gap: 0; } .termin-contact a { padding: 10px 0; } }
 .termin-box { min-height: 420px; }
 .termin-consent {
   display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 560px;

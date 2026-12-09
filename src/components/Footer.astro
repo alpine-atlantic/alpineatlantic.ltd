@@ -1,4 +1,10 @@
 ---
+/**
+ * Fußzeile (Dezember 2026, nach yutt.de und foxx-ai.com): oben Marke mit Anschrift und Registrierung, daneben die
+ * beiden Hauptwege (Termin, WhatsApp); unter einer Verlaufslinie fünf Spalten mit kleinen Versal-Überschriften –
+ * Leistungen (mit Pillen-Knopf „Alle Leistungen“), Branchen, Unternehmen, Rechtliches, Kontakt; ganz unten
+ * Copyright, Sprache, Hell/Dunkel und „Nach oben“, darunter der große Schriftzug.
+ */
 import { inhalte } from '../inhalte';
 import { gegenstueck } from '../i18n';
 import { homeHref, whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
@@ -35,47 +41,74 @@ const serviceLinks = allServices.filter((s) => s.page && s.footerLabel);
 const footerHrefs = [...serviceLinks.map((s) => s.page), ...branches.map((b) => b.href), ...footer.legal.map((l) => l.href)];
 const aktiv = current.find((p) => footerHrefs.includes(p));
 const cur = (h: string) => (h === aktiv ? 'page' : undefined);
+/** Datenschutzauswahl gibt es nur, wenn eine Reichweitenmessung eingerichtet ist */
+const mitAuswahl = Boolean(site.analyticsToken);
 ---
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-top">
+    <div class="footer-head">
       <div class="footer-brand">
         <span class="wordmark"><WordmarkInhalt /></span>
         <p>{ui.footerBrandText}</p>
-        <ul class="footer-contact">
-          <li><Icon name="calendar" /><a href={site.terminPage}>{footer.calendlyLabel}</a></li>
-          <li><Icon name="mail" /><a href={mailHref()}>{site.email}</a></li>
-          <li><Icon name="phone" /><a href={telHref}>{nbsp(site.phone.display)}</a></li>
-          <li><Icon name="message-chat" /><a href={whatsappHref()} target="_blank" rel="noopener">{nbsp(`${ui.whatsappFooter} ${site.whatsapp.display}`)}</a></li>
+        <address class="footer-address">
+          {footer.addressLines.map((z) => <span>{z}</span>)}
+          <span class="footer-reg">{footer.registration}</span>
+        </address>
+      </div>
+      <div class="footer-cta">
+        <a href={site.terminPage} class="btn"><Icon name="calendar" />{footer.calendlyLabel}</a>
+        <a href={whatsappHref()} target="_blank" rel="noopener" class="btn btn-outline footer-wa"><Icon name="message-chat" />{ui.whatsappFooter}</a>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label={ui.footerNav}>
+      <div class="footer-col footer-col-services">
+        <h2 class="footer-heading">{footer.headings.services}</h2>
+        <ul>
+          {serviceLinks.map((s) => <li><a href={s.page} aria-current={cur(s.page!)}>{s.footerLabel}</a></li>)}
+        </ul>
+        <a href={href(footer.allServices.href)} class="footer-pill">{footer.allServices.label}<Icon name="arrow-right" class="ico-go" /></a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">{footer.headings.branches}</h2>
+        <ul>
+          {branches.map((b) => <li><a href={b.href} aria-current={cur(b.href)}>{b.title}</a></li>)}
         </ul>
       </div>
-      <nav class="footer-nav" aria-label={ui.footerNav}>
-        <div class="footer-col">
-          <span class="mono">{footer.headings.services}</span>
-          {serviceLinks.map((s) => <a href={s.page} aria-current={cur(s.page!)}>{s.footerLabel}</a>)}
-        </div>
-        <div class="footer-col">
-          <span class="mono">{footer.headings.branches}</span>
-          {branches.map((b) => <a href={b.href} aria-current={cur(b.href)}>{b.title}</a>)}
-        </div>
-        <div class="footer-col">
-          <span class="mono">{footer.headings.company}</span>
-          {footer.company.map((l) =>
-            l.external
-              ? <a href={l.href} target="_blank" rel="noopener">{l.label}<Icon name="arrow-ext" /></a>
-              : <a href={href(l.href)}>{l.label}</a>
-          )}
-        </div>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-meta">
-        <span>© {site.year} {site.name}</span>
-        <span><Icon name="marker-pin" />{footer.location}</span>
-        <span><Icon name="globe" />{footer.area}</span>
+      <div class="footer-col">
+        <h2 class="footer-heading">{footer.headings.company}</h2>
+        <ul>
+          {footer.company.map((l) => <li><a href={href(l.href)}>{l.label}</a></li>)}
+        </ul>
       </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">{footer.headings.legal}</h2>
+        <ul>
+          {footer.legal.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+          {mitAuswahl && <li><button type="button" class="footer-linkbtn" data-datenschutz-oeffnen hidden>{ui.consent.settings}</button></li>}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">{footer.headings.contact}</h2>
+        <ul>
+          <li><a href={mailHref()}>{site.email}</a></li>
+          <li><a href={telHref}>{nbsp(site.phone.display)}</a></li>
+          <li><a href={whatsappHref()} target="_blank" rel="noopener">{nbsp(`${ui.whatsappFooter} ${site.whatsapp.display}`)}</a></li>
+          {footer.contactLinks.map((l) =>
+            l.external
+              ? <li><a href={l.href} target="_blank" rel="noopener">{l.label}<Icon name="arrow-ext" /></a></li>
+              : <li><a href={href(l.href)}>{l.label}</a></li>
+          )}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="footer-bottom">
+      <p class="footer-meta">
+        <span>© {site.year} {site.name}</span>
+        <span><Icon name="globe" />{footer.area}</span>
+      </p>
       <div class="footer-legal">
-        {footer.legal.map((l) => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
         <a href={andere} hreflang={ui.language.short.toLowerCase()} lang={ui.language.short.toLowerCase()} aria-label={ui.language.aria}>{ui.language.label}</a>
         <ThemeToggle class="theme-toggle-fuss" />
         <a href="#" class="footer-top-link">{footer.toTop}<Icon name="arrow-up" /></a>
@@ -86,3 +119,63 @@ const cur = (h: string) => (h === aktiv ? 'page' : undefined);
 </footer>
 
 {waFloat && <a class="wa-float" href={whatsappHref(waText)} target="_blank" rel="noopener" aria-label={ui.waAria}><span class="dot" aria-hidden="true"></span>{waLabel}</a>}
+
+{mitAuswahl && (
+  <section class="datenschutz" role="dialog" aria-modal="false" aria-labelledby="datenschutz-titel" aria-describedby="datenschutz-text" data-datenschutz hidden>
+    <h2 id="datenschutz-titel" class="datenschutz-titel">{ui.consent.title}</h2>
+    <p id="datenschutz-text" class="datenschutz-text">{ui.consent.text} <a href={ui.consent.moreHref}>{ui.consent.more}</a></p>
+    <div class="datenschutz-knoepfe">
+      <button type="button" class="btn datenschutz-noetig" data-wahl="notwendig">{ui.consent.necessary}</button>
+      <button type="button" class="btn datenschutz-ja" data-wahl="analytics">{ui.consent.allow}</button>
+    </div>
+  </section>
+  <script is:inline define:vars={{ token: site.analyticsToken }}>
+    // Datenschutzauswahl: Wahl in localStorage "datenschutz" ({ wahl: "notwendig" | "analytics", am: Datum }), gilt 12 Monate.
+    // Cloudflare Web Analytics wird nur bei "analytics" geladen. "Cookie-Einstellungen" in der Fußzeile öffnet die Auswahl erneut.
+    var box = document.querySelector('[data-datenschutz]');
+    var oeffnen = document.querySelector('[data-datenschutz-oeffnen]');
+    var JAHR = 365 * 24 * 3600 * 1000;
+    var lesen = function () {
+      try {
+        var w = JSON.parse(localStorage.getItem('datenschutz') || 'null');
+        return w && (w.wahl === 'notwendig' || w.wahl === 'analytics') && Date.now() - w.am < JAHR ? w.wahl : null;
+      } catch (e) { return null; }
+    };
+    var geladen = false;
+    var vomKnopf = false; // Fokus nur dann zum Knopf zurück, wenn die Auswahl über ihn geöffnet wurde
+    var messen = function () {
+      if (geladen || !token) return;
+      geladen = true;
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+      document.body.appendChild(s);
+    };
+    var zeigen = function (an) {
+      box.hidden = !an;
+      document.documentElement.classList.toggle('datenschutz-offen', an);
+    };
+    var wahl = lesen();
+    if (wahl === 'analytics') messen();
+    if (!wahl) zeigen(true);
+    box.querySelectorAll('[data-wahl]').forEach(function (k) {
+      k.addEventListener('click', function () {
+        var neu = k.getAttribute('data-wahl');
+        var vorher = lesen();
+        try { localStorage.setItem('datenschutz', JSON.stringify({ wahl: neu, am: Date.now() })); } catch (e) {}
+        zeigen(false);
+        if (vomKnopf && oeffnen) oeffnen.focus();
+        vomKnopf = false;
+        if (neu === 'analytics') messen();
+        // Widerruf: Seite neu laden, damit die laufende Messung sofort endet
+        else if (vorher === 'analytics' || geladen) location.reload();
+      });
+    });
+    if (oeffnen) {
+      oeffnen.hidden = false;
+      oeffnen.addEventListener('click', function () { vomKnopf = true; zeigen(true); box.querySelector('[data-wahl="' + (lesen() || 'notwendig') + '"]').focus(); });
+    }
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden && lesen()) zeigen(false); });
+  </script>
+)}

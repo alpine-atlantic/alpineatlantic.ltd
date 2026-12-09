@@ -71,7 +71,17 @@ Alpine Atlantic LLC has its registered office in the USA. Data that you provide 
 
 This website does not set any tracking cookies and does not integrate any advertising networks. Third-party cookies are only set if you expressly load the Calendly appointment calendar on the page /en/book-a-call (see section 7).
 
-**Cloudflare Web Analytics** is used to measure visitor numbers. This service works without cookies and without cross-device recognition; only aggregated metrics such as page views and loading times are collected. The legal basis is our legitimate interest in a technically stable website that meets users’ needs (Art.&nbsp;6(1)(f) GDPR). The provider is Cloudflare, Inc. Further information can be found in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.
+<h3 id="local-settings">Settings stored locally</h3>
+
+Your browser stores two settings in its local storage (localStorage): your choice between light and dark display and your decision in the privacy choice, including the date. This information stays on your device and is not transmitted to us. It is strictly necessary so that the website keeps the settings you have expressly chosen (§&nbsp;165(3) TKG 2021, §&nbsp;25(2) no.&nbsp;2 TDDDG); no consent is required for this. You can delete it at any time in your browser settings.
+
+<h3 id="audience-measurement">Audience measurement – only with your consent</h3>
+
+If you click “Allow analytics” in the privacy choice, we load **Cloudflare Web Analytics**. Without this consent, the measurement script is not loaded. The service works without cookies and without cross-device recognition; only aggregated metrics such as page views, referring page, country, device type and loading times are collected. When the script loads, your IP address is necessarily transmitted to Cloudflare; according to Cloudflare, it is not used for recognition or profiling.
+
+The legal basis is your consent (Art.&nbsp;6(1)(a) GDPR, §&nbsp;165(3) TKG 2021, §&nbsp;25(1) TDDDG). You can withdraw it at any time with effect for the future: click “Cookie settings” in the footer and choose “Necessary only”. Your decision applies for twelve months; after that we ask again. The provider is Cloudflare, Inc. (USA); Cloudflare is certified under the EU-U.S. Data Privacy Framework (Art.&nbsp;45 GDPR). Further information can be found in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare privacy policy</a>.
+
+<h3 id="fonts">Fonts</h3>
 
 The fonts used are delivered from our own server. When you access the website, no connection is therefore established to Google Fonts or other external font providers; your IP address is not transmitted to third parties for this purpose.
 
@@ -88,4 +98,4 @@ You have the following rights:
 
 To exercise your rights, an email to [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd) is sufficient.
 
-*Last updated: November 2026*
+*Last updated: December 2026*

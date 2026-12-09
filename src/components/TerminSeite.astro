@@ -28,7 +28,7 @@ const { site, ui, termin: t, home } = inhalte(Astro.url);
       <div class="termin-alt">
         <h2 class="termin-alt-title">{t.alternativesTitle}</h2>
         <p>{t.alternativesText}</p>
-        <ul class="footer-contact termin-contact">
+        <ul class="termin-contact">
           <li><Icon name="phone" /><a href={telHref}>{nbsp(site.phone.display)}</a></li>
           <li><Icon name="message-chat" /><a href={whatsappHref(t.waText)} target="_blank" rel="noopener">{ui.whatsappFooter} {site.whatsapp.display}</a></li>
           <li><Icon name="edit" /><a href={t.formLink.href}>{t.formLink.label}</a></li>
