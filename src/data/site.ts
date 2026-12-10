@@ -11,7 +11,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '51', icons: '3' },
+  assetVersion: { fonts: '5', style: '52', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -33,6 +33,8 @@ export const site = {
   /** Eigene Buchungsseite mit eingebettetem Kalender – alle Termin-Knöpfe zeigen hierhin */
   terminPage: '/termin',
   linkedin: 'https://www.linkedin.com/in/ambrosius-schmidt-6b72b43a4/',
+  /** Autorenprofil bei Amazon (Kurzadresse vom User, 10.12.2026) – Bücher unter Alpine Atlantic Publishing, Seite /buecher */
+  amazonAuthor: 'https://amazon.com/author/ambrosiusschmidt',
   /** Organisation auf GitHub (Profilseite + Quellcode dieser Website) */
   github: 'https://github.com/alpine-atlantic',
 
@@ -179,6 +181,7 @@ export const footer = {
     { label: 'Über uns', href: '#ueber-uns' },
     { label: 'Häufige Fragen', href: '#faq' },
     { label: 'Ratgeber: Google-Updates', href: '/google-core-update' },
+    { label: 'Bücher', href: '/buecher' },
   ] as Link[],
   /** Spalte „Kontakt“: nach E-Mail, Telefon und WhatsApp */
   contactLinks: [

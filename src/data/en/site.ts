@@ -132,6 +132,8 @@ export const footer = {
     { label: 'About us', href: '#ueber-uns' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Guide: Google updates', href: '/en/google-core-update' },
+    /** Autorenseite gibt es nur auf Deutsch – alle Bücher sind deutschsprachig */
+    { label: 'Books (in German)', href: '/buecher' },
   ] as Link[],
   contactLinks: [
     { label: 'Contact form', href: '#kontakt' },

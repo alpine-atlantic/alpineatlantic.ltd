@@ -66,7 +66,7 @@ export function founder(d: Inhalte): Node {
     jobTitle: site.founder.jobTitle,
     image: absUrl(site.schema.image),
     worksFor: { '@id': ids.organisation },
-    sameAs: [site.linkedin],
+    sameAs: [site.linkedin, site.amazonAuthor],
     knowsAbout:
       d.lang === 'en'
         ? ['PLC programming', 'Control engineering', 'Software development', 'AI automation', 'Web development', 'Search engine optimization']

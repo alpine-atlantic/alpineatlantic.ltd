@@ -1,0 +1,124 @@
+---
+/**
+ * Autorenseite /buecher (Dezember 2026): Bücher von Ambrosius Schmidt bei Alpine Atlantic Publishing.
+ * Kopf wie die Unterseiten (Pfad, Überschrift, Knopf zum Amazon-Autorenprofil), daneben „Über den Verlag“,
+ * dann je Gruppe ein Cover-Raster, am Ende ein Abschlusskasten. Inhalte in src/data/buecher.ts.
+ * Nur Deutsch – die Bücher sind deutschsprachig; die englische Fußzeile verlinkt hierher.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { inhalte } from '../inhalte';
+import { buecherSeite as s, buchGruppen, alleBuecher, type Buch } from '../data/buecher';
+import { breadcrumbList, ids } from '../lib/schema';
+import { absUrl, mailHref } from '../lib/links';
+
+const d = inhalte(Astro.url);
+const { site } = d;
+const L = s.links;
+
+const cover = (b: Buch) => `/assets/buecher/${b.slug}-360.webp`;
+const coverSet = (b: Buch) => `/assets/buecher/${b.slug}-360.webp 360w, /assets/buecher/${b.slug}-720.webp 720w`;
+/** Links je Buch: Formate mit ASIN, sonst eine Amazon-Seite, sonst das Autorenprofil */
+const kaufLinks = (b: Buch) =>
+  b.taschenbuch || b.kindle
+    ? [b.taschenbuch && { label: L.taschenbuch, href: b.taschenbuch }, b.kindle && { label: L.kindle, href: b.kindle }].filter(Boolean) as { label: string; href: string }[]
+    : [{ label: b.amazon ? L.amazon : L.profil, href: b.amazon ?? s.profil.href }];
+const isbnZeigen = (i: string) => `${i.slice(0, 3)}-${i.slice(3)}`;
+
+const verlag = { '@type': 'Organization', '@id': `${absUrl(s.path)}#verlag`, name: 'Alpine Atlantic Publishing', parentOrganization: { '@id': ids.organisation } };
+const schema = [
+  breadcrumbList(d, [{ name: s.pathline.current, href: s.path }]),
+  verlag,
+  {
+    '@type': 'ItemList',
+    '@id': `${absUrl(s.path)}#buecher`,
+    name: s.hero.title,
+    numberOfItems: alleBuecher.length,
+    itemListElement: alleBuecher.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Book',
+        name: b.titel,
+        alternativeHeadline: b.untertitel,
+        genre: b.gattung,
+        inLanguage: 'de',
+        datePublished: b.erschienen,
+        image: absUrl(`/assets/buecher/${b.slug}-720.webp`),
+        author: { '@id': ids.founder },
+        publisher: { '@id': verlag['@id'] },
+        ...(b.isbn ? { isbn: b.isbn } : {}),
+        url: b.taschenbuch ?? b.kindle ?? b.amazon ?? s.profil.href,
+      },
+    })),
+  },
+];
+---
+<BaseLayout title={s.title} description={s.description} canonical={s.path} schema={schema} waText={s.waText} parents={[s.path]}>
+  <section class="container subhero" aria-labelledby="hero-title">
+    <nav class="pathline mono" aria-label={d.ui.sub.pathAria}>{s.pathline.links.map((l) => <Fragment><a href={l.href}>{l.label}</a><span aria-hidden="true">/</span></Fragment>)}<span>{s.pathline.current}</span></nav>
+    <h1 id="hero-title" class="h1-wide">{s.hero.title}</h1>
+    <div class="subhero-row">
+      <p class="lead">{s.hero.lead}</p>
+      <a href={s.profil.href} class="btn" target="_blank" rel="noopener"><Icon name="arrow-ext" />{s.profil.label}</a>
+    </div>
+    <div class="rule-ink"></div>
+  </section>
+
+  <section class="container verlag" aria-labelledby="verlag-titel">
+    <div class="verlag-text">
+      <span class="mono">{s.hero.kicker}</span>
+      <h2 id="verlag-titel">{s.verlag.titel}</h2>
+      {s.verlag.absaetze.map((p) => <p>{p}</p>)}
+      <blockquote class="verlag-grundsatz"><p>„{s.verlag.grundsatz}“</p></blockquote>
+    </div>
+    <dl class="subfacts verlag-fakten">
+      {s.verlag.fakten.map((f) => <div><dt class="mono">{f.label}</dt><dd>{f.value}</dd></div>)}
+      <div><dt class="mono">Titel</dt><dd>{alleBuecher.length}</dd></div>
+    </dl>
+  </section>
+
+  {buchGruppen.map((g) => (
+    <section class="container buchgruppe" id={g.id} aria-labelledby={`${g.id}-titel`}>
+      <header class="buchgruppe-kopf">
+        <h2 id={`${g.id}-titel`}>{g.titel}</h2>
+        {g.text && <p>{g.text}</p>}
+        {g.hinweis && <p class="buchgruppe-hinweis">{g.hinweis}</p>}
+      </header>
+      <ul class="buecher">
+        {g.buecher.map((b) => (
+          <li class="buch">
+            <div class="buch-cover">
+              <img src={cover(b)} srcset={coverSet(b)} sizes="(min-width: 1200px) 260px, (min-width: 720px) 22vw, 42vw" alt={`Buchcover „${b.titel}“`} width="360" height={b.hoehe} loading="lazy" decoding="async">
+            </div>
+            <div class="buch-text">
+              <span class="mono">{b.gattung} · {b.erschienen.slice(0, 4)}</span>
+              <h3>{b.titel}</h3>
+              <p class="buch-untertitel">{b.untertitel}</p>
+              <p>{b.text}</p>
+              {b.isbn && <p class="buch-isbn">{L.isbn} {isbnZeigen(b.isbn)}</p>}
+              <p class="buch-links">
+                {kaufLinks(b).map((l) => <a href={l.href} target="_blank" rel="noopener" aria-label={`${b.titel}: ${l.label} bei Amazon`}>{l.label}<Icon name="arrow-ext" /></a>)}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="container cta" aria-labelledby="cta-title">
+    <div class="cta-box">
+      <div class="cta-text">
+        <span class="mono">{s.hero.kicker}</span>
+        <h2 id="cta-title">{s.abschluss.titel}</h2>
+        <p>{s.abschluss.text}</p>
+      </div>
+      <div class="cta-actions">
+        <a href={s.profil.href} class="btn" target="_blank" rel="noopener"><Icon name="arrow-ext" />{s.profil.label}</a>
+        <a href={mailHref(s.abschluss.mailSubject)} class="btn btn-outline"><Icon name="mail" />{d.ui.sub.ctaMail}</a>
+        <span class="cta-note">{site.email}</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
