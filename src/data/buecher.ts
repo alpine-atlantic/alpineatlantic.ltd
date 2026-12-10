@@ -1,7 +1,8 @@
 /**
  * Autorenseite /buecher – alle veröffentlichten Titel von Ambrosius Schmidt bei Alpine Atlantic Publishing.
  * Daten aus den Buchprojekten (kdp-metadaten.md/kdp-eintraege.md, ASIN-Liste), Stand 10.12.2026.
- * Nicht aufgenommen: „Unter Wasser bleibt die Frage“ (Upload unbestätigt), „Der Pflegegrad-Kompass“ (Januar 2027)
+ * „Unter Wasser bleibt die Frage“ am 10.12.2026 nachgetragen (laut User live, ASINs unbekannt, Monat unbekannt).
+ * Nicht aufgenommen: „Der Pflegegrad-Kompass“ (Januar 2027)
  * und Titel unter Pseudonym.
  * Kurztexte bewusst nüchtern: Bei Büchern über reale Personen keine Vorwürfe im Teaser, dafür der Hinweis zur
  * Unschuldsvermutung über der Gruppe. Cover: public/assets/buecher/<slug>-360|720.webp
@@ -39,7 +40,7 @@ export const buecherSeite = {
   path: '/buecher',
   title: 'Bücher von Ambrosius Schmidt | Alpine Atlantic Publishing',
   description:
-    'Sachbücher, Fachbücher, Ratgeber und Romane von Ambrosius Schmidt bei Alpine Atlantic Publishing: 17 Titel als Taschenbuch und Kindle-E-Book bei Amazon.',
+    'Sachbücher, Fachbücher, Ratgeber und Romane von Ambrosius Schmidt bei Alpine Atlantic Publishing: 18 Titel als Taschenbuch und Kindle-E-Book bei Amazon.',
   pathline: { links: [{ label: 'Unternehmen', href: '/#ueber-uns' }], current: 'Bücher' },
   hero: {
     kicker: 'Alpine Atlantic Publishing',
@@ -210,6 +211,15 @@ export const buchGruppen: Gruppe[] = [
         hoehe: 576,
         taschenbuch: dp('B0HKGG6NB2'),
         kindle: dp('B0HLLD8RBN'),
+      },
+      {
+        slug: 'unter-wasser-frage',
+        titel: 'Unter Wasser bleibt die Frage',
+        untertitel: 'Rungholt, Vineta, Vasa und andere versunkene Orte – was die Unterwasserarchäologie wirklich weiß',
+        gattung: 'Sachbuch',
+        text: 'Neun Fälle der Unterwasserarchäologie, von Uluburun bis Doggerland – und bei jedem die Frage, wie aus einem Fund eine Aussage wird.',
+        erschienen: '2026',
+        hoehe: 576,
       },
       {
         slug: 'muenze-geschichte-geld',
