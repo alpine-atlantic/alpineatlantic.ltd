@@ -1,0 +1,39 @@
+# systemd-Dienst für den Prüfdienst des Sicherheitschecks (wien01).
+# Installation: siehe README.md in diesem Ordner.
+[Unit]
+Description=Prüfdienst Sicherheitscheck (alpineatlantic.ltd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pruefdienst
+Group=pruefdienst
+WorkingDirectory=/opt/pruefdienst
+EnvironmentFile=/etc/pruefdienst.env
+ExecStart=/usr/bin/node /opt/pruefdienst/server.mjs
+Restart=on-failure
+RestartSec=3
+
+# Abschottung: der Dienst darf nur ins Netz und nichts auf der Platte ändern
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+MemoryMax=300M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

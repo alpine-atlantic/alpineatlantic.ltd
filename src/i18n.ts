@@ -28,6 +28,7 @@ export const seitenPaare: [de: string, en: string][] = [
   ['/shopware', '/en/shopware'],
   ['/serverwartung', '/en/server-maintenance'],
   ['/website-check', '/en/website-check'],
+  ['/sicherheitscheck', '/en/security-check'],
   ['/branchen/maschinen-anlagenbau', '/en/industries/machine-building'],
   ['/branchen/handwerk-dienstleister', '/en/industries/trades-services'],
   ['/branchen/immobilien', '/en/industries/real-estate'],

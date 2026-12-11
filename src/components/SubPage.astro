@@ -8,6 +8,7 @@ import ContentBlock from './ContentBlock.astro';
 import FaqList from './FaqList.astro';
 import RichText from './RichText.astro';
 import Icon from './Icon.astro';
+import Sicherheitscheck from './Sicherheitscheck.astro';
 import type { SubPage } from '../data/types';
 import { inhalte } from '../inhalte';
 import { breadcrumbList, service, article } from '../lib/schema';
@@ -58,6 +59,8 @@ const schema = [
     </div>
     <div class="rule-ink"></div>
   </section>
+
+  {s.werkzeug === 'sicherheitscheck' && <Sicherheitscheck />}
 
   <section class="container sublayout" aria-label={s.layoutLabel}>
     <aside class="subnav">

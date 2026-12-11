@@ -60,11 +60,19 @@ Die Übermittlung Ihrer Anfrage per E-Mail an uns erfolgt über den Versanddiens
 
 Das Formular enthält ein für Sie unsichtbares Feld zur Abwehr automatisierter Spam-Einsendungen. Es werden dabei keine personenbezogenen Daten erhoben.
 
-## 9. Verarbeitung in den USA
+<h2 id="sicherheitscheck">9. Sicherheitscheck für Websites</h2>
+
+Auf der Seite /sicherheitscheck können Sie eine Website auf ihre technische Absicherung prüfen lassen. Dafür übermittelt Ihr Browser die eingegebene Domain an unsere Website (ausgeliefert über Cloudflare, siehe Abschnitt 4), die sie an unseren Prüfdienst weiterreicht. Der Prüfdienst läuft auf einem Server der netcup GmbH (Karlsruhe, Deutschland) in einem Rechenzentrum in Wien. Er ruft die angegebene Website so auf, wie es ein Browser beim Öffnen der Startseite tut. Für DNS-Abfragen (DNSSEC, CAA, IPv6) nutzt er den Resolver der Quad9 Foundation (Zürich, Schweiz); dabei erfährt Quad9 die geprüfte Domain, nicht aber Ihre IP-Adresse. Für die Schweiz besteht ein Angemessenheitsbeschluss der EU-Kommission (Art.&nbsp;45 DSGVO).
+
+Ihre IP-Adresse wird an den Prüfdienst weitergegeben, um massenhafte Abfragen zu begrenzen. Sie wird nur im Arbeitsspeicher gehalten und nach zehn Minuten verworfen. Die Domain wird nicht protokolliert; das Ergebnis bleibt höchstens zehn Minuten im Arbeitsspeicher, damit eine wiederholte Abfrage die geprüfte Website nicht erneut belastet. Ergebnisse werden weder gespeichert noch veröffentlicht.
+
+Rechtsgrundlage ist unser berechtigtes Interesse, einen kostenlosen Prüfdienst anzubieten und ihn vor Missbrauch zu schützen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).
+
+## 10. Verarbeitung in den USA
 
 Die Alpine Atlantic LLC hat ihren Sitz in den USA. Daten, die Sie uns über diese Website, per E-Mail, Telefon oder WhatsApp mitteilen, werden daher von uns in den USA verarbeitet; unser E-Mail-Postfach wird bei einem Anbieter in den USA betrieben. Für die USA besteht ein Angemessenheitsbeschluss der EU-Kommission nur für Unternehmen, die nach dem EU-U.S. Data Privacy Framework zertifiziert sind. Für die von uns eingesetzten Dienstleister ist die jeweilige Grundlage oben angegeben.
 
-## 10. Cookies, Schriften und Reichweitenmessung
+## 11. Cookies, Schriften und Reichweitenmessung
 
 Diese Website setzt keine Tracking-Cookies und bindet keine Werbenetzwerke ein. Cookies von Drittanbietern entstehen nur, wenn Sie auf der Seite /termin den Terminkalender von Calendly ausdrücklich laden (siehe Abschnitt 7).
 
@@ -82,7 +90,7 @@ Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO
 
 Die verwendeten Schriftarten werden von unserem eigenen Server ausgeliefert. Beim Aufruf der Website wird daher keine Verbindung zu Google Fonts oder anderen externen Schriftanbietern hergestellt; Ihre IP-Adresse wird zu diesem Zweck nicht an Dritte übermittelt.
 
-## 11. Ihre Rechte
+## 12. Ihre Rechte
 
 Sie haben das Recht auf:
 

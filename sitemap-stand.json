@@ -71,6 +71,10 @@
     "lastmod": "2026-12-09",
     "hash": "31d90f28837bb699"
   },
+  "https://alpineatlantic.ltd/en/security-check": {
+    "lastmod": "2026-12-11",
+    "hash": "16f714ab8f30a0f6"
+  },
   "https://alpineatlantic.ltd/en/server-maintenance": {
     "lastmod": "2026-12-09",
     "hash": "5c48a52700d5c53d"
@@ -118,6 +122,10 @@
   "https://alpineatlantic.ltd/shopware": {
     "lastmod": "2026-12-09",
     "hash": "f05444aa07ae308f"
+  },
+  "https://alpineatlantic.ltd/sicherheitscheck": {
+    "lastmod": "2026-12-11",
+    "hash": "6fe26ece7650db10"
   },
   "https://alpineatlantic.ltd/sps-fehlersuche": {
     "lastmod": "2026-10-21",

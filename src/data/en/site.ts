@@ -108,6 +108,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
       { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
+      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, quantum safety – instantly' },
     ],
   },
 ];

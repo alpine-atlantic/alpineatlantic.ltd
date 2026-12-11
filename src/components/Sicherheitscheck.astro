@@ -1,0 +1,194 @@
+---
+/**
+ * Werkzeug des Sicherheitschecks (/sicherheitscheck, /en/security-check): Formular und Ergebnisanzeige.
+ * Schickt die Domain an /api/sicherheitscheck (Pages Function → Prüfdienst auf wien01) und baut das Ergebnis
+ * mit DOM-Methoden auf – Werte vom Zielserver (Header, Namen) landen ausschließlich als Text im Dokument.
+ * Texte: data/sicherheitscheck.ts bzw. data/en/sicherheitscheck.ts.
+ */
+import Icon from './Icon.astro';
+import { inhalte } from '../inhalte';
+
+const d = inhalte(Astro.url);
+const t = d.sicherheitscheck;
+const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
+---
+<section class="container sc" id="pruefen" aria-labelledby="sc-label-titel">
+  <form class="sc-form" id="sc-form" novalidate>
+    <label for="sc-domain" id="sc-label-titel" class="sc-label">{t.form.label}</label>
+    <div class="sc-eingabe">
+      <input id="sc-domain" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="253" placeholder={t.form.placeholder} required>
+      <button type="submit" class="btn" id="sc-knopf"><Icon name="search" /><span>{t.form.button}</span></button>
+    </div>
+    <p class="sc-hinweis">{t.form.hinweis} <a href={t.form.datenschutz.href}>{t.form.datenschutz.label}</a></p>
+  </form>
+  <div class="sc-status" id="sc-status" role="status" aria-live="polite"></div>
+  <div class="sc-ergebnis" id="sc-ergebnis" hidden></div>
+</section>
+
+<script is:inline define:vars={{ T: t, LOCALE: locale, TERMIN: d.site.terminPage }}>
+  (function () {
+    var form = document.getElementById('sc-form');
+    var feld = document.getElementById('sc-domain');
+    var knopf = document.getElementById('sc-knopf');
+    var status = document.getElementById('sc-status');
+    var ausgabe = document.getElementById('sc-ergebnis');
+    if (!form) return;
+    var knopfText = knopf.querySelector('span');
+    var MARKE = { ok: '✓', fehlt: '✕', info: 'i', na: '–' };
+
+    function el(tag, klasse, text) {
+      var e = document.createElement(tag);
+      if (klasse) e.className = klasse;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function datum(iso) {
+      return new Date(iso + 'T00:00:00Z').toLocaleDateString(LOCALE, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function fuellen(vorlage, werte) {
+      return String(vorlage).replace(/\{(\w+)\}/g, function (_, k) {
+        var v = werte ? werte[k] : undefined;
+        if (v === undefined || v === null || v === '') return '–';
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return datum(v);
+        return String(v);
+      });
+    }
+    function waehlen(v, werte) {
+      if (!v) return '';
+      if (typeof v === 'string') return v;
+      for (var k in v) if (k !== 'standard' && werte && werte[k]) return v[k];
+      return v.standard;
+    }
+    function meldung(text, art) {
+      status.textContent = '';
+      if (!text) { status.className = 'sc-status'; return; }
+      status.className = 'sc-status ' + (art || '');
+      status.appendChild(el('p', null, text));
+    }
+    function beschaeftigt(an) {
+      knopf.disabled = an;
+      knopfText.textContent = an ? T.form.laeuft : T.form.button;
+      form.setAttribute('aria-busy', an ? 'true' : 'false');
+    }
+
+    function pruefung(p) {
+      var text = T.pruefungen[p.id] || { titel: p.id, warum: '', tipp: '' };
+      var li = el('li', 'sc-pruefung sc-' + p.status + (p.status === 'fehlt' ? ' sc-s-' + p.schwere : ''));
+      var det = el('details');
+      var sum = el('summary');
+      var marke = el('span', 'sc-marke', MARKE[p.status] || '?');
+      marke.setAttribute('aria-hidden', 'true');
+      sum.appendChild(marke);
+      var kopf = el('span', 'sc-zeile');
+      var titel = el('span', 'sc-titel', text.titel);
+      kopf.appendChild(titel);
+      var sr = el('span', 'sr-only', ' – ' + T.ergebnis.status[p.status] + (p.status === 'fehlt' ? ' (' + T.ergebnis.schwere[p.schwere] + ')' : ''));
+      titel.appendChild(sr);
+      var vorlage = p.status === 'na' ? text.na : waehlen(text[p.status], p.werte);
+      if (vorlage) kopf.appendChild(el('span', 'sc-detail', fuellen(vorlage, p.werte)));
+      sum.appendChild(kopf);
+      if (p.status === 'fehlt') {
+        var schwere = el('span', 'sc-schwere', T.ergebnis.schwere[p.schwere]);
+        schwere.setAttribute('aria-hidden', 'true');
+        sum.appendChild(schwere);
+      }
+      det.appendChild(sum);
+      var erkl = el('div', 'sc-erkl');
+      if (text.warum) { var a = el('p'); a.appendChild(el('strong', null, T.ergebnis.warum + ': ')); a.appendChild(document.createTextNode(text.warum)); erkl.appendChild(a); }
+      if (text.tipp && p.status !== 'ok') { var b = el('p'); b.appendChild(el('strong', null, T.ergebnis.tipp + ': ')); b.appendChild(document.createTextNode(text.tipp)); erkl.appendChild(b); }
+      det.appendChild(erkl);
+      li.appendChild(det);
+      return li;
+    }
+
+    function zeigen(r) {
+      ausgabe.textContent = '';
+      var u = T.ergebnis.urteile[r.urteil] || T.ergebnis.urteile.schwach;
+
+      var kopf = el('div', 'sc-kopf sc-urteil-' + r.urteil);
+      var links = el('div', 'sc-kopf-text');
+      links.appendChild(el('span', 'mono', T.ergebnis.titel));
+      var h = el('h2', 'sc-domain', r.domain);
+      h.id = 'sc-ergebnis-titel';
+      h.tabIndex = -1;
+      links.appendChild(h);
+      var urteil = el('p', 'sc-urteil');
+      urteil.appendChild(el('strong', null, u.titel));
+      urteil.appendChild(document.createTextNode(' – ' + u.text));
+      links.appendChild(urteil);
+      var zeit = new Date(r.geprueft).toLocaleString(LOCALE, { dateStyle: 'medium', timeStyle: 'short' });
+      links.appendChild(el('p', 'sc-zeit', fuellen(T.ergebnis.geprueft, { zeit: zeit }) + (r.zwischengespeichert ? ' · ' + T.ergebnis.zwischengespeichert : '')));
+      kopf.appendChild(links);
+
+      var rechts = el('div', 'sc-kopf-zahl');
+      var zahl = el('p', 'sc-punkte');
+      zahl.appendChild(el('span', 'sc-punkte-gross', r.erfuellt + '/' + r.gesamt));
+      zahl.appendChild(el('span', 'sc-punkte-text', fuellen(T.ergebnis.erfuellt, r)));
+      rechts.appendChild(zahl);
+      rechts.appendChild(el('span', 'sc-pqc ' + (r.pqc ? 'ja' : 'nein'), r.pqc ? T.ergebnis.pqcJa : T.ergebnis.pqcNein));
+      kopf.appendChild(rechts);
+      ausgabe.appendChild(kopf);
+
+      r.bereiche.forEach(function (b) {
+        var sec = el('section', 'sc-bereich');
+        sec.setAttribute('aria-label', T.bereiche[b.id] || b.id);
+        sec.appendChild(el('h3', null, T.bereiche[b.id] || b.id));
+        if (b.id === 'kopf' && b.startseite) sec.appendChild(el('p', 'sc-quelle', fuellen(T.ergebnis.startseite, b)));
+        var ul = el('ul', 'sc-liste');
+        b.pruefungen.forEach(function (p) { ul.appendChild(pruefung(p)); });
+        sec.appendChild(ul);
+        ausgabe.appendChild(sec);
+      });
+
+      var fuss = el('div', 'sc-fuss');
+      var ft = el('div', 'sc-fuss-text');
+      ft.appendChild(el('h3', null, T.ergebnis.abschluss.titel));
+      ft.appendChild(el('p', null, T.ergebnis.abschluss.text));
+      fuss.appendChild(ft);
+      var knoepfe = el('div', 'sc-fuss-knoepfe');
+      var termin = el('a', 'btn', T.ergebnis.abschluss.termin);
+      termin.href = TERMIN;
+      knoepfe.appendChild(termin);
+      var nochmal = el('button', 'btn btn-outline', T.ergebnis.erneut);
+      nochmal.type = 'button';
+      nochmal.addEventListener('click', function () { feld.value = r.domain; starten(r.domain, true); });
+      knoepfe.appendChild(nochmal);
+      fuss.appendChild(knoepfe);
+      ausgabe.appendChild(fuss);
+
+      ausgabe.hidden = false;
+      h.focus({ preventScroll: true });
+      ausgabe.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function starten(domain, neu) {
+      if (!domain) { meldung(T.fehler['ungueltige-domain'], 'fehler'); feld.setAttribute('aria-invalid', 'true'); feld.focus(); return; }
+      feld.removeAttribute('aria-invalid');
+      beschaeftigt(true);
+      meldung(T.form.laeuftText, 'laeuft');
+      fetch('/api/sicherheitscheck', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain: domain, neu: !!neu }),
+      })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (daten) { return { ok: res.ok, daten: daten }; }); })
+        .then(function (a) {
+          if (!a.ok || a.daten.fehler || !a.daten.bereiche) {
+            var code = a.daten && a.daten.fehler;
+            meldung(T.fehler[code] || T.fehler.standard, 'fehler');
+            if (code === 'ungueltige-domain' || code === 'nicht-aufloesbar') feld.setAttribute('aria-invalid', 'true');
+            return;
+          }
+          meldung('');
+          zeigen(a.daten);
+        })
+        .catch(function () { meldung(T.fehler.standard, 'fehler'); })
+        .then(function () { beschaeftigt(false); });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      starten(feld.value.trim(), false);
+    });
+  })();
+</script>

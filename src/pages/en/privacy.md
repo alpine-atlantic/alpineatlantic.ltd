@@ -63,11 +63,19 @@ Your enquiry is transmitted to us by email via the email delivery service Resend
 
 The form contains a field invisible to you to fend off automated spam submissions. No personal data is collected in this process.
 
-## 9. Processing in the USA
+<h2 id="security-check">9. Website Security Check</h2>
+
+On the page /en/security-check you can have a website checked for its technical protection. To do so, your browser transmits the domain you enter to our website (delivered via Cloudflare, see section 4), which passes it on to our checking service. The checking service runs on a server of netcup GmbH (Karlsruhe, Germany) in a data centre in Vienna. It loads the specified website the way a browser does when opening the home page. For DNS queries (DNSSEC, CAA, IPv6) it uses the resolver of the Quad9 Foundation (Zurich, Switzerland); Quad9 learns the checked domain but not your IP address. An adequacy decision of the European Commission exists for Switzerland (Art.&nbsp;45 GDPR).
+
+Your IP address is passed on to the checking service to limit mass queries. It is only held in memory and discarded after ten minutes. The domain is not logged; the result stays in memory for at most ten minutes so that a repeated query does not put renewed load on the checked website. Results are neither stored nor published.
+
+The legal basis is our legitimate interest in offering a free checking service and protecting it against misuse (Art.&nbsp;6(1)(f) GDPR).
+
+## 10. Processing in the USA
 
 Alpine Atlantic LLC has its registered office in the USA. Data that you provide to us via this website, by email, telephone or WhatsApp is therefore processed by us in the USA; our email inbox is operated by a provider in the USA. For the USA, an adequacy decision of the European Commission exists only for companies certified under the EU-U.S. Data Privacy Framework. For the service providers we use, the respective basis is stated above.
 
-## 10. Cookies, Fonts and Audience Measurement
+## 11. Cookies, Fonts and Audience Measurement
 
 This website does not set any tracking cookies and does not integrate any advertising networks. Third-party cookies are only set if you expressly load the Calendly appointment calendar on the page /en/book-a-call (see section 7).
 
@@ -85,7 +93,7 @@ The legal basis is your consent (Art.&nbsp;6(1)(a) GDPR, §&nbsp;165(3) TKG 2021
 
 The fonts used are delivered from our own server. When you access the website, no connection is therefore established to Google Fonts or other external font providers; your IP address is not transmitted to third parties for this purpose.
 
-## 11. Your Rights
+## 12. Your Rights
 
 You have the following rights:
 
