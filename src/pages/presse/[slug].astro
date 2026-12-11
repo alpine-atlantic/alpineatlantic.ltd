@@ -1,0 +1,89 @@
+---
+/**
+ * Eine Pressemitteilung unter /presse/<slug>. Daten aus src/data/presse.ts (mitteilungen).
+ * Markup: NewsArticle mit Datum, Autor (Gründer) und Herausgeber (Organisation).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import RichText from '../../components/RichText.astro';
+import { inhalte } from '../../inhalte';
+import { presseSeite as s, mitteilungen, datumLang, type Mitteilung } from '../../data/presse';
+import { breadcrumbList, ids } from '../../lib/schema';
+import { absUrl, mailHref, telHref } from '../../lib/links';
+
+export function getStaticPaths() {
+  return mitteilungen.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+
+const { m } = Astro.props as { m: Mitteilung };
+const d = inhalte(Astro.url);
+const { site } = d;
+const path = `${s.path}/${m.slug}`;
+const description = m.vorspann.length > 155 ? `${m.vorspann.slice(0, m.vorspann.lastIndexOf(' ', 152))} …` : m.vorspann;
+
+const schema = [
+  breadcrumbList(d, [{ name: s.pathline.current, href: s.path }, { name: m.titel, href: path }]),
+  {
+    '@type': 'NewsArticle',
+    '@id': `${absUrl(path)}#artikel`,
+    headline: m.titel,
+    description: m.vorspann,
+    image: absUrl(site.schema.logoPng),
+    datePublished: m.datum,
+    dateModified: m.datum,
+    inLanguage: site.lang,
+    author: { '@id': ids.founder },
+    publisher: { '@id': ids.organisation },
+    mainEntityOfPage: { '@id': `${absUrl(path)}#seite` },
+  },
+];
+---
+<BaseLayout title={`${m.titel} | Presse`} description={description} canonical={path} schema={schema} waText={s.waText} parents={[s.path]}>
+  <section class="container subhero" aria-labelledby="hero-title">
+    <nav class="pathline mono" aria-label={d.ui.sub.pathAria}>
+      {s.pathline.links.map((l) => <Fragment><a href={l.href}>{l.label}</a><span aria-hidden="true">/</span></Fragment>)}
+      <a href={s.path}>{s.pathline.current}</a><span aria-hidden="true">/</span><span>{s.meldung.pathCurrent}</span>
+    </nav>
+    <span class="mono presse-ueberzeile"><time datetime={m.datum}>{datumLang(m.datum)}</time> · {m.marke}</span>
+    <h1 id="hero-title" class="h1-wide">{m.titel}</h1>
+    <div class="rule-ink"></div>
+  </section>
+
+  <section class="container sublayout" aria-label={s.meldung.pathCurrent}>
+    <aside class="subnav">
+      <div class="presse-kontakt">
+        <span class="mono">{s.meldung.kontaktTitel}</span>
+        <p><strong>{s.kontakt.name}</strong><br>{site.name}</p>
+        <p><a href={mailHref(`${s.kontakt.mailSubject}: ${m.titel}`)}>{site.email}</a><br><a href={telHref}>{site.phone.display}</a></p>
+      </div>
+      <nav aria-label={s.meldung.zurueck}><a href={s.path}>← {s.meldung.zurueck}</a></nav>
+    </aside>
+
+    <article class="subbody presse-text">
+      <div class="block">
+        <p class="presse-vorspann"><strong>{m.ort}, {datumLang(m.datum)}.</strong> {m.vorspann}</p>
+        {m.abschnitte.map((a) => (
+          <Fragment>
+            {a.titel && <h2>{a.titel}</h2>}
+            {a.absaetze.map((p) => <p><RichText value={p} /></p>)}
+            {a.liste && <ul class="presse-liste">{a.liste.map((i) => <li><RichText value={i} /></li>)}</ul>}
+          </Fragment>
+        ))}
+      </div>
+
+      <div class="block presse-boilerplate">
+        <h2>{m.ueber.titel}</h2>
+        <p><RichText value={m.ueber.text} /></p>
+      </div>
+
+      {m.links.length > 0 && (
+        <div class="block">
+          <h2>{s.meldung.linksTitel}</h2>
+          <ul class="related">
+            {m.links.map((l) => <li><a class="textlink" href={l.href} target="_blank" rel="noopener">{l.label}<Icon name="arrow-ext" class="ico-go" /></a></li>)}
+          </ul>
+        </div>
+      )}
+    </article>
+  </section>
+</BaseLayout>

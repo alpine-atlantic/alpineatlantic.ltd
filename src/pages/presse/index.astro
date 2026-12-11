@@ -1,0 +1,88 @@
+---
+/**
+ * Newsroom /presse (Dezember 2026): Pressemitteilungen, Pressekontakt, Unternehmensfakten, Produkte, Bildmaterial.
+ * Aufbau wie /buecher: Kopf wie die Unterseiten, dann Liste der Meldungen mit Seitenleiste. Inhalte in src/data/presse.ts.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { inhalte } from '../../inhalte';
+import { presseSeite as s, mitteilungen, datumLang } from '../../data/presse';
+import { breadcrumbList } from '../../lib/schema';
+import { absUrl, mailHref, telHref } from '../../lib/links';
+
+const d = inhalte(Astro.url);
+const { site } = d;
+const extern = (href: string) => /^https?:\/\//.test(href);
+
+const schema = [
+  breadcrumbList(d, [{ name: s.pathline.current, href: s.path }]),
+  {
+    '@type': 'ItemList',
+    '@id': `${absUrl(s.path)}#mitteilungen`,
+    name: s.liste.titel,
+    numberOfItems: mitteilungen.length,
+    itemListElement: mitteilungen.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: absUrl(`${s.path}/${m.slug}`), name: m.titel })),
+  },
+];
+---
+<BaseLayout title={s.title} description={s.description} canonical={s.path} schema={schema} waText={s.waText} parents={[s.path]}>
+  <section class="container subhero" aria-labelledby="hero-title">
+    <nav class="pathline mono" aria-label={d.ui.sub.pathAria}>{s.pathline.links.map((l) => <Fragment><a href={l.href}>{l.label}</a><span aria-hidden="true">/</span></Fragment>)}<span>{s.pathline.current}</span></nav>
+    <h1 id="hero-title" class="h1-wide">{s.hero.title}</h1>
+    <div class="subhero-row">
+      <p class="lead">{s.hero.lead}</p>
+      <a href={mailHref(s.kontakt.mailSubject)} class="btn"><Icon name="mail" />{s.kontakt.titel}</a>
+    </div>
+    <div class="rule-ink"></div>
+  </section>
+
+  <section class="container sublayout presse-layout" aria-label={s.hero.kicker}>
+    <aside class="subnav">
+      <div class="presse-kontakt">
+        <span class="mono">{s.kontakt.titel}</span>
+        <p><strong>{s.kontakt.name}</strong><br>{s.kontakt.funktion}, {site.name}</p>
+        <p><a href={mailHref(s.kontakt.mailSubject)}>{site.email}</a><br><a href={telHref}>{site.phone.display}</a></p>
+      </div>
+      <dl class="subfacts">
+        {s.fakten.eintraege.map((f) => <div><dt class="mono">{f.label}</dt><dd>{f.value}</dd></div>)}
+      </dl>
+    </aside>
+
+    <div class="subbody">
+      <div class="block" id="mitteilungen">
+        <h2>{s.liste.titel}</h2>
+        <ul class="meldungen">
+          {mitteilungen.map((m) => (
+            <li class="meldung-karte">
+              <span class="mono"><time datetime={m.datum}>{datumLang(m.datum)}</time> · {m.marke}</span>
+              <h3><a href={`${s.path}/${m.slug}`}>{m.titel}</a></h3>
+              <p>{m.vorspann}</p>
+              <a class="textlink" href={`${s.path}/${m.slug}`} aria-label={`${s.liste.mehr}: ${m.titel}`}>{s.liste.mehr}<Icon name="arrow-right" class="ico-go" /></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="block" id="produkte">
+        <h2>{s.produkte.titel}</h2>
+        <p>{s.produkte.text}</p>
+        <ul class="presse-produkte">
+          {s.produkte.eintraege.map((p) => (
+            <li>
+              <a href={p.href} {...(extern(p.href) ? { target: '_blank', rel: 'noopener' } : {})}><strong>{p.name}</strong>{extern(p.href) && <Icon name="arrow-ext" />}</a>
+              <span>{p.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="block" id="material">
+        <h2>{s.material.titel}</h2>
+        <p>{s.material.text}</p>
+        <ul class="related">
+          {s.material.dateien.map((f) => <li><a class="textlink" href={f.href} download>{f.label}<Icon name="arrow-right" class="ico-go" /></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

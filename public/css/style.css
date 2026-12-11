@@ -775,3 +775,29 @@ html[data-theme="dark"] .section.band { background: var(--nacht); }
 
 /* Rubrikmarke über Rechtstexten (wie yutt.de) */
 .legal-kicker { display: inline-block; margin: 0 0 18px !important; padding: 6px 10px; border-radius: 2px; background: var(--papier-2); border: 1px solid var(--linie); color: var(--akzent) !important; }
+
+/* Newsroom /presse */
+.presse-kontakt { display: flex; flex-direction: column; gap: 10px; }
+.presse-kontakt p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte); }
+.presse-kontakt a { color: inherit; text-underline-offset: 3px; }
+.meldungen { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }
+.meldung-karte { display: flex; flex-direction: column; gap: 10px; padding: 24px 0; border-top: 1px solid var(--linie); }
+.meldung-karte:last-child { border-bottom: 1px solid var(--linie); }
+.meldung-karte h3 { margin: 0; max-width: none; font: 600 22px/1.3 var(--sans); letter-spacing: -.01em; }
+.meldung-karte h3 a { color: var(--tinte); text-decoration: none; }
+.meldung-karte h3 a:hover { color: var(--akzent); }
+.meldung-karte p { margin: 0; font: 400 16px/1.6 var(--sans); color: var(--tinte-2); }
+.presse-produkte { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.presse-produkte li { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); }
+.presse-produkte a { display: inline-flex; align-items: center; gap: 6px; color: var(--tinte); text-decoration: none; }
+.presse-produkte a:hover { color: var(--akzent); }
+.presse-produkte a .ico { width: 14px; height: 14px; }
+.presse-produkte span { font: 400 14px/1.5 var(--sans); color: var(--tinte-2); }
+.presse-ueberzeile { display: block; margin-bottom: 12px; }
+.presse-text .block h2 { margin-top: 12px; font-size: clamp(22px, 2.4vw, 26px); }
+.presse-text .presse-vorspann { font-size: 19px; }
+.presse-liste { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.presse-liste li { font: 400 17px/1.6 var(--sans); color: var(--tinte); }
+.presse-boilerplate { padding: 24px; border-radius: 8px; background: var(--papier-2); border: 1px solid var(--linie); gap: 12px; }
+.presse-boilerplate p { font-size: 15px !important; }
+@media (max-width: 719px) { .presse-layout .subnav { order: 2; } }

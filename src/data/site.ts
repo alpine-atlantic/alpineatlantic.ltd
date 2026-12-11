@@ -11,7 +11,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '52', icons: '3' },
+  assetVersion: { fonts: '5', style: '53', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -182,6 +182,7 @@ export const footer = {
     { label: 'Häufige Fragen', href: '#faq' },
     { label: 'Ratgeber: Google-Updates', href: '/google-core-update' },
     { label: 'Bücher', href: '/buecher' },
+    { label: 'Presse', href: '/presse' },
   ] as Link[],
   /** Spalte „Kontakt“: nach E-Mail, Telefon und WhatsApp */
   contactLinks: [

@@ -134,6 +134,8 @@ export const footer = {
     { label: 'Guide: Google updates', href: '/en/google-core-update' },
     /** Autorenseite gibt es nur auf Deutsch – alle Bücher sind deutschsprachig */
     { label: 'Books (in German)', href: '/buecher' },
+    /** Newsroom nur auf Deutsch */
+    { label: 'Press (in German)', href: '/presse' },
   ] as Link[],
   contactLinks: [
     { label: 'Contact form', href: '#kontakt' },
