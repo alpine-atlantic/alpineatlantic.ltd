@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from './integrations/sitemap.mjs';
+import sicherheitskopf from './integrations/sicherheitskopf.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,5 +70,6 @@ export default defineConfig({
       hastPlugins: [ueberschriftenMarken],
     }),
   },
-  integrations: [saubereAusgabe, sitemap()],
+  // sicherheitskopf zuletzt: rechnet die Fingerabdrücke der Inline-Skripte erst nach dem Aufräumen
+  integrations: [saubereAusgabe, sitemap(), sicherheitskopf()],
 });

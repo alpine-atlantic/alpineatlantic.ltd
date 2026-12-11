@@ -1,0 +1,4 @@
+Contact: mailto:info@alpineatlantic.ltd
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://alpineatlantic.ltd/.well-known/security.txt
