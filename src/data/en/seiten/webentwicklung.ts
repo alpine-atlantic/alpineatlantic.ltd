@@ -193,6 +193,7 @@ const seite: SubPage = {
           },
           caption: 'Making SEO measurable: Google Search Console shows how often your website appears in search and gets clicked.',
         },
+        { type: 'hinweis', hinweis: 'sicherheitscheck' },
       ],
     },
   ],

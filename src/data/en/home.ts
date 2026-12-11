@@ -115,9 +115,23 @@ export const faqHint = {
 
 export const sections = [
   { id: 'leistungen', titleId: 'leistungen-title', label: 'Services', title: 'What we do for your business' },
+  {
+    id: 'anliegen',
+    titleId: 'anliegen-title',
+    label: 'Guide',
+    title: 'What’s on your plate right now?',
+    lead: 'Pick your situation – you’ll see right away how we help, how billing works and where to read more.',
+  },
   { id: 'branchen', titleId: 'branchen-title', label: 'Industries', title: 'Where we feel at home', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Are we a good fit?', title: 'Honest up front: who we work for' },
   { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', className: 'band band-ton' },
+  {
+    id: 'preise',
+    titleId: 'preise-title',
+    label: 'Pricing',
+    title: 'How we bill',
+    lead: 'Three models, depending on the task. In all three cases, what applies is set out in writing before we start.',
+  },
   { id: 'projekte', titleId: 'projekte-title', label: 'Projects', title: 'Projects that show how we work' },
   { id: 'ueber-uns', titleId: 'ueber-title', label: 'About us', title: 'Two worlds, one contact' },
   { id: 'faq', titleId: 'faq-title', label: 'FAQ', title: 'What clients ask us before the first call', className: 'band' },

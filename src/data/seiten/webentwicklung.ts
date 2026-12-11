@@ -193,6 +193,7 @@ const seite: SubPage = {
           },
           caption: 'SEO messbar machen: Die Google Search Console zeigt, wie oft Ihre Website in der Suche erscheint und angeklickt wird.',
         },
+        { type: 'hinweis', hinweis: 'sicherheitscheck' },
       ],
     },
   ],

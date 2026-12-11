@@ -166,6 +166,7 @@ const seite: SubPage = {
       id: 'weiterfuehrend',
       title: 'Further reading',
       content: [
+        { type: 'hinweis', hinweis: 'sicherheitscheck' },
         {
           type: 'related',
           links: [

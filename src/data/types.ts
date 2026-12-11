@@ -34,7 +34,9 @@ export type ContentNode =
   | { type: 'ablauf'; items: Rich[] }
   /** Weiterführende Links */
   | { type: 'related'; links: Link[] }
-  | { type: 'figure'; image: Image; caption: string };
+  | { type: 'figure'; image: Image; caption: string }
+  /** Hinweiskasten auf ein kostenloses Werkzeug (Texte in wegweiser.ts → hinweise) */
+  | { type: 'hinweis'; hinweis: 'sicherheitscheck' | 'websiteCheck' };
 
 export interface Block {
   /** Sprungmarke; Blöcke mit id und title erscheinen im Inhaltsverzeichnis links. */

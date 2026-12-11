@@ -5,6 +5,7 @@ import Section from './Section.astro';
 import Img from './Img.astro';
 import RichText from './RichText.astro';
 import Icon from './Icon.astro';
+import Hinweis from './Hinweis.astro';
 const { focusService: f, services } = inhalte(Astro.url);
 ---
 <Section id="leistungen">
@@ -37,5 +38,10 @@ const { focusService: f, services } = inhalte(Astro.url);
         <a href={s.cta.href} class="textlink" aria-label={s.cta.ariaLabel}>{s.cta.label}<Icon name="arrow-right" class="ico-go" /></a>
       </div>
     ))}
+  </div>
+
+  <div class="hinweise">
+    <Hinweis id="sicherheitscheck" />
+    <Hinweis id="websiteCheck" />
   </div>
 </Section>

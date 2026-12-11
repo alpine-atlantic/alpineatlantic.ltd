@@ -1,0 +1,23 @@
+---
+/** Abschnitt „So rechnen wir ab“: Festpreis, nach Aufwand, monatlicher Festpreis – Daten in wegweiser.ts. */
+import { inhalte } from '../inhalte';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+const { preismodelle: p, site } = inhalte(Astro.url);
+---
+<Section id="preise">
+  <div class="preismodelle">
+    {p.modelle.map((m) => (
+      <article class="preismodell">
+        <h3>{m.name}</h3>
+        <p class="preismodell-kurz">{m.kurz}</p>
+        <dl>
+          {m.zeilen.map((z) => <div><dt class="mono">{z.label}</dt><dd>{z.wert}</dd></div>)}
+        </dl>
+        <p class="preismodell-hinweis"><Icon name="check" />{m.hinweis}</p>
+      </article>
+    ))}
+  </div>
+  <p class="preismodelle-fuss">{p.fuss} <a href={site.terminPage} class="textlink">{p.termin}<Icon name="arrow-right" class="ico-go" /></a></p>
+</Section>

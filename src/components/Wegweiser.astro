@@ -1,0 +1,41 @@
+---
+/**
+ * Wegweiser „Was liegt gerade an?“: Auswahl links, Empfehlung rechts (Handy: direkt unter der Auswahl).
+ * Ohne JavaScript – Radioknöpfe und CSS (:checked). Damit braucht der Baustein keinen CSP-Fingerabdruck,
+ * und Pfeiltasten wechseln die Auswahl wie bei jedem Radioknopf.
+ * Das Raster in style.css rechnet mit höchstens 8 Anliegen (.wegweiser-antwort: grid-row 1 / span 8).
+ */
+import { inhalte } from '../inhalte';
+import { telHref } from '../lib/links';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+const { wegweiser: w, site } = inhalte(Astro.url);
+if (w.anliegen.length > 8) throw new Error('Wegweiser: höchstens 8 Anliegen (Raster in style.css)');
+---
+<Section id="anliegen">
+  <fieldset class="wegweiser">
+    <legend class="mono">{w.legende}</legend>
+    <div class="wegweiser-raster">
+      {w.anliegen.map((a, i) => (
+        <Fragment>
+          <input type="radio" name="anliegen" id={`anliegen-${i + 1}`} class="wegweiser-input" checked={i === 0} />
+          <label for={`anliegen-${i + 1}`} class="wegweiser-wahl">{a.frage}<Icon name="arrow-right" class="ico-go" /></label>
+          <div class="wegweiser-antwort">
+            <span class="mono">{w.empfehlung}</span>
+            <h3>{a.titel}</h3>
+            <p>{a.text}</p>
+            <p class="wegweiser-abrechnung"><span class="mono">{w.abrechnungLabel}</span> <a href="#preise">{a.abrechnung}</a></p>
+            <ul class="related">
+              {a.links.map((l) => <li><a class="textlink" href={l.href}>{l.label}<Icon name="arrow-right" class="ico-go" /></a></li>)}
+            </ul>
+            <div class="wegweiser-knoepfe">
+              {a.telefon && <a href={telHref} class="btn"><Icon name="phone" />{w.anrufen}</a>}
+              <a href={site.terminPage} class={a.telefon ? 'btn btn-outline' : 'btn'}><Icon name="calendar" />{w.termin}</a>
+            </div>
+          </div>
+        </Fragment>
+      ))}
+    </div>
+  </fieldset>
+</Section>

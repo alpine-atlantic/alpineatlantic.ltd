@@ -1,0 +1,25 @@
+---
+/** Hinweiskasten auf ein kostenloses Werkzeug (Sicherheitscheck, Website-Check). Texte in wegweiser.ts → hinweise. */
+import type { HinweisId } from '../data/wegweiser';
+import { inhalte } from '../inhalte';
+import Icon from './Icon.astro';
+
+interface Props {
+  id: HinweisId;
+  /** Lang: auf Unterseiten im Fließtext. Standard: Karte im Raster auf der Startseite. */
+  breit?: boolean;
+}
+
+const { id, breit } = Astro.props;
+const h = inhalte(Astro.url).hinweise[id];
+const icon = id === 'sicherheitscheck' ? 'shield' : 'search';
+---
+<aside class={breit ? 'hinweis hinweis-breit' : 'hinweis'} aria-label={h.titel}>
+  <span class="hinweis-icon"><Icon name={icon} /></span>
+  <div class="hinweis-text">
+    <span class="mono">{h.tag}</span>
+    <h3>{h.titel}</h3>
+    <p>{h.text}</p>
+  </div>
+  <a href={h.link.href} class="btn btn-outline">{h.link.label}<Icon name="arrow-right" class="ico-go" /></a>
+</aside>

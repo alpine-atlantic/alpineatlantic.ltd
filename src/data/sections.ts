@@ -1,4 +1,4 @@
-/** Abschnitte der Startseite in Reihenfolge. Die Zählung „01 / 08“ entsteht aus dieser Liste. */
+/** Abschnitte der Startseite in Reihenfolge. Die Zählung „01 / 10“ entsteht aus dieser Liste. */
 
 export interface SectionMeta {
   id: string;
@@ -11,9 +11,23 @@ export interface SectionMeta {
 
 export const sections = [
   { id: 'leistungen', titleId: 'leistungen-title', label: 'Leistungen', title: 'Was wir für Ihren Betrieb tun' },
+  {
+    id: 'anliegen',
+    titleId: 'anliegen-title',
+    label: 'Wegweiser',
+    title: 'Was liegt bei Ihnen gerade an?',
+    lead: 'Wählen Sie Ihre Lage – Sie sehen sofort, wie wir helfen, wie abgerechnet wird und wo Sie mehr erfahren.',
+  },
   { id: 'branchen', titleId: 'branchen-title', label: 'Branchen', title: 'Wo wir zu Hause sind', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Passen wir zusammen?', title: 'Ehrlich vorab: für wen wir arbeiten' },
   { id: 'ablauf', titleId: 'ablauf-title', label: 'Ablauf', title: 'So läuft eine Zusammenarbeit', className: 'band band-ton' },
+  {
+    id: 'preise',
+    titleId: 'preise-title',
+    label: 'Preise',
+    title: 'So rechnen wir ab',
+    lead: 'Drei Modelle, je nach Aufgabe. In allen drei Fällen steht vor Beginn schriftlich fest, was gilt.',
+  },
   { id: 'projekte', titleId: 'projekte-title', label: 'Projekte', title: 'Projekte, die zeigen, wie wir arbeiten' },
   { id: 'ueber-uns', titleId: 'ueber-title', label: 'Über uns', title: 'Zwei Welten, ein Ansprechpartner' },
   { id: 'faq', titleId: 'faq-title', label: 'Häufige Fragen', title: 'Was Kunden uns vor dem ersten Gespräch fragen', className: 'band' },

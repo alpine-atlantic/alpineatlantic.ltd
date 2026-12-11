@@ -18,6 +18,7 @@ import * as deSections from './data/sections';
 import * as deTermin from './data/termin';
 import * as deTestimonials from './data/testimonials';
 import * as deSicherheitscheck from './data/sicherheitscheck';
+import * as deWegweiser from './data/wegweiser';
 
 import * as enSite from './data/en/site';
 import * as enHero from './data/en/hero';
@@ -26,6 +27,7 @@ import * as enHome from './data/en/home';
 import * as enProjects from './data/en/projects';
 import * as enContact from './data/en/contact';
 import * as enSicherheitscheck from './data/en/sicherheitscheck';
+import * as enWegweiser from './data/en/wegweiser';
 
 const de = {
   lang: 'de' as Lang,
@@ -44,6 +46,7 @@ const de = {
   ...deTermin,
   ...deTestimonials,
   ...deSicherheitscheck,
+  ...deWegweiser,
 };
 
 export type Inhalte = typeof de;
@@ -58,6 +61,7 @@ const en = {
   ...enProjects,
   ...enContact,
   ...enSicherheitscheck,
+  ...enWegweiser,
 } as unknown as Inhalte;
 
 // Fehlt in der englischen Fassung ein Export, bricht der Build hier ab statt still deutsche Lücken zu zeigen.

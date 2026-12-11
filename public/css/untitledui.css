@@ -280,3 +280,84 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .faq summary { font: 600 18px/1.55 var(--sans); letter-spacing: 0; }
 .faq summary .ico { width: 24px; height: 24px; padding: 3px; border: 1.75px solid currentColor; border-radius: 50%; color: var(--tinte-3); }
 .faq summary:hover .ico { color: var(--akzent); }
+
+/* ---------- Wegweiser „Was liegt gerade an?“ (Startseite #anliegen, Dezember 2026) ----------
+   Ohne JavaScript: versteckte Radioknöpfe, die Empfehlung folgt im HTML direkt auf ihre Auswahl.
+   Breit: Auswahl links (Zeilen 1–8), Empfehlung rechts über alle Zeilen; die letzte Zeile (1fr) schluckt
+   überschüssige Höhe, damit die Auswahlknöpfe dicht bleiben. Handy: Empfehlung direkt unter der Auswahl. */
+.wegweiser { margin: 0; padding: 0; border: 0; min-width: 0; }
+.wegweiser > legend { padding: 0; margin-bottom: 16px; }
+.wegweiser-raster {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(8, auto) 1fr;
+  column-gap: clamp(24px, 4vw, 56px); align-items: start;
+}
+.wegweiser-input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.wegweiser-wahl {
+  grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: 8px; padding: 14px 16px; border: 1px solid var(--linie); border-radius: var(--uu-r-lg);
+  background: var(--flaeche); box-shadow: var(--uu-shadow-xs);
+  font: 500 16px/1.4 var(--sans); color: var(--tinte); cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+.wegweiser-wahl .ico { flex: none; width: 18px; height: 18px; color: var(--tinte-3); }
+.wegweiser-wahl:hover { border-color: var(--rand-knopf); }
+.wegweiser-wahl:hover .ico-go { transform: translateX(3px); }
+.wegweiser-input:checked + .wegweiser-wahl { border-color: var(--akzent); background: var(--marke-weich); box-shadow: inset 3px 0 0 var(--akzent), var(--uu-shadow-xs); }
+.wegweiser-input:checked + .wegweiser-wahl .ico { color: var(--akzent); }
+.wegweiser-input:focus-visible + .wegweiser-wahl { outline: 2px solid var(--tinte); outline-offset: 3px; }
+.wegweiser-antwort {
+  grid-column: 2; grid-row: 1 / span 9; display: none; flex-direction: column; gap: 16px;
+  padding: clamp(24px, 3vw, 40px); border: 1px solid var(--linie); border-radius: var(--uu-r-2xl);
+  background: var(--flaeche); box-shadow: var(--uu-shadow-lg);
+}
+.wegweiser-input:checked + .wegweiser-wahl + .wegweiser-antwort { display: flex; }
+.wegweiser-antwort > .mono { color: var(--akzent); }
+.wegweiser-antwort h3 { font: 600 clamp(22px, 2.2vw, 26px)/1.25 var(--sans); }
+.wegweiser-antwort p { margin: 0; font: 400 16px/1.6 var(--sans); color: var(--tinte-2); }
+.wegweiser-antwort .wegweiser-abrechnung {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  padding: 12px 0; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie);
+}
+.wegweiser-abrechnung a { color: var(--tinte); font-weight: 500; text-underline-offset: 3px; }
+.wegweiser-abrechnung a:hover { color: var(--akzent); }
+.wegweiser-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+@media (max-width: 899px) {
+  .wegweiser-raster { display: flex; flex-direction: column; }
+  .wegweiser-antwort { margin-bottom: 16px; box-shadow: var(--uu-shadow-sm); }
+}
+
+/* ---------- Abrechnungsmodelle (Startseite #preise) ---------- */
+.preismodelle { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.preismodell {
+  display: flex; flex-direction: column; gap: 10px; padding: 28px;
+  border: 1px solid var(--linie); border-radius: var(--uu-r-2xl); background: var(--flaeche); box-shadow: var(--uu-shadow-xs);
+}
+.preismodell h3 { font: 600 22px/1.3 var(--sans); }
+.preismodell .preismodell-kurz { margin: 0; font: 500 15px/1.5 var(--sans); color: var(--akzent); }
+.preismodell dl { margin: 8px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--linie); }
+.preismodell dl > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+.preismodell dd { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte); }
+.preismodell .preismodell-hinweis { margin: auto 0 0; padding-top: 8px; display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.5 var(--sans); color: var(--tinte-2); }
+.preismodell-hinweis .ico { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--marke-weich); color: var(--akzent); stroke-width: 2.6; }
+.preismodelle-fuss { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font: 400 16px/1.55 var(--sans); color: var(--tinte-2); }
+
+/* ---------- Hinweiskästen auf kostenlose Werkzeuge (Startseite unter den Leistungen, Unterseiten) ---------- */
+.hinweise { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px); }
+.hinweis {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px;
+  border: 1px solid var(--linie); border-radius: var(--uu-r-2xl); background: var(--papier-2);
+}
+.hinweis-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px;
+  border: 1px solid var(--rand-knopf); border-radius: var(--uu-r-lg); background: var(--flaeche); color: var(--akzent);
+  box-shadow: var(--uu-skeuo), var(--uu-shadow-xs);
+}
+.hinweis-icon .ico { width: 24px; height: 24px; }
+.hinweis .hinweis-text { display: flex; flex-direction: column; gap: 8px; }
+.hinweis .hinweis-text .mono { color: var(--akzent); }
+.hinweis .hinweis-text h3 { margin: 0; font: 600 20px/1.35 var(--sans); }
+.hinweis .hinweis-text p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
+.hinweis .btn { margin-top: auto; }
+.hinweis-breit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 20px 24px; }
+.hinweis-breit .hinweis-text { flex: 1 1 260px; }
+.hinweis-breit .btn { margin-top: 0; }
