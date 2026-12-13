@@ -9,6 +9,7 @@
  * Fremde Quellen (nur nach Einwilligung bzw. Klick):
  *   - Cloudflare Web Analytics: static.cloudflareinsights.com (Skript), cloudflareinsights.com (Messdaten)
  *   - Calendly auf /termin: assets.calendly.com (Skript), calendly.com (iframe)
+ *   - Rechenzentrums-Demo auf /rechenzentrum: twin.alpineatlantic.ltd (nur Abruf der Kurzabfrage, eigener Server)
  * Kommt eine neue fremde Quelle dazu, muss sie hier eingetragen werden – sonst blockiert der Browser sie.
  * Muss in astro.config.mjs NACH saubereAusgabe stehen (die ändert Leerraum in den Skripten).
  */
@@ -38,7 +39,7 @@ export function policy(hashes, inlineStyles = false) {
     inlineStyles ? "style-src 'self' 'unsafe-inline'" : "style-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self' https://cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com https://twin.alpineatlantic.ltd",
     'frame-src https://calendly.com',
     "form-action 'self'",
     "base-uri 'self'",

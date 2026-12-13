@@ -1,0 +1,218 @@
+---
+/**
+ * Live-Feld der Rechenzentrums-Seite (/rechenzentrum, /en/data-center): fragt alle 5 s die Kurzabfrage der
+ * öffentlichen Demo ab (https://twin.alpineatlantic.ltd/api/kurz, Repo alpine-atlantic/datacenter-twin, läuft
+ * im Schaufenster-Modus auf wien01) und zeigt Leistung, Hauptgeräte, Racks und aktive Alarme.
+ * Werte landen nur per textContent im Dokument. Die Demo erlaubt CORS nur für alpineatlantic.ltd, www und die
+ * Vorschau; connect-src steht in integrations/sicherheitskopf.mjs.
+ * Die API liefert deutsche Texte – für Englisch übersetzt die Tabelle unten Zustände, Gerätenamen und Regeln.
+ */
+import Icon from './Icon.astro';
+import { inhalte } from '../inhalte';
+
+const d = inhalte(Astro.url);
+const en = d.lang === 'en';
+const DEMO = 'https://twin.alpineatlantic.ltd';
+
+const T = en
+  ? {
+      titel: 'Live from the demo data center',
+      laden: 'Connecting to the demo …',
+      fehler: 'The demo cannot be reached right now. Please try again in a moment.',
+      quelle: 'Live via SNMP · simulator',
+      stand: 'As of',
+      it: 'IT load',
+      usv: 'UPS',
+      netz: 'Mains',
+      aggregat: 'Generator',
+      ats: 'Transfer switch',
+      racks: 'Racks in operation',
+      auslastung: 'of rated power',
+      alarme: 'Active alarms',
+      keine: 'No active alarms – everything in normal operation.',
+      mehr: 'more',
+      knopf: 'Open full dashboard',
+      hinweis: 'The values come from an SNMP simulator that plays the acceptance case in a loop: 157 kW of IT load on a UPS rated at 120 kW, followed by a mains failure. The twin reads them exactly as it would read a real UPS – read-only.',
+    }
+  : {
+      titel: 'Live aus dem Demo-Rechenzentrum',
+      laden: 'Verbindung zur Demo wird aufgebaut …',
+      fehler: 'Die Demo ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.',
+      quelle: 'Live über SNMP · Simulator',
+      stand: 'Stand',
+      it: 'IT-Last',
+      usv: 'USV',
+      netz: 'Netz',
+      aggregat: 'Aggregat',
+      ats: 'Umschaltung (ATS)',
+      racks: 'Racks in Betrieb',
+      auslastung: 'der Nennleistung',
+      alarme: 'Aktive Alarme',
+      keine: 'Keine aktiven Alarme – alles im Normalbetrieb.',
+      mehr: 'weitere',
+      knopf: 'Vollständiges Dashboard öffnen',
+      hinweis: 'Die Werte stammen aus einem SNMP-Simulator, der den Abnahmefall in Schleife abspielt: 157 kW IT-Last an einer USV mit 120 kW Nennleistung, danach ein Netzausfall. Der Zwilling liest sie genauso wie bei einer echten USV – nur lesend.',
+    };
+
+// Englische Texte für Werte aus der API (deutsch); fehlt ein Eintrag, bleibt der deutsche Text stehen.
+const UEBERSETZUNG = en
+  ? {
+      status: {
+        normal: 'in operation', outage: 'mains failure', dead: 'de-energised', tripped: 'protection tripped',
+        failed: 'faulty', online: 'normal operation', battery: 'on battery', bypass: 'bypass', off: 'off',
+        cranking: 'cranking', pause: 'start pause', stabilizing: 'run-up / sync', ready: 'running, ready to take load',
+        cooldown: 'cool-down', failed_start: 'start failed', out_of_fuel: 'out of fuel', fault: 'fault',
+      },
+      namen: { Netz: 'Mains', Trafo: 'Transformer', Aggregat: 'Generator', ATS: 'ATS', USV: 'UPS' } as Record<string, string>,
+      regeln: {
+        NETZ_AUSFALL: 'Mains failure', ATS_NOTSTROM: 'ATS on emergency power', UEBERLAST: 'Overload',
+        SCHUTZ_AUSGELOEST: 'Protection tripped', KOMPONENTE_GESTOERT: 'Component faulty',
+        USV_BATTERIEBETRIEB: 'UPS on battery', USV_BYPASS: 'UPS in bypass', USV_AUSGANG_AUS: 'UPS output off',
+        USV_UEBERBRUECKUNG_UNZUREICHEND: 'UPS cannot bridge the load', USV_AUTONOMIE_UNZUREICHEND: 'UPS autonomy too short',
+        AGGREGAT_STARTVERSAGEN: 'Generator start failure', AGGREGAT_START_FEHLGESCHLAGEN: 'Generator start failed',
+        AGGREGAT_STOERUNG: 'Generator fault', AGGREGAT_KRAFTSTOFF_LEER: 'Generator out of fuel', TANK_NIEDRIG: 'Fuel low',
+        AGGREGAT_LAUFZEIT_KRITISCH: 'Generator runtime critical', AGGREGAT_LEISTUNG_UNZUREICHEND: 'Generator capacity too low',
+        RACK_AUSFALL: 'Rack down (customer outage)', RACK_REDUNDANZ_VERLOREN: 'Rack lost redundancy',
+        REDUNDANZ_VERLOREN: 'Redundancy lost', GERAET_NICHT_ERREICHBAR: 'Device unreachable', MESSWERT_VERALTET: 'Reading stale',
+      },
+      schwere: { critical: 'Critical', warning: 'Warning', info: 'Info' },
+      auf: 'on',
+    }
+  : null;
+---
+<section class="container tw" id="live" aria-labelledby="tw-titel">
+  <div class="tw-karte">
+    <div class="tw-kopf">
+      <h2 id="tw-titel" class="tw-titel"><span class="tw-punkt" aria-hidden="true"></span>{T.titel}</h2>
+      <p class="tw-meta mono"><span>{T.quelle}</span> · <span>{T.stand} <time id="tw-zeit">–</time></span></p>
+    </div>
+    <p class="tw-status" id="tw-status" role="status" aria-live="polite">{T.laden}</p>
+    <dl class="tw-werte" id="tw-werte" hidden>
+      <div class="tw-wert"><dt class="mono">{T.it}</dt><dd><span class="tw-zahl" id="tw-it">–</span></dd></div>
+      <div class="tw-wert" id="tw-ups-box"><dt class="mono">{T.usv}</dt><dd><span class="tw-zahl" id="tw-ups">–</span><span class="tw-klein" id="tw-ups-text"></span></dd></div>
+      <div class="tw-wert"><dt class="mono">{T.racks}</dt><dd><span class="tw-zahl" id="tw-racks">–</span></dd></div>
+      <div class="tw-wert tw-geraete"><dt class="mono">{T.netz} · {T.aggregat} · {T.ats}</dt><dd><ul id="tw-geraete"></ul></dd></div>
+    </dl>
+    <div class="tw-alarme" id="tw-alarme-box" hidden>
+      <h3 class="mono">{T.alarme} <span id="tw-anzahl"></span></h3>
+      <ul id="tw-alarme"></ul>
+    </div>
+    <div class="tw-fuss">
+      <p class="tw-hinweis">{T.hinweis}</p>
+      <a href={DEMO} class="btn" target="_blank" rel="noopener"><Icon name="arrow-ext" />{T.knopf}</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ T: T, U: UEBERSETZUNG, URL_: DEMO + '/api/kurz', LOCALE: en ? 'en-GB' : 'de-AT' }}>
+  (function () {
+    var el = function (id) { return document.getElementById(id); };
+    var zahl = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
+    var SCHLECHT = ['outage', 'dead', 'tripped', 'failed', 'failed_start', 'out_of_fuel', 'fault', 'down', 'overheated'];
+    var MITTEL = ['battery', 'bypass', 'cranking', 'pause', 'stabilizing', 'ready', 'cooldown'];
+    var fehlschlaege = 0;
+
+    function name(n) { return U && U.namen[n] ? U.namen[n] : n; }
+    function stufe(g) {
+      if (!g.status) return '';
+      if (SCHLECHT.indexOf(g.status) >= 0) return 'schlecht';
+      if (MITTEL.indexOf(g.status) >= 0) return 'mittel';
+      if (g.typ === 'ats' && g.status.indexOf('on:') === 0 && g.status_name.indexOf('Trafo') < 0 && g.status_name.indexOf('Netz') < 0) return 'mittel';
+      return 'gut';
+    }
+    function zustand(g) {
+      if (!U) return g.status_name || '–';
+      if (g.status && g.status.indexOf('on:') === 0) return U.auf + ' ' + name(g.status_name.replace(/^auf /, ''));
+      return U.status[g.status] || g.status_name || '–';
+    }
+    function li(text, klasse) {
+      var x = document.createElement('li');
+      if (klasse) x.className = klasse;
+      x.textContent = text;
+      return x;
+    }
+
+    function zeigen(k) {
+      el('tw-status').textContent = '';
+      el('tw-status').hidden = true;
+      el('tw-werte').hidden = false;
+      el('tw-alarme-box').hidden = false;
+      var zeit = new Date(k.zeit);
+      el('tw-zeit').textContent = zeit.toLocaleTimeString(LOCALE);
+      el('tw-zeit').setAttribute('datetime', k.zeit);
+      el('tw-it').textContent = k.it_kw == null ? '–' : zahl.format(k.it_kw) + ' kW';
+
+      var ups = k.geraete.filter(function (g) { return g.typ === 'ups'; })[0];
+      var box = el('tw-ups-box');
+      box.className = 'tw-wert';
+      if (ups && ups.last_kw != null && ups.nenn_kw) {
+        var pct = ups.last_kw / ups.nenn_kw * 100;
+        el('tw-ups').textContent = zahl.format(pct) + ' %';
+        el('tw-ups-text').textContent = T.auslastung + ' · ' + zustand(ups);
+        box.classList.add(pct > 100 ? 'schlecht' : pct > 80 ? 'mittel' : 'gut');
+      } else {
+        el('tw-ups').textContent = '–';
+        el('tw-ups-text').textContent = ups ? zustand(ups) : '';
+      }
+
+      el('tw-racks').textContent = k.racks ? k.racks.in_betrieb + ' / ' + k.racks.gesamt : '–';
+      el('tw-racks').parentNode.parentNode.className = 'tw-wert ' + (k.racks && k.racks.in_betrieb < k.racks.gesamt ? 'schlecht' : 'gut');
+
+      var liste = el('tw-geraete');
+      liste.replaceChildren();
+      k.geraete.filter(function (g) { return g.typ !== 'ups'; }).forEach(function (g) {
+        var x = li('', 'tw-geraet ' + stufe(g));
+        var b = document.createElement('strong');
+        b.textContent = name(g.name);
+        x.appendChild(b);
+        x.appendChild(document.createTextNode(' ' + zustand(g)));
+        liste.appendChild(x);
+      });
+
+      // Gleiche Regel (z. B. RACK_AUSFALL je Rack) zu einer Zeile zusammenfassen
+      var gruppen = [], nach = {};
+      k.alarme.forEach(function (a) {
+        if (!nach[a.regel]) { nach[a.regel] = { a: a, orte: [] }; gruppen.push(nach[a.regel]); }
+        nach[a.regel].orte.push(a.ort);
+      });
+      var rang = { critical: 0, warning: 1, info: 2 };
+      var r = function (g) { return g.a.schwere in rang ? rang[g.a.schwere] : 3; };
+      gruppen.sort(function (x, y) { return r(x) - r(y); });
+      var al = el('tw-alarme');
+      al.replaceChildren();
+      el('tw-anzahl').textContent = k.alarme.length ? '(' + k.alarme.length + ')' : '';
+      if (!gruppen.length) al.appendChild(li(T.keine, 'tw-alarm keiner'));
+      gruppen.slice(0, 6).forEach(function (g) {
+        var x = li('', 'tw-alarm ' + g.a.schwere);
+        var s = document.createElement('span');
+        s.className = 'tw-schwere mono';
+        s.textContent = U ? U.schwere[g.a.schwere] || g.a.schwere_name : g.a.schwere_name;
+        var t = document.createElement('span');
+        t.textContent = (U && U.regeln[g.a.regel]) || g.a.titel;
+        var o = document.createElement('span');
+        o.className = 'tw-ort';
+        o.textContent = g.orte.length > 1 ? g.orte.length + ' × ' + name(g.orte[0]).replace(/\s*\S+$/, '') : name(g.orte[0]);
+        x.append(s, t, o);
+        al.appendChild(x);
+      });
+      if (gruppen.length > 6) al.appendChild(li('+ ' + (gruppen.length - 6) + ' ' + T.mehr, 'tw-alarm keiner'));
+    }
+
+    function abfragen() {
+      if (document.hidden) return;
+      fetch(URL_, { cache: 'no-store', credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (k) { fehlschlaege = 0; zeigen(k); })
+        .catch(function () {
+          fehlschlaege += 1;
+          if (fehlschlaege >= 2 || el('tw-werte').hidden) {
+            el('tw-status').hidden = false;
+            el('tw-status').textContent = T.fehler;
+          }
+        });
+    }
+    abfragen();
+    setInterval(abfragen, 5000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) abfragen(); });
+  })();
+</script>

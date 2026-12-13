@@ -145,6 +145,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
       { label: 'SPS-Fehlersuche', href: '/sps-fehlersuche', hint: 'Anlage steht – Hilfe rund um die Uhr' },
       { label: 'Externer SPS-Programmierer', href: '/sps-programmierer', hint: 'Kapazität auf Zeit' },
       { label: 'Engineering & Automotive', href: '/automotive-software', hint: 'Vom Kleinprojekt bis zur Großanlage' },
+      { label: 'Rechenzentrum & digitaler Zwilling', href: '/rechenzentrum', hint: 'Simulation und Live-Überwachung' },
     ],
   },
   {

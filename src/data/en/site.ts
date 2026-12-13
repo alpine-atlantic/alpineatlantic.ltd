@@ -97,6 +97,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
       { label: 'PLC troubleshooting', href: '/en/plc-troubleshooting', hint: 'Machine down? Help around the clock' },
       { label: 'External PLC programmer', href: '/en/plc-programmer', hint: 'Extra capacity when you need it' },
       { label: 'Engineering & automotive', href: '/en/automotive-software', hint: 'From small jobs to large plants' },
+      { label: 'Data center digital twin', href: '/en/data-center', hint: 'Simulation and live monitoring' },
     ],
   },
   {

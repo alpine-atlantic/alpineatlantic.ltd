@@ -895,3 +895,52 @@ html[data-theme="dark"] { --sc-gut: #8FD19E; --sc-schlecht: #F29B8C; }
   .sc-erkl { padding-left: 4px; }
   .sc-schwere { display: none; }
 }
+
+/* ---------- Live-Feld der Rechenzentrums-Demo (/rechenzentrum, /en/data-center), components/TwinLive.astro ---------- */
+:root { --tw-gut: #2B6A3B; --tw-mittel: #8A5A00; --tw-schlecht: #A3372A; }
+html[data-theme="dark"] { --tw-gut: #8FD19E; --tw-mittel: #F2C46B; --tw-schlecht: #F29B8C; }
+.tw { padding-top: clamp(32px, 4vw, 48px); scroll-margin-top: 88px; }
+.tw-karte {
+  display: flex; flex-direction: column; gap: 22px;
+  padding: clamp(24px, 3vw, 40px); background: var(--flaeche); border: 1px solid var(--linie); border-top: 3px solid var(--akzent); border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(28, 27, 25, .05);
+}
+.tw-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.tw-titel { margin: 0; max-width: none; display: flex; align-items: center; gap: 12px; font: 600 clamp(20px, 2.2vw, 26px)/1.25 var(--sans); color: var(--tinte); }
+.tw-punkt { width: 10px; height: 10px; border-radius: 50%; background: var(--tw-gut); box-shadow: 0 0 0 0 var(--tw-gut); animation: tw-puls 2s ease-out infinite; flex: 0 0 auto; }
+@keyframes tw-puls { 0% { box-shadow: 0 0 0 0 rgba(43, 106, 59, .45); } 100% { box-shadow: 0 0 0 10px rgba(43, 106, 59, 0); } }
+@media (prefers-reduced-motion: reduce) { .tw-punkt { animation: none; } }
+.tw-meta { margin: 0; color: var(--tinte-2); font-size: 13px; }
+.tw-status { margin: 0; padding: 14px 16px; border-left: 2px solid var(--tinte); background: var(--papier-2); font: 400 15px/1.5 var(--sans); color: var(--tinte); }
+.tw-status[hidden], .tw-werte[hidden], .tw-alarme[hidden] { display: none; }
+.tw-werte { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tw-wert { margin: 0; padding: 16px 18px; border: 1px solid var(--linie); border-left: 3px solid var(--linie); background: var(--papier); display: flex; flex-direction: column; gap: 8px; }
+.tw-wert.gut { border-left-color: var(--tw-gut); }
+.tw-wert.mittel { border-left-color: var(--tw-mittel); }
+.tw-wert.schlecht { border-left-color: var(--tw-schlecht); }
+.tw-wert dt { color: var(--tinte-2); font-size: 12px; }
+.tw-wert dd { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.tw-zahl { font: 600 clamp(26px, 3vw, 34px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.tw-klein { font: 400 14px/1.4 var(--sans); color: var(--tinte-2); }
+.tw-geraete { grid-column: span 2; }
+@media (max-width: 599px) { .tw-geraete { grid-column: auto; } }
+.tw-geraete ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tw-geraet { font: 400 15px/1.4 var(--sans); color: var(--tinte); display: flex; align-items: center; gap: 8px; }
+.tw-geraet::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--rand); flex: 0 0 auto; }
+.tw-geraet.gut::before { background: var(--tw-gut); }
+.tw-geraet.mittel::before { background: var(--tw-mittel); }
+.tw-geraet.schlecht::before { background: var(--tw-schlecht); }
+.tw-geraet strong { font-weight: 600; min-width: 9ch; }
+.tw-alarme { display: flex; flex-direction: column; gap: 10px; }
+.tw-alarme h3 { margin: 0; color: var(--tinte-2); font-size: 12px; }
+.tw-alarme ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinte); }
+.tw-alarm { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 4px; border-bottom: 1px solid var(--linie); font: 400 15px/1.45 var(--sans); color: var(--tinte); }
+.tw-schwere { min-width: 8ch; font-size: 12px; font-weight: 600; }
+.tw-alarm.critical .tw-schwere { color: var(--tw-schlecht); }
+.tw-alarm.warning .tw-schwere { color: var(--tw-mittel); }
+.tw-alarm.info .tw-schwere { color: var(--tinte-2); }
+.tw-alarm.keiner { color: var(--tinte-2); }
+.tw-ort { margin-left: auto; color: var(--tinte-2); font-size: 14px; }
+.tw-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 4px; }
+.tw-hinweis { margin: 0; flex: 1 1 420px; font: 400 14px/1.55 var(--sans); color: var(--tinte-2); max-width: 80ch; }
+.tw-fuss .btn { flex: 0 0 auto; }
