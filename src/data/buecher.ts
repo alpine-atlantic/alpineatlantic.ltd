@@ -2,6 +2,7 @@
  * Autorenseite /buecher – alle veröffentlichten Titel von Ambrosius Schmidt bei Alpine Atlantic Publishing.
  * Daten aus den Buchprojekten (kdp-metadaten.md/kdp-eintraege.md, ASIN-Liste), Stand 10.12.2026.
  * „Unter Wasser bleibt die Frage“ am 10.12.2026 nachgetragen (laut User live, ASINs unbekannt, Monat unbekannt).
+ * „Drohnenführerschein 2027“ am 14.12.2026 nachgetragen (erschienen 13.12.2026; Kindle-ASIN noch offen).
  * Nicht aufgenommen: „Der Pflegegrad-Kompass“ (Januar 2027)
  * und Titel unter Pseudonym.
  * Kurztexte bewusst nüchtern: Bei Büchern über reale Personen keine Vorwürfe im Teaser, dafür der Hinweis zur
@@ -40,7 +41,7 @@ export const buecherSeite = {
   path: '/buecher',
   title: 'Bücher von Ambrosius Schmidt | Alpine Atlantic Publishing',
   description:
-    'Sachbücher, Fachbücher, Ratgeber und Romane von Ambrosius Schmidt bei Alpine Atlantic Publishing: 18 Titel als Taschenbuch und Kindle-E-Book bei Amazon.',
+    'Sachbücher, Fachbücher, Ratgeber und Romane von Ambrosius Schmidt bei Alpine Atlantic Publishing: 19 Titel als Taschenbuch und Kindle-E-Book bei Amazon.',
   pathline: { links: [{ label: 'Unternehmen', href: '/#ueber-uns' }], current: 'Bücher' },
   hero: {
     kicker: 'Alpine Atlantic Publishing',
@@ -83,7 +84,7 @@ export const buchGruppen: Gruppe[] = [
   {
     id: 'fachbuecher',
     titel: 'Fachbücher und Ratgeber',
-    text: 'Praxiswissen für konkrete Aufgaben – von der Softwareentwicklung mit KI bis zum Nachlass.',
+    text: 'Praxiswissen für konkrete Aufgaben – von der Softwareentwicklung mit KI über den Drohnenführerschein bis zum Nachlass.',
     buecher: [
       {
         slug: 'claude-code-ernstfall',
@@ -107,6 +108,17 @@ export const buchGruppen: Gruppe[] = [
         hoehe: 576,
         isbn: '9798148879558',
         amazon: dp('B0HV1Z3QS6'),
+      },
+      {
+        slug: 'drohnenfuehrerschein-2027',
+        titel: 'Drohnenführerschein 2027',
+        untertitel: 'A1/A3 und A2 beim ersten Versuch bestehen: Regeln, Lufträume und 150 Prüfungsfragen mit Erklärungen',
+        gattung: 'Ratgeber',
+        text: 'Registrierung, Lufträume und Prüfungsstoff für den Kompetenznachweis A1/A3 und das Fernpiloten-Zeugnis A2 – jede Regel mit Fundstelle, dazu ein Kapitel zu Österreich und der Schweiz.',
+        erschienen: '2026-12',
+        hoehe: 576,
+        isbn: '9798151900232',
+        taschenbuch: dp('B0HVY24SHB'),
       },
       {
         slug: 'vpu-oesterreich',
