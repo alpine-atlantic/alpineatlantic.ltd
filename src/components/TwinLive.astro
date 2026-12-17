@@ -32,7 +32,7 @@ const T = en
       keine: 'No active alarms – everything in normal operation.',
       mehr: 'more',
       knopf: 'Open full dashboard',
-      hinweis: 'The values come from an SNMP simulator that plays the acceptance case in a loop: 157 kW of IT load on a UPS rated at 120 kW, followed by a mains failure. The twin reads them exactly as it would read a real UPS – read-only.',
+      hinweis: 'The values come from an SNMP simulator that plays the acceptance case in a loop: the IT load rises from 110 to 157\u00a0kW on a UPS rated at 120\u00a0kW, followed by a mains failure. The twin reads them exactly as it would read a real UPS – read-only.',
     }
   : {
       titel: 'Live aus dem Demo-Rechenzentrum',
@@ -51,7 +51,7 @@ const T = en
       keine: 'Keine aktiven Alarme – alles im Normalbetrieb.',
       mehr: 'weitere',
       knopf: 'Vollständiges Dashboard öffnen',
-      hinweis: 'Die Werte stammen aus einem SNMP-Simulator, der den Abnahmefall in Schleife abspielt: 157 kW IT-Last an einer USV mit 120 kW Nennleistung, danach ein Netzausfall. Der Zwilling liest sie genauso wie bei einer echten USV – nur lesend.',
+      hinweis: 'Die Werte stammen aus einem SNMP-Simulator, der den Abnahmefall in Schleife abspielt: Die IT-Last steigt von 110 auf 157\u00a0kW an einer USV mit 120\u00a0kW Nennleistung, danach folgt ein Netzausfall. Der Zwilling liest sie genauso wie bei einer echten USV – nur lesend.',
     };
 
 // Englische Texte für Werte aus der API (deutsch); fehlt ein Eintrag, bleibt der deutsche Text stehen.
@@ -140,14 +140,14 @@ const UEBERSETZUNG = en
       var zeit = new Date(k.zeit);
       el('tw-zeit').textContent = zeit.toLocaleTimeString(LOCALE);
       el('tw-zeit').setAttribute('datetime', k.zeit);
-      el('tw-it').textContent = k.it_kw == null ? '–' : zahl.format(k.it_kw) + ' kW';
+      el('tw-it').textContent = k.it_kw == null ? '–' : zahl.format(k.it_kw) + '\u00a0kW';
 
       var ups = k.geraete.filter(function (g) { return g.typ === 'ups'; })[0];
       var box = el('tw-ups-box');
       box.className = 'tw-wert';
       if (ups && ups.last_kw != null && ups.nenn_kw) {
         var pct = ups.last_kw / ups.nenn_kw * 100;
-        el('tw-ups').textContent = zahl.format(pct) + ' %';
+        el('tw-ups').textContent = zahl.format(pct) + '\u00a0%';
         el('tw-ups-text').textContent = T.auslastung + ' · ' + zustand(ups);
         box.classList.add(pct > 100 ? 'schlecht' : pct > 80 ? 'mittel' : 'gut');
       } else {

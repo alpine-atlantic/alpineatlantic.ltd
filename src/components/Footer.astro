@@ -27,7 +27,7 @@ interface Props {
   waFloat?: boolean;
 }
 
-const { site, ui, footer, allServices, branches, home } = inhalte(Astro.url);
+const { site, ui, footer, allServices, footerExtra, branches, home } = inhalte(Astro.url);
 const {
   onHome = false,
   current = [],
@@ -37,7 +37,7 @@ const {
 } = Astro.props;
 const href = (h: string) => homeHref(h, onHome, home);
 const andere = gegenstueck(current[0] ?? Astro.url.pathname)?.href ?? (home === '/' ? '/en' : '/');
-const serviceLinks = allServices.filter((s) => s.page && s.footerLabel);
+const serviceLinks = [...allServices.filter((s) => s.page && s.footerLabel), ...footerExtra];
 const footerHrefs = [...serviceLinks.map((s) => s.page), ...branches.map((b) => b.href), ...footer.legal.map((l) => l.href)];
 const aktiv = current.find((p) => footerHrefs.includes(p));
 const cur = (h: string) => (h === aktiv ? 'page' : undefined);

@@ -18,7 +18,7 @@ const seite: SubPage = {
       { text: 'See the demo live below.', strong: true },
     ],
   },
-  heroCta: { label: 'View live demo', href: '#live' },
+  heroCta: { label: 'View live demo', href: '#live', icon: 'arrow-down' },
   werkzeug: 'twin',
   layoutLabel: 'Digital twin and DCIM for data centers',
   facts: [
@@ -33,16 +33,16 @@ const seite: SubPage = {
       title: 'What the live demo shows',
       toc: 'The live demo',
       content: [
-        { type: 'p', text: 'The demo models a small data hall: eight racks with a combined IT load of 157 kW are fed by a UPS rated at 120 kW, upstream of it a transformer, a standby generator and an automatic transfer switch (ATS). A simulator exposes the equipment via SNMP and the twin reads it – exactly as it would read a real UPS.' },
+        { type: 'p', text: 'The demo models a small data hall: eight racks with an initial IT load of 110\u00a0kW are fed by a UPS rated at 120\u00a0kW, upstream of it a transformer, a standby generator and an automatic transfer switch (ATS). During the sequence the load rises to 157\u00a0kW – more than the UPS can bridge. A simulator exposes the equipment via SNMP and the twin reads it – exactly as it would read a real UPS.' },
         {
           type: 'ablauf',
           items: [
-            'After about two minutes the twin reports that the UPS cannot bridge the load in a mains failure. Nothing has happened yet – the gap is in the design.',
-            'After about five minutes the mains fail. The UPS is overloaded and the racks lose power until the generator has run up and the transfer switch takes over.',
+            'After about two minutes the IT load rises from 110 to 157\u00a0kW and the twin reports that the UPS cannot bridge the load in a mains failure. Nothing has happened yet – the gap is in the design.',
+            'After about five minutes the mains fail. The overloaded UPS shuts down after ten seconds and all eight racks are out of service for about five minutes: the generator restores power just under 20\u00a0seconds after the mains failure, but the servers then need about five minutes to restart.',
             'The facility then keeps running on emergency power until the sequence starts again.',
           ],
         },
-        { type: 'p', text: 'Alongside, the twin runs the counter-check: the same facility with a 200 kW UPS – about 79 % utilisation – passes the acceptance test. The overview shows both results side by side and states which run the acceptance result refers to, with its start and end. After every completed run the twin writes an acceptance report with the result of each check.' },
+        { type: 'p', text: 'Alongside, the twin runs the counter-check: the same facility with a 200\u00a0kW UPS – about 79\u00a0% utilisation – passes the acceptance test. The overview shows both results side by side and states which run the acceptance result refers to, with its start and end. After every completed run the twin writes an acceptance report with the result of each check.' },
         {
           type: 'figure',
           image: {
@@ -55,7 +55,7 @@ const seite: SubPage = {
             loading: 'lazy',
             decoding: 'async',
           },
-          caption: 'Same load, different UPS: at 120 kW the facility fails, at 200 kW it passes the acceptance test',
+          caption: 'Same load, different UPS: at 120\u00a0kW the facility fails, at 200\u00a0kW it passes the acceptance test',
         },
         { type: 'p', text: 'The full dashboard adds the single-line diagram, the floor plan, trend charts and every alarm with an explanation. The public demo is read-only: starting scenarios, acknowledging alarms or changing values is disabled there.' },
         { type: 'p', text: 'In a meeting we also demonstrate a protected operator mode. There you can set the IT load, UPS rating, battery capacity, generator start time and length of the mains failure, plus fault cases: a generator that fails to start, an aged battery, a failed UPS module or mains that return briefly and fail again. Runs play in real time or at 5× or 20× speed, and the same settings always produce the same result.' },
@@ -113,7 +113,7 @@ const seite: SubPage = {
         {
           type: 'checks',
           items: [
-            'Escalation if a critical alarm is still open after 15 minutes.',
+            'Escalation if a critical alarm is still open after 15\u00a0minutes.',
             'Acknowledging in the dashboard silences notifications for a few hours without hiding the alarm.',
             'Maintenance windows suppress planned notifications.',
             'A dead man’s switch fires if the monitoring itself fails.',
@@ -165,11 +165,11 @@ const seite: SubPage = {
     },
     {
       q: 'What is power usage effectiveness (PUE)?',
-      a: 'The total energy use of the data center divided by the energy used by IT. A PUE of 1.4 means that for every kilowatt-hour for servers, 0.4 kWh go to cooling, losses and auxiliary systems. The twin calculates it continuously, including during heat waves.',
+      a: 'The total energy use of the data center divided by the energy used by IT. A PUE of 1.4 means that for every kilowatt-hour for servers, 0.4\u00a0kWh go to cooling, losses and auxiliary systems. The twin calculates it continuously, including during heat waves.',
     },
     {
       q: 'Does it run in the cloud?',
-      a: 'No, the twin runs as a container stack on your own server – with Prometheus, Alertmanager and optionally Grafana. Readings do not leave your network.',
+      a: 'No, the twin runs as a container stack on your own server – with Prometheus, Alertmanager and optionally Grafana. Readings stay on your server; only alarm notifications go out, through the channels you approve.',
     },
     {
       q: 'What does a digital twin cost?',

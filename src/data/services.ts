@@ -121,6 +121,11 @@ export const services: Service[] = [
 /** Alle Leistungen in Reihenfolge – für Fußzeile und Schema.org. */
 export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'schemaName'>[] = [focusService, ...services];
 
+/** Nur in der Fußzeile (Spalte Leistungen, nach allServices): Seiten ohne eigene Zeile auf der Startseite. */
+export const footerExtra: { page: string; footerLabel: string }[] = [
+  { page: '/rechenzentrum', footerLabel: 'Rechenzentrum & digitaler Zwilling' },
+];
+
 /** Nur im Schema.org-Angebotskatalog: SPS-Unterseiten, die auf der Startseite keine eigene Zeile haben. */
 export const catalogExtra: { title: string; page: string }[] = [
   { title: 'SPS-Fehlersuche', page: '/sps-fehlersuche' },

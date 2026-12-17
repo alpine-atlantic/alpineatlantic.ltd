@@ -10,7 +10,7 @@ import type { SubPage } from '../types';
 
 const seite: SubPage = {
   path: '/rechenzentrum',
-  title: 'Digitaler Zwilling & DCIM für Rechenzentren – Live-Demo | Alpine Atlantic',
+  title: 'Digitaler Zwilling für Rechenzentren – Live-Demo | Alpine Atlantic',
   description: 'Digitaler Zwilling für Ihr Rechenzentrum: Stromkette, USV, Kühlung und PUE simulieren, Anlagen per SNMP nur lesend überwachen, Alarme über Alertmanager. Mit Live-Demo.',
   waText: 'Hallo! Ich habe die Rechenzentrums-Demo gesehen und möchte über einen digitalen Zwilling für unsere Anlage sprechen.',
   breadcrumb: [{ name: 'Leistungen', href: '/#leistungen' }],
@@ -23,7 +23,7 @@ const seite: SubPage = {
       { text: 'Unten sehen Sie die Demo live.', strong: true },
     ],
   },
-  heroCta: { label: 'Live-Demo ansehen', href: '#live' },
+  heroCta: { label: 'Live-Demo ansehen', href: '#live', icon: 'arrow-down' },
   werkzeug: 'twin',
   layoutLabel: 'Digitaler Zwilling und DCIM für Rechenzentren',
   facts: [
@@ -38,16 +38,16 @@ const seite: SubPage = {
       title: 'Was die Live-Demo zeigt',
       toc: 'Die Live-Demo',
       content: [
-        { type: 'p', text: 'Die Demo bildet einen kleinen Rechenzentrumsraum ab: acht Racks mit zusammen 157 kW IT-Last hängen an einer USV mit 120 kW Nennleistung, dahinter Trafo, Netzersatzaggregat und automatische Umschaltung (ATS). Ein Simulator stellt die Geräte per SNMP bereit, der Zwilling liest sie aus – genau so, wie er eine echte USV auslesen würde.' },
+        { type: 'p', text: 'Die Demo bildet einen kleinen Rechenzentrumsraum ab: acht Racks mit zunächst 110\u00a0kW IT-Last hängen an einer USV mit 120\u00a0kW Nennleistung, dahinter Trafo, Netzersatzaggregat und automatische Umschaltung (ATS). Im Ablauf steigt die Last auf 157\u00a0kW – mehr, als die USV überbrücken kann. Ein Simulator stellt die Geräte per SNMP bereit, der Zwilling liest sie aus – genau so, wie er eine echte USV auslesen würde.' },
         {
           type: 'ablauf',
           items: [
-            'Nach rund zwei Minuten meldet der Zwilling: Die USV kann die Last bei einem Netzausfall nicht überbrücken. Noch ist nichts passiert – die Lücke steckt in der Planung.',
-            'Nach rund fünf Minuten fällt das Netz aus. Die USV ist überlastet, die Racks verlieren die Spannung, bis das Aggregat hochgelaufen ist und die Umschaltung übernimmt.',
+            'Nach rund zwei Minuten steigt die IT-Last von 110 auf 157\u00a0kW, und der Zwilling meldet: Die USV kann die Last bei einem Netzausfall nicht überbrücken. Noch ist nichts passiert – die Lücke steckt in der Planung.',
+            'Nach rund fünf Minuten fällt das Netz aus. Die überlastete USV schaltet nach zehn Sekunden ab, und alle acht Racks sind für rund fünf Minuten außer Betrieb: Das Aggregat liefert zwar knapp 20\u00a0Sekunden nach dem Netzausfall wieder Strom, die Server brauchen danach aber rund fünf Minuten für den Neustart.',
             'Danach läuft die Anlage auf Notstrom weiter, bis der Ablauf von vorn beginnt.',
           ],
         },
-        { type: 'p', text: 'Daneben rechnet der Zwilling die Gegenprobe: Dieselbe Anlage mit einer USV von 200 kW – rund 79 % Auslastung – besteht die Abnahme. Die Übersicht zeigt beide Ergebnisse nebeneinander und nennt beim Abnahmeergebnis, welcher Durchlauf bewertet wurde, mit Beginn und Ende. Nach jedem abgeschlossenen Durchlauf legt der Zwilling einen Abnahmebericht mit dem Ergebnis jeder Prüfung an.' },
+        { type: 'p', text: 'Daneben rechnet der Zwilling die Gegenprobe: Dieselbe Anlage mit einer USV von 200\u00a0kW – rund 79\u00a0% Auslastung – besteht die Abnahme. Die Übersicht zeigt beide Ergebnisse nebeneinander und nennt beim Abnahmeergebnis, welcher Durchlauf bewertet wurde, mit Beginn und Ende. Nach jedem abgeschlossenen Durchlauf legt der Zwilling einen Abnahmebericht mit dem Ergebnis jeder Prüfung an.' },
         {
           type: 'figure',
           image: {
@@ -60,7 +60,7 @@ const seite: SubPage = {
             loading: 'lazy',
             decoding: 'async',
           },
-          caption: 'Gleiche Last, andere USV: Mit 120 kW fällt die Anlage durch, mit 200 kW besteht sie die Abnahme',
+          caption: 'Gleiche Last, andere USV: Mit 120\u00a0kW fällt die Anlage durch, mit 200\u00a0kW besteht sie die Abnahme',
         },
         { type: 'p', text: 'Das vollständige Dashboard zeigt dazu das Einlinien-Schaltbild, den Grundriss, Verläufe und jede Alarmmeldung mit Erklärung. Die öffentliche Demo ist schreibgeschützt: Szenarien starten, Alarme quittieren oder Werte ändern geht dort nicht.' },
         { type: 'p', text: 'Im Gespräch führen wir zusätzlich einen geschützten Bedienmodus vor. Dort lassen sich IT-Last, USV-Leistung, Batteriekapazität, Startzeit des Aggregats und Dauer des Netzausfalls einstellen, dazu Fehlerfälle: ein Aggregat, das nicht anspringt, eine gealterte Batterie, ein ausgefallenes USV-Modul oder ein Netz, das kurz zurückkehrt und erneut ausfällt. Der Ablauf läuft wahlweise in Echtzeit oder im 5- bzw. 20-fachen Zeitraffer, und gleiche Einstellungen liefern immer dasselbe Ergebnis.' },
@@ -118,7 +118,7 @@ const seite: SubPage = {
         {
           type: 'checks',
           items: [
-            'Eskalation, wenn ein kritischer Alarm nach 15 Minuten noch offen ist.',
+            'Eskalation, wenn ein kritischer Alarm nach 15\u00a0Minuten noch offen ist.',
             'Quittieren im Dashboard schaltet die Benachrichtigung für einige Stunden stumm, ohne den Alarm zu verstecken.',
             'Wartungsfenster unterdrücken geplante Meldungen.',
             'Ein Totmannschalter meldet sich, wenn die Überwachung selbst ausfällt.',
@@ -170,11 +170,11 @@ const seite: SubPage = {
     },
     {
       q: 'Was ist der PUE-Wert?',
-      a: 'Power Usage Effectiveness: der gesamte Energiebedarf des Rechenzentrums geteilt durch den Bedarf der IT. Ein PUE von 1,4 heißt, dass auf jede Kilowattstunde für Server 0,4 kWh für Kühlung, Verluste und Nebenanlagen kommen. Der Zwilling berechnet ihn laufend, auch für Hitzewellen.',
+      a: 'Power Usage Effectiveness: der gesamte Energiebedarf des Rechenzentrums geteilt durch den Bedarf der IT. Ein PUE von 1,4 heißt, dass auf jede Kilowattstunde für Server 0,4\u00a0kWh für Kühlung, Verluste und Nebenanlagen kommen. Der Zwilling berechnet ihn laufend, auch für Hitzewellen.',
     },
     {
       q: 'Läuft das in der Cloud?',
-      a: 'Nein, der Zwilling läuft als Container-Stack auf Ihrem eigenen Server – mit Prometheus, Alertmanager und auf Wunsch Grafana. Die Messwerte verlassen Ihr Netz nicht.',
+      a: 'Nein, der Zwilling läuft als Container-Stack auf Ihrem eigenen Server – mit Prometheus, Alertmanager und auf Wunsch Grafana. Die Messwerte bleiben auf Ihrem Server; nach außen gehen nur Alarmmeldungen über die Kanäle, die Sie freigeben.',
     },
     {
       q: 'Was kostet ein digitaler Zwilling?',

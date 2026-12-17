@@ -7,6 +7,7 @@ export const icons = {
   'arrow-ext': 'M7 17 17 7m0 0H7m10 0v10', // ArrowUpRight
   'arrow-right': 'M5 12h14m0 0-7-7m7 7-7 7', // ArrowRight
   'arrow-up': 'M12 19V5m0 0-7 7m7-7 7 7', // ArrowUp
+  'arrow-down': 'M12 5v14m0 0 7-7m-7 7-7-7', // ArrowDown
   'marker-pin': 'M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M12 22c4-4 8-7.582 8-12a8 8 0 1 0-16 0c0 4.418 4 8 8 12Z', // MarkerPin01
   globe:
     'M2 12h20M2 12c0 5.523 4.477 10 10 10M2 12C2 6.477 6.477 2 12 2m10 10c0 5.523-4.477 10-10 10m10-10c0-5.523-4.477-10-10-10m0 0a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10m0-20a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10', // Globe01

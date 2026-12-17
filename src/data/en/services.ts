@@ -92,6 +92,11 @@ export const services: Service[] = [
 /** All services in order – for footer and Schema.org. */
 export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'schemaName'>[] = [focusService, ...services];
 
+/** Footer only (services column, after allServices): pages without their own row on the home page. */
+export const footerExtra: { page: string; footerLabel: string }[] = [
+  { page: '/en/data-center', footerLabel: 'Data center digital twin' },
+];
+
 /** Schema.org offer catalog only: PLC subpages without their own row on the home page. */
 export const catalogExtra: { title: string; page: string }[] = [
   { title: 'PLC troubleshooting', page: '/en/plc-troubleshooting' },

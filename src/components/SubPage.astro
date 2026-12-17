@@ -55,7 +55,7 @@ const schema = [
     <div class="subhero-row">
       <p class="lead"><RichText value={s.hero.lead} /></p>
       {s.heroCta
-        ? <a href={s.heroCta.href} class="btn"><Icon name="edit" />{s.heroCta.label}</a>
+        ? <a href={s.heroCta.href} class="btn"><Icon name={s.heroCta.icon ?? 'edit'} />{s.heroCta.label}</a>
         : <a href={site.terminPage} class="btn"><Icon name="calendar" />{t.heroCta}</a>}
     </div>
     <div class="rule-ink"></div>

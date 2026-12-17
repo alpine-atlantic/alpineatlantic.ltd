@@ -1,4 +1,5 @@
 /** Gemeinsame Typen für alle Inhaltsdateien. */
+import type { IconName } from '../lib/icons';
 
 export interface Image {
   src: string;
@@ -63,8 +64,8 @@ export interface SubPage {
   /** Sichtbare Pfadzeile über der Überschrift. */
   pathline: { links: { label: string; href: string }[]; current: string };
   hero: { title: string; lead: Rich };
-  /** Abweichender Knopf im Kopfbereich (Standard: Erstgespräch über Calendly). */
-  heroCta?: { label: string; href: string };
+  /** Abweichender Knopf im Kopfbereich (Standard: Erstgespräch über Calendly); Symbol ohne Angabe: edit. */
+  heroCta?: { label: string; href: string; icon?: IconName };
   /** aria-label des Inhaltsbereichs */
   layoutLabel: string;
   /** Eckdaten unter dem Inhaltsverzeichnis */
