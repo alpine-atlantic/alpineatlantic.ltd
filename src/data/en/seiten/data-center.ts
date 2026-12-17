@@ -42,7 +42,23 @@ const seite: SubPage = {
             'The facility then keeps running on emergency power until the sequence starts again.',
           ],
         },
+        { type: 'p', text: 'Alongside, the twin runs the counter-check: the same facility with a 200 kW UPS – about 79 % utilisation – passes the acceptance test. The overview shows both results side by side and states which run the acceptance result refers to, with its start and end. After every completed run the twin writes an acceptance report with the result of each check.' },
+        {
+          type: 'figure',
+          image: {
+            src: '/assets/rechenzentrum-gegenprobe.webp',
+            srcset: '/assets/rechenzentrum-gegenprobe-800.webp 800w, /assets/rechenzentrum-gegenprobe.webp 1200w',
+            sizes: '(max-width: 760px) 100vw, 720px',
+            alt: 'Two models of the same facility with eight racks: on the left a small UPS with red-glowing, overloaded power lines, on the right a larger UPS with calmly glowing lines',
+            width: 1200,
+            height: 800,
+            loading: 'lazy',
+            decoding: 'async',
+          },
+          caption: 'Same load, different UPS: at 120 kW the facility fails, at 200 kW it passes the acceptance test',
+        },
         { type: 'p', text: 'The full dashboard adds the single-line diagram, the floor plan, trend charts and every alarm with an explanation. The public demo is read-only: starting scenarios, acknowledging alarms or changing values is disabled there.' },
+        { type: 'p', text: 'In a meeting we also demonstrate a protected operator mode. There you can set the IT load, UPS rating, battery capacity, generator start time and length of the mains failure, plus fault cases: a generator that fails to start, an aged battery, a failed UPS module or mains that return briefly and fail again. Runs play in real time or at 5× or 20× speed, and the same settings always produce the same result.' },
       ],
     },
     {

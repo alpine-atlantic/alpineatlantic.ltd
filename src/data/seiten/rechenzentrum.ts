@@ -47,7 +47,23 @@ const seite: SubPage = {
             'Danach läuft die Anlage auf Notstrom weiter, bis der Ablauf von vorn beginnt.',
           ],
         },
+        { type: 'p', text: 'Daneben rechnet der Zwilling die Gegenprobe: Dieselbe Anlage mit einer USV von 200 kW – rund 79 % Auslastung – besteht die Abnahme. Die Übersicht zeigt beide Ergebnisse nebeneinander und nennt beim Abnahmeergebnis, welcher Durchlauf bewertet wurde, mit Beginn und Ende. Nach jedem abgeschlossenen Durchlauf legt der Zwilling einen Abnahmebericht mit dem Ergebnis jeder Prüfung an.' },
+        {
+          type: 'figure',
+          image: {
+            src: '/assets/rechenzentrum-gegenprobe.webp',
+            srcset: '/assets/rechenzentrum-gegenprobe-800.webp 800w, /assets/rechenzentrum-gegenprobe.webp 1200w',
+            sizes: '(max-width: 760px) 100vw, 720px',
+            alt: 'Zwei Modelle derselben Anlage mit acht Racks: links eine kleine USV mit rot glühenden, überlasteten Leitungen, rechts eine größere USV mit ruhig leuchtenden Leitungen',
+            width: 1200,
+            height: 800,
+            loading: 'lazy',
+            decoding: 'async',
+          },
+          caption: 'Gleiche Last, andere USV: Mit 120 kW fällt die Anlage durch, mit 200 kW besteht sie die Abnahme',
+        },
         { type: 'p', text: 'Das vollständige Dashboard zeigt dazu das Einlinien-Schaltbild, den Grundriss, Verläufe und jede Alarmmeldung mit Erklärung. Die öffentliche Demo ist schreibgeschützt: Szenarien starten, Alarme quittieren oder Werte ändern geht dort nicht.' },
+        { type: 'p', text: 'Im Gespräch führen wir zusätzlich einen geschützten Bedienmodus vor. Dort lassen sich IT-Last, USV-Leistung, Batteriekapazität, Startzeit des Aggregats und Dauer des Netzausfalls einstellen, dazu Fehlerfälle: ein Aggregat, das nicht anspringt, eine gealterte Batterie, ein ausgefallenes USV-Modul oder ein Netz, das kurz zurückkehrt und erneut ausfällt. Der Ablauf läuft wahlweise in Echtzeit oder im 5- bzw. 20-fachen Zeitraffer, und gleiche Einstellungen liefern immer dasselbe Ergebnis.' },
       ],
     },
     {
