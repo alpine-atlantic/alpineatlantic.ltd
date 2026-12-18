@@ -13,7 +13,7 @@ export interface PruefText {
   ok?: Variante;
   fehlt?: Variante;
   info?: Variante;
-  na?: string;
+  na?: Variante;
   warum: string;
   tipp: string;
 }
@@ -60,7 +60,53 @@ export const sicherheitscheck = {
     https: 'HTTPS-Pflicht',
     kopf: 'Sicherheits-Header',
     weiteres: 'Weiteres',
+    ruf: 'Einstufung durch Sicherheitsdienste',
   } as Record<string, string>,
+  /** Ruf-Bereich: Hinweis über der Liste (Pflichthinweis laut Google-Web-Risk-Bedingungen) und weitere Prüfseiten */
+  rufBereich: {
+    hinweisCheck: 'Diese Einstufungen stammen von Dritten und fließen nicht in die Bewertung oben ein.',
+    status: { ok: 'Unauffällig', fehlt: 'Auffällig', info: 'Information', na: 'Keine Aussage' },
+    schwere: { kritisch: 'Warnung', mangel: 'Hinweis', hinweis: 'Hinweis' },
+    hinweis: 'Keine Liste ist vollständig oder fehlerfrei: Gefährliche Seiten werden nicht immer erkannt, harmlose manchmal zu Unrecht gemeldet. Auch Google kann nicht garantieren, dass seine Angaben vollständig und fehlerfrei sind.',
+    google: 'Advisory provided by Google',
+    googleLink: 'https://cloud.google.com/web-risk/docs/advisory',
+    mehr: 'Mehr zu dieser Art von Gefahr:',
+    typen: {
+      MALWARE: { name: 'Schadsoftware', link: 'https://developers.google.com/search/docs/monitor-debug/security/malware', label: 'Google Search Central: Malware' },
+      SOCIAL_ENGINEERING: { name: 'Täuschung (Phishing)', link: 'https://www.antiphishing.org/', label: 'Anti-Phishing Working Group' },
+      UNWANTED_SOFTWARE: { name: 'Unerwünschte Software', link: 'https://www.google.com/about/unwanted-software-policy.html', label: 'Google: Richtlinie zu unerwünschter Software' },
+    } as Record<string, { name: string; link: string; label: string }>,
+    weitere: [
+      { name: 'VirusTotal', text: 'Ergebnisse von rund 90 Virenscannern und Sperrlisten', url: 'https://www.virustotal.com/gui/domain/{domain}' },
+      { name: 'Google Transparenzbericht', text: 'Status bei Google Safe Browsing', url: 'https://transparencyreport.google.com/safe-browsing/search?url={domain}' },
+      { name: 'urlscan.io', text: 'Frühere Scans der Seite mit Bildschirmfoto', url: 'https://urlscan.io/search/#page.domain:{domain}' },
+    ],
+    weitereHinweis: 'Die Links zeigen vorhandene Berichte, sie lösen keine neue Prüfung aus. Sie öffnen sich in einem neuen Tab.',
+  },
+  /** Nur-Ruf-Werkzeug auf /website-pruefen (gleiche Komponente, art="ruf") */
+  ruf: {
+    form: {
+      label: 'Welche Website möchten Sie prüfen?',
+      button: 'Website prüfen',
+      laeuft: 'Wird abgefragt …',
+      laeuftText: 'Wir fragen die Sperrlisten und das Registrierungsdatum ab. Das dauert meist nur ein bis zwei Sekunden.',
+      hinweis: 'Abgefragt werden nur Sperrlisten und das Registrierungsdatum, die Website selbst wird nicht aufgerufen. Die Domain wird nicht protokolliert, das Ergebnis nicht veröffentlicht.',
+      datenschutz: { label: 'Mehr dazu in der Datenschutzerklärung', href: '/datenschutz#sicherheitscheck' },
+    },
+    titel: 'Ruf von',
+    urteile: {
+      unauffaellig: { titel: 'Keine Warnung gefunden', text: 'Keine der abgefragten Listen führt diese Domain. Das ist ein gutes Zeichen, aber keine Garantie: Neue Betrugsseiten stehen oft noch auf keiner Liste.' },
+      jung: { titel: 'Keine Warnung, aber eine junge Domain', text: 'Keine der abgefragten Listen führt diese Domain, sie ist aber erst vor wenigen Monaten registriert worden. Vor einem Kauf lohnt sich ein Blick auf Impressum, Zahlungswege und Erfahrungsberichte.' },
+      warnung: { titel: 'Warnung gefunden', text: 'Mindestens eine Liste führt diese Domain als möglicherweise gefährlich. Geben Sie dort im Zweifel keine Daten ein. Ist es Ihre eigene Website, lesen Sie unten, wie Sie eine Neubewertung beantragen.' },
+      unklar: { titel: 'Keine Aussage möglich', text: 'Die Sperrlisten haben gerade nicht geantwortet. Bitte versuchen Sie es in einigen Minuten noch einmal.' },
+    } as Record<string, { titel: string; text: string }>,
+    abschluss: {
+      titel: 'Ihre eigene Website wird gemeldet?',
+      text: 'Wir finden heraus, welcher Anbieter warnt und warum, prüfen die Seite auf echten Befall und beantragen die Neubewertung.',
+      termin: 'Hilfe anfragen',
+      check: { label: 'Vollständigen Sicherheitscheck starten', href: '/sicherheitscheck' },
+    },
+  },
   fehler: {
     'ungueltige-domain': 'Bitte eine Domain wie beispiel.at eingeben.',
     'nicht-aufloesbar': 'Diese Domain ist im DNS nicht zu finden. Ist sie richtig geschrieben?',
@@ -256,6 +302,36 @@ export const sicherheitscheck = {
       fehlt: 'Kein CAA-Eintrag im DNS.',
       warum: 'Ein CAA-Eintrag legt fest, welche Zertifizierungsstellen Zertifikate für die Domain ausstellen dürfen.',
       tipp: 'Einen CAA-Eintrag für die tatsächlich genutzte Zertifizierungsstelle anlegen, z. B. 0 issue "letsencrypt.org". Hinter einem CDN dessen Zertifizierungsstellen mit aufnehmen.',
+    },
+    'ruf-google': {
+      titel: 'Google Web Risk',
+      ok: 'Google führt die Startseite auf keiner seiner Listen gefährlicher Seiten.',
+      fehlt: 'Google stuft die Seite als möglicherweise gefährlich ein: {typen}.',
+      na: 'Google hat gerade nicht geantwortet.',
+      warum: 'Google führt Listen von Seiten, die Schadsoftware verbreiten oder Besucher täuschen. Web Risk ist Googles Abfragedienst für diese Listen, die Unternehmensfassung von Google Safe Browsing.',
+      tipp: 'Ist es Ihre eigene Website: In der Google Search Console den Bericht „Sicherheitsprobleme“ öffnen, alle genannten Probleme beheben und dann dort eine Überprüfung beantragen. Die Prüfung dauert laut Google einige Tage bis wenige Wochen.',
+    },
+    'ruf-quad9': {
+      titel: 'Sperrliste von Quad9',
+      ok: 'Quad9 sperrt die Domain nicht.',
+      fehlt: 'Quad9 sperrt die Domain. Wer Quad9 als DNS-Dienst nutzt, kann die Seite nicht aufrufen.',
+      na: 'Quad9 hat gerade nicht eindeutig geantwortet.',
+      warum: 'Der gemeinnützige DNS-Dienst Quad9 aus der Schweiz sperrt Domains, die in den Bedrohungsdaten seiner Partner als gefährlich gelten. Wer ihn als DNS-Dienst eingestellt hat, erreicht gesperrte Domains nicht mehr.',
+      tipp: 'Ist es Ihre eigene Website: Über das Kontaktformular des Quad9-Supports eine Fehlsperre melden. Quad9 klärt den Fall mit dem Datenlieferanten.',
+    },
+    'ruf-alter': {
+      titel: 'Alter der Domain',
+      ok: 'Registriert seit {seit} ({tage} Tage).',
+      fehlt: 'Erst seit {seit} registriert ({tage} Tage).',
+      na: { standard: 'Das Registrierungsdatum ließ sich gerade nicht abfragen.', unbekannt: 'Für diese Endung (etwa .at, .de oder .ch) gibt es keine öffentliche Abfrage des Registrierungsdatums über RDAP.' },
+      warum: 'Viele Sicherheitsanbieter werten das Domainalter als Signal: Junge Domains gelten oft als „unbekannt“ oder „neu beobachtet“, auch völlig seriöse. Ein Alter unter einem halben Jahr ist kein Mangel, erklärt aber manche Warnung.',
+      tipp: 'Bei einer neuen, seriösen Seite hilft Vertrauen von Anfang an: vollständiges Impressum, nachvollziehbare Zahlungswege, eine erreichbare Kontaktadresse. Kommt trotzdem eine Warnung, die Neubewertung beim jeweiligen Anbieter beantragen.',
+    },
+    'ruf-weitere': {
+      titel: 'Weitere Prüfseiten',
+      info: 'Berichte anderer Dienste zu {domain}',
+      warum: 'Jeder Anbieter führt eigene Listen. Eine Warnung bei einem Anbieter heißt nicht, dass alle anderen sie teilen, und umgekehrt.',
+      tipp: '',
     },
     securitytxt: {
       titel: 'security.txt',

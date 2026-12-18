@@ -110,6 +110,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
       { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
       { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, quantum safety – instantly' },
+      { label: 'Is this site safe?', href: '/en/website-safety-check', hint: 'Do Google or antivirus tools warn?' },
     ],
   },
 ];

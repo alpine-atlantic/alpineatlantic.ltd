@@ -63,9 +63,11 @@ Your enquiry is transmitted to us by email via the email delivery service Resend
 
 The form contains a field invisible to you to fend off automated spam submissions. No personal data is collected in this process.
 
-<h2 id="security-check">9. Website Security Check</h2>
+<h2 id="security-check">9. Security Check and Website Safety Check</h2>
 
 On the page /en/security-check you can have a website checked for its technical protection. To do so, your browser transmits the domain you enter to our website (delivered via Cloudflare, see section 4), which passes it on to our checking service. The checking service runs on a server of netcup GmbH (Karlsruhe, Germany) in a data centre in Vienna. It loads the specified website the way a browser does when opening the home page. For DNS queries (DNSSEC, CAA, IPv6) it uses the resolver of the Quad9 Foundation (Zurich, Switzerland); Quad9 learns the checked domain but not your IP address. An adequacy decision of the European Commission exists for Switzerland (Art.&nbsp;45 GDPR).
+
+On the page /en/website-safety-check and in the “Rating by security services” section of the security check, the checking service also looks up whether the domain is on blocklists and when it was registered. To do so, it transmits the address of the home page to the Google Web Risk service of Google LLC (USA, certified under the EU-U.S. Data Privacy Framework), and the domain to Quad9 (see above) and to the RDAP lookup service of the registry responsible for the domain extension; these registries may also be based outside the EU. Your IP address is not passed on. The lookup on /en/website-safety-check does not visit the website itself.
 
 Your IP address is passed on to the checking service to limit mass queries. It is only held in memory and discarded after ten minutes. The domain is not logged; the result stays in memory for at most ten minutes so that a repeated query does not put renewed load on the checked website. Results are neither stored nor published.
 

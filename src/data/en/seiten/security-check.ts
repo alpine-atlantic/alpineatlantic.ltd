@@ -41,6 +41,7 @@ const seite: SubPage = {
             [{ text: 'HTTPS enforcement:', strong: true }, ' redirect from HTTP to HTTPS and HSTS with a sufficient lifetime.'],
             [{ text: 'Security headers:', strong: true }, ' Content Security Policy, X-Content-Type-Options, framing protection, Referrer-Policy, Permissions-Policy, cookie flags, version information.'],
             [{ text: 'Other:', strong: true }, ' reachability via IPv6, DNSSEC, CAA record and security.txt according to RFC 9116.'],
+            [{ text: 'Rating by security services:', strong: true }, ' warnings from Google and Quad9, domain age and links to VirusTotal. This part does not count towards the score – the reputation lookup on its own is available as the ', { text: 'website safety check', href: '/en/website-safety-check' }, '.'],
           ],
         },
         { type: 'p', text: 'Every rated check counts equally. A critical failure – such as an invalid certificate or a missing HTTPS redirect – determines the verdict regardless of the score.' },
@@ -68,6 +69,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'Free website check (legal notice, cookies, privacy)', href: '/en/website-check' },
+            { label: 'Website safety check: do Google or antivirus tools warn?', href: '/en/website-safety-check' },
             { label: 'Server maintenance: updates, backups, monitoring', href: '/en/server-maintenance' },
             { label: 'Website, shop and app development', href: '/en/web-development' },
           ],

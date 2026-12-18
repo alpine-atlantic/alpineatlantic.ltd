@@ -882,6 +882,11 @@ html[data-theme="dark"] { --sc-gut: #8FD19E; --sc-schlecht: #F29B8C; }
 .sc-s-kritisch .sc-schwere, .sc-s-mangel .sc-schwere { color: var(--sc-schlecht); border-color: currentColor; }
 .sc-erkl { padding: 0 4px 18px 44px; display: flex; flex-direction: column; gap: 10px; }
 .sc-erkl p { margin: 0; max-width: 72ch; font: 400 15px/1.6 var(--sans); color: var(--tinte); }
+/* Ruf-Bereich: Liste weiterer Prüfseiten, Quellenvermerk bei Google-Warnungen */
+.sc-weitere { margin: 0 0 8px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font: 400 15px/1.5 var(--sans); color: var(--tinte-2); }
+.sc-weitere a, .sc-quelle-google a { color: var(--akzent); font-weight: 500; }
+.sc-quelle-google { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-left: 3px solid var(--sc-schlecht); background: var(--papier-2); }
+.sc-quelle-google p { font-size: 14px; }
 .sc-fuss {
   display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center;
   padding: clamp(24px, 3vw, 32px); background: var(--papier-2); border: 1px solid var(--linie); border-radius: 2px;

@@ -1,7 +1,8 @@
 /**
  * Prüfdienst für den Sicherheitscheck auf alpineatlantic.ltd (wien01, systemd-Dienst „pruefdienst“).
  *
- * Nimmt nur POST /pruefen mit {"domain": "…"} an und nur mit dem gemeinsamen Schlüssel im Kopf
+ * Nimmt nur POST /pruefen mit {"domain": "…"} an (mit "art": "ruf" nur die Ruf-Abfrage ohne Verbindung zur
+ * Website, für /website-pruefen) und nur mit dem gemeinsamen Schlüssel im Kopf
  * x-pruefdienst-schluessel – aufgerufen wird er ausschließlich von der Pages Function
  * functions/api/sicherheitscheck.js. Die Besucher-IP kommt von dort in x-besucher-ip und dient nur
  * der Begrenzung (im Arbeitsspeicher, nach zehn Minuten vergessen).
@@ -9,11 +10,12 @@
  * Datenschutz: Domains und IPs werden nicht protokolliert. Ergebnisse liegen höchstens zehn Minuten
  * im Arbeitsspeicher, damit wiederholte Abrufe derselben Domain den Zielserver nicht erneut belasten.
  *
- * Umgebung (/etc/pruefdienst.env): PORT (Vorgabe 3570), PRUEFDIENST_SCHLUESSEL (Pflicht, ≥ 32 Zeichen).
+ * Umgebung (/etc/pruefdienst.env): PORT (Vorgabe 3570), PRUEFDIENST_SCHLUESSEL (Pflicht, ≥ 32 Zeichen),
+ * WEBRISK_SCHLUESSEL (optional, API-Schlüssel für Google Web Risk; ohne ihn entfällt die Google-Abfrage).
  */
 import http from 'node:http';
 import crypto from 'node:crypto';
-import { normalisieren, pruefen } from './pruefungen.mjs';
+import { normalisieren, pruefen, nurRuf } from './pruefungen.mjs';
 
 const PORT = Number(process.env.PORT ?? 3570);
 const SCHLUESSEL = process.env.PRUEFDIENST_SCHLUESSEL ?? '';
@@ -21,12 +23,14 @@ if (SCHLUESSEL.length < 32) { console.error('PRUEFDIENST_SCHLUESSEL fehlt oder i
 
 const ZEHN_MINUTEN = 10 * 60 * 1000;
 const JE_IP = 8;               // Prüfungen je Besucher-IP in zehn Minuten
+const JE_IP_RUF = 20;          // Ruf-Abfragen je Besucher-IP in zehn Minuten (leicht, ohne Verbindung zur Website)
 const JE_DOMAIN = 6;           // frische Prüfungen je Domain in zehn Minuten (über alle Besucher)
 const GLEICHZEITIG = 4;        // laufende Prüfungen insgesamt
 const GESAMTZEIT = 40000;      // danach bricht der Dienst eine Prüfung ab
 
 const zwischenspeicher = new Map();   // domain → { zeit, ergebnis }
 const proIp = new Map();              // ip → [zeitpunkte]
+const proIpRuf = new Map();           // ip → [zeitpunkte] (Ruf-Abfragen)
 const proDomain = new Map();          // domain → [zeitpunkte]
 const laufend = new Map();            // domain → Promise (gleichzeitige Anfragen teilen sich eine Prüfung)
 let aktiv = 0;
@@ -41,7 +45,7 @@ const zaehlen = (karte, schluessel, grenze) => {
 setInterval(() => {
   const jetzt = Date.now();
   for (const [k, v] of zwischenspeicher) if (jetzt - v.zeit > ZEHN_MINUTEN) zwischenspeicher.delete(k);
-  for (const karte of [proIp, proDomain]) for (const [k, v] of karte) if (!v.some((t) => jetzt - t < ZEHN_MINUTEN)) karte.delete(k);
+  for (const karte of [proIp, proIpRuf, proDomain]) for (const [k, v] of karte) if (!v.some((t) => jetzt - t < ZEHN_MINUTEN)) karte.delete(k);
 }, 60000).unref();
 
 const gleich = (a, b) => {
@@ -72,29 +76,33 @@ const server = http.createServer(async (req, res) => {
   try { eingabe = JSON.parse(roh); } catch { return senden(res, 400, { fehler: 'ungueltig' }); }
   const domain = normalisieren(eingabe?.domain);
   if (!domain) return senden(res, 422, { fehler: 'ungueltige-domain' });
+  const nurRufAbfrage = eingabe?.art === 'ruf';
+  const schluesselSpeicher = nurRufAbfrage ? `ruf:${domain}` : domain;
 
   const frisch = eingabe?.neu === true;
-  const gespeichert = zwischenspeicher.get(domain);
-  if (gespeichert && !frisch && Date.now() - gespeichert.zeit < ZEHN_MINUTEN) return senden(res, 200, { ...gespeichert.ergebnis, zwischengespeichert: true });
+  const gespeichert = zwischenspeicher.get(schluesselSpeicher);
+  const noetigGueltig = (e) => !e.ergebnis.gueltigBis || Date.parse(e.ergebnis.gueltigBis) > Date.now();
+  const nutzbar = gespeichert && Date.now() - gespeichert.zeit < ZEHN_MINUTEN && noetigGueltig(gespeichert);
+  if (nutzbar && !frisch) return senden(res, 200, { ...gespeichert.ergebnis, zwischengespeichert: true });
 
   const ip = String(req.headers['x-besucher-ip'] ?? 'unbekannt').slice(0, 64);
-  if (!zaehlen(proIp, ip, JE_IP)) return senden(res, 429, { fehler: 'zu-viele' });
+  if (!zaehlen(nurRufAbfrage ? proIpRuf : proIp, ip, nurRufAbfrage ? JE_IP_RUF : JE_IP)) return senden(res, 429, { fehler: 'zu-viele' });
 
-  if (laufend.has(domain)) {
-    try { return senden(res, 200, await laufend.get(domain)); } catch (e) { return senden(res, 422, { fehler: e.code ?? 'fehler' }); }
+  if (laufend.has(schluesselSpeicher)) {
+    try { return senden(res, 200, await laufend.get(schluesselSpeicher)); } catch (e) { return senden(res, 422, { fehler: e.code ?? 'fehler' }); }
   }
-  if (!zaehlen(proDomain, domain, JE_DOMAIN)) {
-    if (gespeichert) return senden(res, 200, { ...gespeichert.ergebnis, zwischengespeichert: true });
+  if (!zaehlen(proDomain, schluesselSpeicher, JE_DOMAIN)) {
+    if (nutzbar) return senden(res, 200, { ...gespeichert.ergebnis, zwischengespeichert: true });
     return senden(res, 429, { fehler: 'zu-viele' });
   }
   if (aktiv >= GLEICHZEITIG) return senden(res, 503, { fehler: 'ausgelastet' });
 
   aktiv++;
-  const arbeit = MIT_ZEITLIMIT(pruefen(domain));
-  laufend.set(domain, arbeit);
+  const arbeit = MIT_ZEITLIMIT(nurRufAbfrage ? nurRuf(domain) : pruefen(domain));
+  laufend.set(schluesselSpeicher, arbeit);
   try {
     const ergebnis = await arbeit;
-    zwischenspeicher.set(domain, { zeit: Date.now(), ergebnis });
+    zwischenspeicher.set(schluesselSpeicher, { zeit: Date.now(), ergebnis });
     senden(res, 200, ergebnis);
   } catch (e) {
     const code = ['nicht-aufloesbar', 'gesperrt', 'nicht-erreichbar', 'zeit'].includes(e.code) ? e.code : 'fehler';
@@ -102,7 +110,7 @@ const server = http.createServer(async (req, res) => {
     senden(res, 422, { fehler: code });
   } finally {
     aktiv--;
-    laufend.delete(domain);
+    laufend.delete(schluesselSpeicher);
   }
 });
 

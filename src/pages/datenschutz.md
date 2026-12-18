@@ -60,9 +60,11 @@ Die Übermittlung Ihrer Anfrage per E-Mail an uns erfolgt über den Versanddiens
 
 Das Formular enthält ein für Sie unsichtbares Feld zur Abwehr automatisierter Spam-Einsendungen. Es werden dabei keine personenbezogenen Daten erhoben.
 
-<h2 id="sicherheitscheck">9. Sicherheitscheck für Websites</h2>
+<h2 id="sicherheitscheck">9. Sicherheitscheck und Website-Prüfung</h2>
 
 Auf der Seite /sicherheitscheck können Sie eine Website auf ihre technische Absicherung prüfen lassen. Dafür übermittelt Ihr Browser die eingegebene Domain an unsere Website (ausgeliefert über Cloudflare, siehe Abschnitt 4), die sie an unseren Prüfdienst weiterreicht. Der Prüfdienst läuft auf einem Server der netcup GmbH (Karlsruhe, Deutschland) in einem Rechenzentrum in Wien. Er ruft die angegebene Website so auf, wie es ein Browser beim Öffnen der Startseite tut. Für DNS-Abfragen (DNSSEC, CAA, IPv6) nutzt er den Resolver der Quad9 Foundation (Zürich, Schweiz); dabei erfährt Quad9 die geprüfte Domain, nicht aber Ihre IP-Adresse. Für die Schweiz besteht ein Angemessenheitsbeschluss der EU-Kommission (Art.&nbsp;45 DSGVO).
+
+Auf der Seite /website-pruefen und im Abschnitt „Einstufung durch Sicherheitsdienste“ des Sicherheitschecks fragt der Prüfdienst außerdem ab, ob die Domain auf Sperrlisten steht und seit wann sie registriert ist. Dafür übermittelt er die Adresse der Startseite an den Dienst Google Web Risk der Google LLC (USA, zertifiziert nach dem EU-U.S. Data Privacy Framework), die Domain an Quad9 (siehe oben) und an den RDAP-Auskunftsdienst der Registry, die für die Domainendung zuständig ist; diese Registries können ihren Sitz auch außerhalb der EU haben. Ihre IP-Adresse wird dabei nicht weitergegeben. Bei der Abfrage auf /website-pruefen wird die Website selbst nicht aufgerufen.
 
 Ihre IP-Adresse wird an den Prüfdienst weitergegeben, um massenhafte Abfragen zu begrenzen. Sie wird nur im Arbeitsspeicher gehalten und nach zehn Minuten verworfen. Die Domain wird nicht protokolliert; das Ergebnis bleibt höchstens zehn Minuten im Arbeitsspeicher, damit eine wiederholte Abfrage die geprüfte Website nicht erneut belastet. Ergebnisse werden weder gespeichert noch veröffentlicht.
 

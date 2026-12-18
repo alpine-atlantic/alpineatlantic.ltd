@@ -63,6 +63,7 @@ const schema = [
   </section>
 
   {s.werkzeug === 'sicherheitscheck' && <Sicherheitscheck />}
+  {s.werkzeug === 'ruf' && <Sicherheitscheck art="ruf" />}
   {s.werkzeug === 'twin' && <TwinLive />}
   {s.werkzeug === 'php' && <PhpPruefer />}
 

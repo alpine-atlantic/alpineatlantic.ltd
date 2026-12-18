@@ -47,6 +47,7 @@ const seite: SubPage = {
             [{ text: 'HTTPS-Pflicht:', strong: true }, ' Umleitung von HTTP auf HTTPS und HSTS mit ausreichender Laufzeit.'],
             [{ text: 'Sicherheits-Header:', strong: true }, ' Content Security Policy, X-Content-Type-Options, Schutz vor Einbettung, Referrer-Policy, Permissions-Policy, Cookie-Kennzeichen, Versionsangaben.'],
             [{ text: 'Weiteres:', strong: true }, ' Erreichbarkeit über IPv6, DNSSEC, CAA-Eintrag und security.txt nach RFC 9116.'],
+            [{ text: 'Einstufung durch Sicherheitsdienste:', strong: true }, ' Warnungen bei Google und Quad9, Domainalter und Links zu VirusTotal. Dieser Teil fließt nicht in die Punktzahl ein – die Ruf-Abfrage allein gibt es auch unter ', { text: 'Website prüfen', href: '/website-pruefen' }, '.'],
           ],
         },
         { type: 'p', text: 'Jede bewertete Prüfung zählt gleich. Ein kritischer Fehler – etwa ein ungültiges Zertifikat oder fehlende HTTPS-Umleitung – bestimmt das Urteil unabhängig von der Punktzahl.' },
@@ -74,6 +75,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'Kostenloser Website-Check (Impressum, Cookies, Datenschutz)', href: '/website-check' },
+            { label: 'Website prüfen: Warnen Google oder Virenscanner?', href: '/website-pruefen' },
             { label: 'Serverwartung: Updates, Backups, Überwachung', href: '/serverwartung' },
             { label: 'Website, Shop und App entwickeln lassen', href: '/webentwicklung' },
           ],

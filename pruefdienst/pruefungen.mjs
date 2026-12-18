@@ -270,9 +270,120 @@ function tcpErreichbar(ip, port = 443) {
   });
 }
 
+// ---------------------------------------------------------------- Ruf (Einstufung durch Dritte)
+//
+// Fließt nicht in die Bewertung ein: Eine Warnung oder eine junge Domain ist keine Frage der Serverkonfiguration.
+// Zur Zielwebsite wird hier keine Verbindung aufgebaut.
+
+/** Ungefilterter Quad9-Resolver: Vergleich mit 9.9.9.9 zeigt, ob Quad9 die Domain sperrt. */
+const resolverOffen = new Resolver({ timeout: 3000, tries: 2 });
+resolverOffen.setServers(['9.9.9.10', '149.112.112.10']);
+
+/** true = Quad9 sperrt (9.9.9.9 meldet NXDOMAIN, 9.9.9.10 löst auf); false = keine Sperre; null = keine Aussage. */
+async function quad9Sperre(host) {
+  const frage = async (r) => {
+    try { await r.resolve4(host); return 'ja'; } catch (e) {
+      if (e.code === 'ENOTFOUND') return 'nx';
+      if (e.code === 'ENODATA') return 'ja';            // Name existiert, nur ohne A-Eintrag
+      return null;
+    }
+  };
+  const [gefiltert, offen] = await Promise.all([frage(resolver), frage(resolverOffen)]);
+  if (gefiltert === null || offen === null || offen === 'nx') return null;
+  return gefiltert === 'nx';
+}
+
+/** Google Web Risk (Lookup API). undefined = nicht eingerichtet, null = keine Aussage. */
+async function googleWebRisk(host) {
+  const schluessel = process.env.WEBRISK_SCHLUESSEL ?? '';
+  if (!schluessel) return undefined;
+  const q = new URLSearchParams();
+  for (const t of ['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE']) q.append('threatTypes', t);
+  q.set('uri', `https://${host}/`);
+  try {
+    const r = await fetch(`https://webrisk.googleapis.com/v1/uris:search?${q}`, {
+      headers: { 'x-goog-api-key': schluessel }, signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) { console.error('Web Risk antwortet mit', r.status); return null; }
+    const d = await r.json();
+    if (!d.threat) return { treffer: false };
+    return { treffer: true, typen: d.threat.threatTypes ?? [], bis: d.threat.expireTime ?? null };
+  } catch { return null; }
+}
+
+/** RDAP-Server je Endung laut IANA (einmal am Tag geladen). */
+let rdapListe = null;
+let rdapStand = 0;
+async function rdapServer(tld) {
+  if (!rdapListe || Date.now() - rdapStand > 86400000) {
+    const r = await fetch('https://data.iana.org/rdap/dns.json', { signal: AbortSignal.timeout(5000) });
+    if (!r.ok) throw fehler('rdap');
+    const d = await r.json();
+    const karte = new Map();
+    for (const [endungen, adressen] of d.services ?? []) {
+      const url = adressen.find((a) => a.startsWith('https://'));
+      if (url) for (const e of endungen) karte.set(e.toLowerCase(), url.endsWith('/') ? url : `${url}/`);
+    }
+    rdapListe = karte; rdapStand = Date.now();
+  }
+  return rdapListe.get(tld) ?? null;
+}
+
+/** Registrierungsdatum über RDAP. { seit, tage } | { unbekannt } (Registry ohne RDAP oder ohne Datum) | null (Fehler). */
+async function domainAlter(host) {
+  const labels = host.split('.');
+  let basis;
+  try { basis = await rdapServer(labels.at(-1)); } catch { return null; }
+  if (!basis) return { unbekannt: true };
+  // Von der kürzesten möglichen Domain aufwärts (beispiel.at, dann beispiel.co.uk …), höchstens drei Versuche
+  for (let i = labels.length - 2, n = 0; i >= 0 && n < 3; i--, n++) {
+    const name = labels.slice(i).join('.');
+    let r;
+    try {
+      r = await fetch(`${basis}domain/${name}`, { headers: { accept: 'application/rdap+json', 'user-agent': UA }, signal: AbortSignal.timeout(5000) });
+    } catch { return null; }
+    if (r.status === 404) continue;
+    if (!r.ok) return null;
+    const d = await r.json().catch(() => null);
+    const datum = d?.events?.find((e) => e.eventAction === 'registration')?.eventDate;
+    // Ohne Datum: entweder eine Registry-Zone wie co.uk (dann die nächstlängere versuchen) oder Datum nicht öffentlich
+    if (!datum || Number.isNaN(Date.parse(datum))) continue;
+    return { name, seit: datum.slice(0, 10), tage: Math.floor((Date.now() - Date.parse(datum)) / 86400000) };
+  }
+  return { unbekannt: true };
+}
+
+/** Junge Domains (unter einem halben Jahr) stufen viele Sicherheitsanbieter als „unbekannt“ ein. */
+const JUNG_TAGE = 180;
+
+/** Ruf-Bereich: Google Web Risk (wenn eingerichtet), Quad9-Sperrliste, Domainalter, Verweis auf VirusTotal. */
+export async function ruf(host) {
+  const [g, q, a] = await Promise.all([googleWebRisk(host), quad9Sperre(host), domainAlter(host)]);
+  const pruefungen = [];
+  if (g !== undefined) {
+    pruefungen.push(p('ruf-google', g === null ? 'na' : g.treffer ? 'fehlt' : 'ok', 'kritisch', g?.treffer ? { typen: g.typen.join(','), bis: g.bis } : {}));
+  }
+  pruefungen.push(p('ruf-quad9', q === null ? 'na' : q ? 'fehlt' : 'ok', 'kritisch', {}));
+  pruefungen.push(p('ruf-alter', !a || a.unbekannt ? 'na' : a.tage >= JUNG_TAGE ? 'ok' : 'fehlt', 'hinweis', a && !a.unbekannt ? { name: a.name, seit: a.seit, tage: a.tage } : { unbekannt: Boolean(a?.unbekannt) }));
+  pruefungen.push(p('ruf-weitere', 'info', 'hinweis', { domain: host }));
+
+  const warnung = (g?.treffer === true) || q === true;
+  const keineAussage = (g === undefined || g === null) && q === null;
+  const urteil = warnung ? 'warnung' : keineAussage ? 'unklar' : a && !a.unbekannt && a.tage < JUNG_TAGE ? 'jung' : 'unauffaellig';
+  // Ein Google-Treffer darf nur angezeigt werden, solange er gilt (Web-Risk-Nutzungsregeln)
+  return { id: 'ruf', zaehlt: false, urteil, gueltigBis: g?.treffer && g.bis ? g.bis : null, pruefungen };
+}
+
+/** Nur der Ruf, ohne Verbindung zur Website (Werkzeug auf /website-pruefen). */
+export async function nurRuf(host) {
+  await aufloesen(host);
+  const b = await ruf(host);
+  return { domain: host, geprueft: new Date().toISOString(), art: 'ruf', urteil: b.urteil, gueltigBis: b.gueltigBis, bereiche: [b] };
+}
+
 // ---------------------------------------------------------------- Auswertung
 
-const p = (id, status, schwere, werte = {}) => ({ id, status, schwere, werte });
+const p =(id, status, schwere, werte = {}) => ({ id, status, schwere, werte });
 /** Handgebaute Proben: angenommen = fehlt; abgelehnt = ok; keine Antwort (Zeitüberschreitung) = keine Aussage. */
 const roh = (...ergebnisse) => (ergebnisse.some((e) => e === true) ? 'fehlt' : ergebnisse.some((e) => e === null) ? 'na' : 'ok');
 const kurz = (s, n = 240) => (s && s.length > n ? `${s.slice(0, n)} …` : s);
@@ -364,13 +475,14 @@ export async function pruefen(host) {
   ]), 3);
 
   const https443 = t13.ok || t12.ok;
-  const [httpWeg, httpsWeg, sectxt, ad, caa, aaaa] = await Promise.all([
+  const [httpWeg, httpsWeg, sectxt, ad, caa, aaaa, rufBereich] = await Promise.all([
     folgen(`http://${host}/`).catch((e) => ({ fehler: e.code })),
     https443 ? folgen(`https://${host}/`).catch((e) => ({ fehler: e.code })) : { fehler: 'keine-verbindung' },
     https443 ? abrufen(`https://${host}/.well-known/security.txt`, { text: true }).catch(() => null) : null,
     dnssecAd(host),
     caaSuchen(host),
     resolver.resolve6(host).catch(() => []),
+    ruf(host).catch(() => null),
   ]);
   if (!https443 && httpWeg.fehler) throw fehler('nicht-erreichbar');
   const v6 = aaaa.find((a) => !gesperrt(a));
@@ -425,15 +537,18 @@ export async function pruefen(host) {
     securityTxt(sectxt),
   ] });
 
+  // Ruf (Einstufung durch Dritte) – wird angezeigt, zählt aber nicht zur Bewertung
+  if (rufBereich) bereiche.push(rufBereich);
+
   // Bewertung: jede bewertete Prüfung zählt gleich; ein kritischer Fehler bestimmt das Urteil
-  const alle = bereiche.flatMap((b) => b.pruefungen);
+  const alle = bereiche.filter((b) => b.zaehlt !== false).flatMap((b) => b.pruefungen);
   const bewertet = alle.filter((x) => x.status === 'ok' || x.status === 'fehlt');
   const erfuellt = bewertet.filter((x) => x.status === 'ok').length;
   const kritisch = bewertet.some((x) => x.status === 'fehlt' && x.schwere === 'kritisch');
   const anteil = erfuellt / bewertet.length;
   const urteil = kritisch ? 'kritisch' : anteil >= 0.85 ? 'gut' : anteil >= 0.65 ? 'solide' : 'schwach';
 
-  return { domain: host, geprueft: new Date().toISOString(), urteil, erfuellt, gesamt: bewertet.length, pqc: mlkem.ok, bereiche };
+  return { domain: host, geprueft: new Date().toISOString(), urteil, erfuellt, gesamt: bewertet.length, pqc: mlkem.ok, gueltigBis: rufBereich?.gueltigBis ?? null, bereiche };
 }
 
 function sigSchreiben(x) {

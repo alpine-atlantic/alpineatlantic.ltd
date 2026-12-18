@@ -11,7 +11,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '56', icons: '3' },
+  assetVersion: { fonts: '5', style: '57', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -158,6 +158,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },
       { label: 'Website-Check', href: '/website-check', hint: 'Kostenlos und unverbindlich' },
       { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, Quantensicherheit – sofort' },
+      { label: 'Website prüfen', href: '/website-pruefen', hint: 'Warnen Google oder Virenscanner?' },
     ],
   },
 ];

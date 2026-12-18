@@ -1,5 +1,6 @@
 /**
- * Sicherheitscheck (/sicherheitscheck, /en/security-check): reicht die eingegebene Domain an den
+ * Sicherheitscheck (/sicherheitscheck, /en/security-check) und Ruf-Abfrage (/website-pruefen,
+ * /en/website-safety-check, mit "art": "ruf"): reicht die eingegebene Domain an den
  * Prüfdienst auf wien01 weiter (Quelle: pruefdienst/ im Repo) und gibt dessen Ergebnis zurück.
  * Läuft als Cloudflare Pages Function, damit der Browser nur mit der eigenen Website spricht.
  *
@@ -50,7 +51,7 @@ export async function onRequestPost({ request, env }) {
         'x-pruefdienst-schluessel': env.PRUEFDIENST_SCHLUESSEL,
         'x-besucher-ip': request.headers.get('CF-Connecting-IP') ?? '',
       },
-      body: JSON.stringify({ domain, neu: daten?.neu === true }),
+      body: JSON.stringify({ domain, neu: daten?.neu === true, ...(daten?.art === 'ruf' ? { art: 'ruf' } : {}) }),
       signal: AbortSignal.timeout(50000),
     });
     const text = await res.text();

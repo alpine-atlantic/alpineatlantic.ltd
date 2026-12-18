@@ -4,28 +4,34 @@
  * Schickt die Domain an /api/sicherheitscheck (Pages Function → Prüfdienst auf wien01) und baut das Ergebnis
  * mit DOM-Methoden auf – Werte vom Zielserver (Header, Namen) landen ausschließlich als Text im Dokument.
  * Texte: data/sicherheitscheck.ts bzw. data/en/sicherheitscheck.ts.
+ *
+ * art="ruf" (Seite /website-pruefen): nur die Ruf-Abfrage – Sperrlisten und Domainalter, ohne Verbindung
+ * zur Website, ohne Punktzahl.
  */
 import Icon from './Icon.astro';
 import { inhalte } from '../inhalte';
 
+interface Props { art?: 'ruf' }
+const { art } = Astro.props;
 const d = inhalte(Astro.url);
 const t = d.sicherheitscheck;
+const f = art === 'ruf' ? { ...t.form, ...t.ruf.form } : t.form;
 const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
 ---
 <section class="container sc" id="pruefen" aria-labelledby="sc-label-titel">
   <form class="sc-form" id="sc-form" novalidate>
-    <label for="sc-domain" id="sc-label-titel" class="sc-label">{t.form.label}</label>
+    <label for="sc-domain" id="sc-label-titel" class="sc-label">{f.label}</label>
     <div class="sc-eingabe">
-      <input id="sc-domain" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="253" placeholder={t.form.placeholder} required>
-      <button type="submit" class="btn" id="sc-knopf"><Icon name="search" /><span>{t.form.button}</span></button>
+      <input id="sc-domain" name="domain" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="253" placeholder={f.placeholder} required>
+      <button type="submit" class="btn" id="sc-knopf"><Icon name="search" /><span>{f.button}</span></button>
     </div>
-    <p class="sc-hinweis">{t.form.hinweis} <a href={t.form.datenschutz.href}>{t.form.datenschutz.label}</a></p>
+    <p class="sc-hinweis">{f.hinweis} <a href={f.datenschutz.href}>{f.datenschutz.label}</a></p>
   </form>
   <div class="sc-status" id="sc-status" role="status" aria-live="polite"></div>
   <div class="sc-ergebnis" id="sc-ergebnis" hidden></div>
 </section>
 
-<script is:inline define:vars={{ T: t, LOCALE: locale, TERMIN: d.site.terminPage }}>
+<script is:inline define:vars={{ T: t, F: f, ART: art ?? null, LOCALE: locale, TERMIN: d.site.terminPage }}>
   (function () {
     var form = document.getElementById('sc-form');
     var feld = document.getElementById('sc-domain');
@@ -67,12 +73,16 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
     }
     function beschaeftigt(an) {
       knopf.disabled = an;
-      knopfText.textContent = an ? T.form.laeuft : T.form.button;
+      knopfText.textContent = an ? F.laeuft : F.button;
       form.setAttribute('aria-busy', an ? 'true' : 'false');
     }
 
     function pruefung(p) {
       var text = T.pruefungen[p.id] || { titel: p.id, warum: '', tipp: '' };
+      // Im Ruf-Bereich passen „Erfüllt/Kritisch“ nicht – dort eigene Beschriftungen
+      var istRuf = p.id.indexOf('ruf-') === 0;
+      var STATUS = istRuf ? T.rufBereich.status : T.ergebnis.status;
+      var SCHWERE = istRuf ? T.rufBereich.schwere : T.ergebnis.schwere;
       var li = el('li', 'sc-pruefung sc-' + p.status + (p.status === 'fehlt' ? ' sc-s-' + p.schwere : ''));
       var det = el('details');
       var sum = el('summary');
@@ -82,13 +92,17 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
       var kopf = el('span', 'sc-zeile');
       var titel = el('span', 'sc-titel', text.titel);
       kopf.appendChild(titel);
-      var sr = el('span', 'sr-only', ' – ' + T.ergebnis.status[p.status] + (p.status === 'fehlt' ? ' (' + T.ergebnis.schwere[p.schwere] + ')' : ''));
+      var sr = el('span', 'sr-only', ' – ' + STATUS[p.status] + (p.status === 'fehlt' ? ' (' + SCHWERE[p.schwere] + ')' : ''));
       titel.appendChild(sr);
-      var vorlage = p.status === 'na' ? text.na : waehlen(text[p.status], p.werte);
-      if (vorlage) kopf.appendChild(el('span', 'sc-detail', fuellen(vorlage, p.werte)));
+      var werte = p.werte;
+      if (p.id === 'ruf-google' && werte && werte.typen) {
+        werte = Object.assign({}, werte, { typen: werte.typen.split(',').map(function (x) { return (RB.typen[x] || { name: x }).name; }).join(', ') });
+      }
+      var vorlage = waehlen(text[p.status], werte);
+      if (vorlage) kopf.appendChild(el('span', 'sc-detail', fuellen(vorlage, werte)));
       sum.appendChild(kopf);
       if (p.status === 'fehlt') {
-        var schwere = el('span', 'sc-schwere', T.ergebnis.schwere[p.schwere]);
+        var schwere = el('span', 'sc-schwere', SCHWERE[p.schwere]);
         schwere.setAttribute('aria-hidden', 'true');
         sum.appendChild(schwere);
       }
@@ -96,18 +110,58 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
       var erkl = el('div', 'sc-erkl');
       if (text.warum) { var a = el('p'); a.appendChild(el('strong', null, T.ergebnis.warum + ': ')); a.appendChild(document.createTextNode(text.warum)); erkl.appendChild(a); }
       if (text.tipp && p.status !== 'ok') { var b = el('p'); b.appendChild(el('strong', null, T.ergebnis.tipp + ': ')); b.appendChild(document.createTextNode(text.tipp)); erkl.appendChild(b); }
+      if (p.id === 'ruf-google' && p.status === 'fehlt') { erkl.appendChild(googleQuelle(p.werte.typen || '')); det.open = true; }
+      if (p.id === 'ruf-weitere') { erkl.insertBefore(weitereListe(p.werte.domain), erkl.firstChild); det.open = true; }
       det.appendChild(erkl);
       li.appendChild(det);
       return li;
     }
 
-    function zeigen(r) {
-      ausgabe.textContent = '';
-      var u = T.ergebnis.urteile[r.urteil] || T.ergebnis.urteile.schwach;
+    var RB = T.rufBereich;
+    function link(href, text) {
+      var a = el('a', null, text);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      return a;
+    }
+    /** Pflichtangaben bei einer Google-Warnung: Quellenvermerk mit Link und weiterführende Seite je Gefahrenart. */
+    function googleQuelle(typen) {
+      var box = el('div', 'sc-quelle-google');
+      var a = el('p');
+      a.appendChild(link(RB.googleLink, RB.google));
+      box.appendChild(a);
+      var liste = typen.split(',').filter(function (x) { return RB.typen[x]; });
+      if (liste.length) {
+        var b = el('p', null, RB.mehr + ' ');
+        liste.forEach(function (x, i) { if (i) b.appendChild(document.createTextNode(' · ')); b.appendChild(link(RB.typen[x].link, RB.typen[x].label)); });
+        box.appendChild(b);
+      }
+      return box;
+    }
+    function weitereListe(domain) {
+      var box = el('div');
+      var ul = el('ul', 'sc-weitere');
+      RB.weitere.forEach(function (w) {
+        var li = el('li');
+        li.appendChild(link(w.url.replace('{domain}', encodeURIComponent(domain)), w.name));
+        li.appendChild(el('span', null, ' – ' + w.text));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      box.appendChild(el('p', 'sc-quelle', RB.weitereHinweis));
+      return box;
+    }
+    var FARBE = { unauffaellig: 'gut', jung: 'solide', warnung: 'kritisch', unklar: 'schwach' };
 
-      var kopf = el('div', 'sc-kopf sc-urteil-' + r.urteil);
+    function zeigen(r) {
+      var nurRuf = r.art === 'ruf';
+      ausgabe.textContent = '';
+      var u = nurRuf ? (T.ruf.urteile[r.urteil] || T.ruf.urteile.unklar) : (T.ergebnis.urteile[r.urteil] || T.ergebnis.urteile.schwach);
+
+      var kopf = el('div', 'sc-kopf sc-urteil-' + (nurRuf ? FARBE[r.urteil] || 'schwach' : r.urteil));
       var links = el('div', 'sc-kopf-text');
-      links.appendChild(el('span', 'mono', T.ergebnis.titel));
+      links.appendChild(el('span', 'mono', nurRuf ? T.ruf.titel : T.ergebnis.titel));
       var h = el('h2', 'sc-domain', r.domain);
       h.id = 'sc-ergebnis-titel';
       h.tabIndex = -1;
@@ -120,6 +174,7 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
       links.appendChild(el('p', 'sc-zeit', fuellen(T.ergebnis.geprueft, { zeit: zeit }) + (r.zwischengespeichert ? ' · ' + T.ergebnis.zwischengespeichert : '')));
       kopf.appendChild(links);
 
+      if (!nurRuf) {
       var rechts = el('div', 'sc-kopf-zahl');
       var zahl = el('p', 'sc-punkte');
       zahl.appendChild(el('span', 'sc-punkte-gross', r.erfuellt + '/' + r.gesamt));
@@ -127,32 +182,42 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
       rechts.appendChild(zahl);
       rechts.appendChild(el('span', 'sc-pqc ' + (r.pqc ? 'ja' : 'nein'), r.pqc ? T.ergebnis.pqcJa : T.ergebnis.pqcNein));
       kopf.appendChild(rechts);
+      }
       ausgabe.appendChild(kopf);
 
       r.bereiche.forEach(function (b) {
         var sec = el('section', 'sc-bereich');
         sec.setAttribute('aria-label', T.bereiche[b.id] || b.id);
-        sec.appendChild(el('h3', null, T.bereiche[b.id] || b.id));
+        if (!nurRuf) sec.appendChild(el('h3', null, T.bereiche[b.id] || b.id));
         if (b.id === 'kopf' && b.startseite) sec.appendChild(el('p', 'sc-quelle', fuellen(T.ergebnis.startseite, b)));
+        if (b.id === 'ruf') sec.appendChild(el('p', 'sc-quelle', (nurRuf ? '' : RB.hinweisCheck + ' ') + RB.hinweis));
         var ul = el('ul', 'sc-liste');
         b.pruefungen.forEach(function (p) { ul.appendChild(pruefung(p)); });
         sec.appendChild(ul);
         ausgabe.appendChild(sec);
       });
 
+      var abschluss = nurRuf ? T.ruf.abschluss : T.ergebnis.abschluss;
       var fuss = el('div', 'sc-fuss');
       var ft = el('div', 'sc-fuss-text');
-      ft.appendChild(el('h3', null, T.ergebnis.abschluss.titel));
-      ft.appendChild(el('p', null, T.ergebnis.abschluss.text));
+      ft.appendChild(el('h3', null, abschluss.titel));
+      ft.appendChild(el('p', null, abschluss.text));
       fuss.appendChild(ft);
       var knoepfe = el('div', 'sc-fuss-knoepfe');
-      var termin = el('a', 'btn', T.ergebnis.abschluss.termin);
+      var termin = el('a', 'btn', abschluss.termin);
       termin.href = TERMIN;
       knoepfe.appendChild(termin);
-      var nochmal = el('button', 'btn btn-outline', T.ergebnis.erneut);
-      nochmal.type = 'button';
-      nochmal.addEventListener('click', function () { feld.value = r.domain; starten(r.domain, true); });
-      knoepfe.appendChild(nochmal);
+      if (nurRuf) {
+        var voll = el('a', 'btn btn-outline', abschluss.check.label);
+        voll.href = abschluss.check.href;
+        knoepfe.appendChild(voll);
+      }
+      if (!nurRuf) {
+        var nochmal = el('button', 'btn btn-outline', T.ergebnis.erneut);
+        nochmal.type = 'button';
+        nochmal.addEventListener('click', function () { feld.value = r.domain; starten(r.domain, true); });
+        knoepfe.appendChild(nochmal);
+      }
       fuss.appendChild(knoepfe);
       ausgabe.appendChild(fuss);
 
@@ -165,11 +230,13 @@ const locale = d.lang === 'en' ? 'en-GB' : 'de-AT';
       if (!domain) { meldung(T.fehler['ungueltige-domain'], 'fehler'); feld.setAttribute('aria-invalid', 'true'); feld.focus(); return; }
       feld.removeAttribute('aria-invalid');
       beschaeftigt(true);
-      meldung(T.form.laeuftText, 'laeuft');
+      meldung(F.laeuftText, 'laeuft');
+      var anfrage = { domain: domain, neu: !!neu };
+      if (ART) anfrage.art = ART;
       fetch('/api/sicherheitscheck', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ domain: domain, neu: !!neu }),
+        body: JSON.stringify(anfrage),
       })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (daten) { return { ok: res.ok, daten: daten }; }); })
         .then(function (a) {
