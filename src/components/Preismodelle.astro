@@ -1,10 +1,10 @@
 ---
-/** Abschnitt „So rechnen wir ab“: Festpreis, nach Aufwand, monatlicher Festpreis – Daten in wegweiser.ts. */
+/** Abschnitt „So rechnen wir ab“: Festpreis, nach Aufwand, monatlicher Festpreis – Daten in wegweiser.ts; darunter „Ihre Zugänge bleiben Ihre“ aus vertrauen.ts. */
 import { inhalte } from '../inhalte';
 import Section from './Section.astro';
 import Icon from './Icon.astro';
 
-const { preismodelle: p, site } = inhalte(Astro.url);
+const { preismodelle: p, site, zugaenge: z } = inhalte(Astro.url);
 ---
 <Section id="preise">
   <div class="preismodelle">
@@ -20,4 +20,11 @@ const { preismodelle: p, site } = inhalte(Astro.url);
     ))}
   </div>
   <p class="preismodelle-fuss">{p.fuss} <a href={site.terminPage} class="textlink">{p.termin}<Icon name="arrow-right" class="ico-go" /></a></p>
+  <div class="zugaenge" id="zugaenge">
+    <h3>{z.title}</h3>
+    <ul>
+      {z.items.map((i) => <li><span class="zugaenge-titel"><Icon name="check" />{i.title}</span><span>{i.text}</span></li>)}
+    </ul>
+    <a href={z.link.href} class="textlink">{z.link.label}<Icon name="arrow-right" class="ico-go" /></a>
+  </div>
 </Section>

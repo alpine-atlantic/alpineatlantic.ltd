@@ -261,26 +261,40 @@ html.mnav-offen .wa-float { display: none; }
 .band .entry, .band .branch { background: var(--papier); }
 .band .entry:hover, .band .branch:hover { background: var(--flaeche); }
 
-/* ---------- Hero ---------- */
-.hero { padding-top: clamp(48px, 8vw, 112px); padding-bottom: clamp(48px, 6vw, 88px); background: var(--hero-flaeche); }
+/* ---------- Hero: Titelbild über die volle Breite, Text unten links auf dunklem Verlauf ---------- */
+.hero { padding-bottom: clamp(48px, 6vw, 88px); background: var(--hero-flaeche); }
 .hero .mono { color: var(--akzent); }
 .hero .promises li span:last-child { color: var(--tinte-2); }
-.hero-grid { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px); align-items: flex-end; }
-.hero-text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding-top: 8px; }
-.hero-figure { flex: 0 1 380px; min-width: min(100%, 260px); margin: 0; display: flex; flex-direction: column; gap: 26px; }
-/* Porträt im Rahmen: Rahmen umschließt das Bild rundum mit gleichem Abstand, Punktraster schaut unten links hervor */
-.hero-photo { position: relative; margin: 14px; }
-.hero-photo img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
-.hero-photo::after { content: ""; position: absolute; inset: -14px; z-index: 0; border: 1px solid var(--akzent); border-radius: 3px; background: var(--papier); pointer-events: none; }
-/* Punktraster liegt hinter dem Rahmen (z-index -1) und schaut nur unten links heraus */
-.hero-photo::before {
-  content: ""; position: absolute; left: -44px; bottom: -44px; width: 55%; height: 42%; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(var(--tinte-2) 1.1px, transparent 1.3px); background-size: 14px 14px; opacity: .4;
+.hero-buehne {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end; min-height: clamp(560px, 84vh, 840px);
+  background: #0B1724; color: #FFFFFF;
 }
-.hero-photo { isolation: isolate; }
-.hero-figure figcaption { margin: 0 14px; }
-@media (max-width: 700px) { .hero-photo::before { left: -22px; bottom: -22px; } }
+.hero-buehne > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+/* Verlauf: oben freier Blick auf die Berge, unten dunkel genug für weiße Schrift (Kontrast > 7:1 im Textbereich) */
+.hero-buehne::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 23, 36, 0) 22%, rgba(11, 23, 36, .5) 48%, rgba(11, 23, 36, .9) 74%, #0B1724 100%);
+}
+.hero-text {
+  width: 100%; min-width: 0; display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 30px);
+  padding-top: clamp(150px, 24vh, 280px); padding-bottom: clamp(44px, 6vw, 84px);
+}
+.hero-text h1 { color: #FFFFFF; max-width: 15ch; font-size: clamp(32px, 8.2vw, 84px); line-height: 1.02; letter-spacing: -.03em; font-weight: 700; }
+.hero-text .lead { color: rgba(255, 255, 255, .88); max-width: 52ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding-top: 8px; }
+.hero-buehne .textlink { color: #FFFFFF; text-decoration-color: rgba(255, 255, 255, .5); }
+.hero-buehne .textlink:hover { color: var(--bronze); text-decoration-color: var(--bronze); }
+.hero-buehne .btn-hell { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85); }
+.hero-buehne .btn-hell:hover { background: #FFFFFF; color: var(--navy); }
+.hero-buehne .hero-text > .mono { background: rgba(11, 23, 36, .55); border-color: rgba(255, 255, 255, .28); color: #FFFFFF; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Schmale Bildschirme: Text steht höher im Bild, daher früher abdunkeln */
+@media (max-width: 700px) {
+  .hero-buehne::after { background: linear-gradient(180deg, rgba(11, 23, 36, .1) 0%, rgba(11, 23, 36, .55) 22%, rgba(11, 23, 36, .88) 45%, #0B1724 80%); }
+  .hero-text { padding-top: 120px; }
+}
+.hero-bildhinweis { position: absolute; right: 12px; bottom: 8px; margin: 0; font: 400 11px/1 var(--sans); color: rgba(255, 255, 255, .6); }
+.hero .entry-grid { margin-top: clamp(40px, 5vw, 64px); }
 
 .promises {
   list-style: none; margin: clamp(48px, 7vw, 96px) 0 0; padding: 0;

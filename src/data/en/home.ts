@@ -58,7 +58,7 @@ export const stepLabel = 'Step';
 export const steps: { title: string; text: string }[] = [
   { title: 'Free consultation', text: 'We listen: where is time being lost, what should work better? Free and without obligation.' },
   { title: 'Concept & fixed price', text: 'You get a clear proposal with scope, schedule and fixed price – no surprises.' },
-  { title: 'Implementation', text: 'We build, you see progress along the way and give feedback – until everything fits.' },
+  { title: 'Implementation', text: 'We start with one session together, online or on site, and get every sign-up and verification done in one go. After that you see progress along the way and give feedback – until everything fits.' },
   { title: 'Operation & support', text: 'We don’t leave you alone after launch: maintenance, extensions and 24/7 support.' },
 ];
 
@@ -122,6 +122,13 @@ export const sections = [
     title: 'What’s on your plate right now?',
     lead: 'Pick your situation – you’ll see right away how we help, how billing works and where to read more.',
   },
+  {
+    id: 'stolpersteine',
+    titleId: 'stolpersteine-title',
+    label: 'Common pitfalls',
+    title: 'Why no inquiries come in',
+    lead: 'The most common causes are usually quick to fix. You can check some of them yourself right now with our free tools.',
+  },
   { id: 'branchen', titleId: 'branchen-title', label: 'Industries', title: 'Where we feel at home', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Are we a good fit?', title: 'Honest up front: who we work for' },
   { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', className: 'band band-ton' },
@@ -132,6 +139,7 @@ export const sections = [
     title: 'How we bill',
     lead: 'Three models, depending on the task. In all three cases, what applies is set out in writing before we start.',
   },
+  { id: 'fallstudie', titleId: 'fallstudie-title', label: 'Case study', title: 'Before and after: one project in detail', className: 'band' },
   { id: 'projekte', titleId: 'projekte-title', label: 'Projects', title: 'Projects that show how we work' },
   { id: 'ueber-uns', titleId: 'ueber-title', label: 'About us', title: 'Two worlds, one contact' },
   { id: 'faq', titleId: 'faq-title', label: 'FAQ', title: 'What clients ask us before the first call', className: 'band' },

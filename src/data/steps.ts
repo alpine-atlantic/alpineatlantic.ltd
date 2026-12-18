@@ -13,7 +13,7 @@ export const steps: { title: string; text: string }[] = [
   },
   {
     title: 'Umsetzung',
-    text: 'Wir entwickeln, Sie sehen laufend Zwischenstände und geben Feedback – bis alles passt.',
+    text: 'Zum Start ein gemeinsamer Termin, online oder vor Ort: Alle Anmeldungen und Bestätigungen sind in einer Sitzung erledigt. Danach sehen Sie laufend Zwischenstände und geben Feedback – bis alles passt.',
   },
   {
     title: 'Betrieb & Support',

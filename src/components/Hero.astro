@@ -3,24 +3,24 @@ import { inhalte } from '../inhalte';
 import Img from './Img.astro';
 import Icon from './Icon.astro';
 const { hero } = inhalte(Astro.url);
+const [zweiter, ...weitere] = hero.links;
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <p class="mono">{hero.kicker}</p>
-        <h1 id="hero-title">{hero.title}</h1>
-        <p class="lead">{hero.lead}</p>
-        <div class="hero-actions">
-          <a href={hero.cta.href} class="btn"><Icon name="calendar" />{hero.cta.label}</a>
-          {hero.links.map((l) => <a href={l.href} class="textlink">{l.label}</a>)}
-        </div>
+  <div class="hero-buehne">
+    <Img image={hero.bild} />
+    <div class="container hero-text">
+      <p class="mono">{hero.kicker}</p>
+      <h1 id="hero-title">{hero.title}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="hero-actions">
+        <a href={hero.cta.href} class="btn"><Icon name="calendar" />{hero.cta.label}</a>
+        {zweiter && <a href={zweiter.href} class="btn btn-hell">{zweiter.label}</a>}
+        {weitere.map((l) => <a href={l.href} class="textlink">{l.label}</a>)}
       </div>
-      <figure class="hero-figure">
-        <div class="hero-photo"><Img image={hero.portrait} /></div>
-        <figcaption class="mono">{hero.caption}</figcaption>
-      </figure>
     </div>
+    <p class="hero-bildhinweis">{hero.bildHinweis}</p>
+  </div>
+  <div class="container">
     <div class="entry-grid" role="group" aria-label={hero.entriesLabel}>
       {hero.entries.map((e) => (
         <a class="entry" href={e.href}>

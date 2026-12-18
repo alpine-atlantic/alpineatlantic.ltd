@@ -1,23 +1,20 @@
-/** English home page hero: message, booking, portrait, entry points A/B and promises. */
-import type { Image, Link } from '../types';
+/** English home page hero: header image with message and booking, then entry points A/B and promises. */
+import type { Link } from '../types';
 import { site } from './site';
 import { hero as de } from '../hero';
 import type { IconName } from '../../lib/icons';
 
 export const hero = {
   kicker: 'IT services for industry and SMEs · Austria · Germany · Switzerland',
-  title: 'Technology that moves your business forward.',
-  lead: 'From the control cabinet on the shop floor to the website that brings in inquiries: Alpine Atlantic combines industrial automation and software – with one contact who understands both, and a fixed price before any work begins.',
+  title: 'More inquiries. Less downtime.',
+  lead: 'Websites that bring in inquiries, and control systems that keep running: Alpine Atlantic combines software and industrial automation – with one contact who understands both, and a fixed price before any work begins.',
   cta: { label: 'Book a free consultation', href: site.terminPage } as Link,
   links: [
     { label: 'Prefer to write?', href: '#kontakt' },
     { label: 'Are we a good fit?', href: '#passt' },
   ] as Link[],
-  portrait: {
-    ...de.portrait,
-    alt: `${site.founder.name}, ${site.founder.roleDe} of ${site.name}`,
-  } as Image,
-  caption: `${site.founder.name} — ${site.founder.roleDe}`,
+  bild: de.bild,
+  bildHinweis: 'Image: AI-generated',
   entriesLabel: 'Where to start',
   entries: [
     {

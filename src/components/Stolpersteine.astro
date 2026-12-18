@@ -1,0 +1,19 @@
+---
+/** Abschnitt „Warum keine Anfragen kommen“: typische Ursachen, jeweils mit passendem Werkzeug – Daten in vertrauen.ts. */
+import { inhalte } from '../inhalte';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+
+const { stolpersteine } = inhalte(Astro.url);
+---
+<Section id="stolpersteine">
+  <ul class="stolpersteine">
+    {stolpersteine.map((s) => (
+      <li>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        {s.link && <a href={s.link.href} class="textlink">{s.link.label}<Icon name="arrow-right" class="ico-go" /></a>}
+      </li>
+    ))}
+  </ul>
+</Section>

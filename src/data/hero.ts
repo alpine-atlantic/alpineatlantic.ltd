@@ -1,28 +1,29 @@
-/** Kopfbereich der Startseite: Botschaft, Terminbuchung, Porträt, Einstiege A/B und Versprechen. */
+/** Kopfbereich der Startseite: Titelbild mit Botschaft und Terminbuchung, darunter Einstiege A/B und Versprechen. */
 import type { Image, Link } from './types';
 import { site } from './site';
 import type { IconName } from '../lib/icons';
 
 export const hero = {
   kicker: 'IT-Dienstleister für Industrie und Mittelstand · Österreich · Deutschland · Schweiz',
-  title: 'Technik, die Ihren Betrieb nach vorne bringt.',
-  lead: 'Von der Steuerung in der Werkhalle bis zur Website, die Anfragen bringt: Alpine Atlantic verbindet Industrietechnik und Software – mit einem Ansprechpartner, der beides versteht, und einem Festpreis, bevor die Arbeit beginnt.',
+  title: 'Mehr Anfragen. Weniger Stillstand.',
+  lead: 'Websites, die Anfragen bringen, und Steuerungen, die laufen: Alpine Atlantic verbindet Software und Industrietechnik – mit einem Ansprechpartner, der beides versteht, und einem Festpreis, bevor die Arbeit beginnt.',
   cta: { label: 'Kostenloses Erstgespräch buchen', href: site.terminPage } as Link,
   links: [
     { label: 'Lieber schreiben', href: '#kontakt' },
     { label: 'Passen wir zusammen?', href: '#passt' },
   ] as Link[],
-  portrait: {
-    src: '/assets/ambrosius-portrait-quadrat-800.webp',
-    srcset: '/assets/ambrosius-portrait-quadrat-400.webp 400w, /assets/ambrosius-portrait-quadrat-800.webp 800w, /assets/ambrosius-portrait-quadrat.webp 1200w',
-    sizes: '(max-width: 700px) 100vw, 380px',
-    alt: `${site.founder.name}, ${site.founder.roleDe} von ${site.name}`,
-    width: 800,
-    height: 800,
+  /** Titelbild (dekorativ, daher leerer Alt-Text). KI-generiert mit Gemini am 18.12.2026; Original liegt außerhalb des Repos. */
+  bild: {
+    src: '/assets/titelbild-alpen-meer-1600.webp',
+    srcset: '/assets/titelbild-alpen-meer-960.webp 960w, /assets/titelbild-alpen-meer-1600.webp 1600w, /assets/titelbild-alpen-meer.webp 2400w',
+    sizes: '100vw',
+    alt: '',
+    width: 1600,
+    height: 893,
     fetchpriority: 'high',
     decoding: 'async',
   } as Image,
-  caption: `${site.founder.name} — ${site.founder.roleDe}`,
+  bildHinweis: 'Bild: KI-generiert',
   entriesLabel: 'Ihr Einstieg',
   entries: [
     {
