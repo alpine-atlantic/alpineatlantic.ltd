@@ -183,6 +183,7 @@ export const footer = {
     { label: 'Über uns', href: '#ueber-uns' },
     { label: 'Häufige Fragen', href: '#faq' },
     { label: 'Ratgeber: Google-Updates', href: '/google-core-update' },
+    { label: 'Ratgeber: PHP-Updates', href: '/php-sicherheitsupdates' },
     { label: 'Bücher', href: '/buecher' },
     { label: 'Presse', href: '/presse' },
   ] as Link[],

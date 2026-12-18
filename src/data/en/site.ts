@@ -134,6 +134,7 @@ export const footer = {
     { label: 'About us', href: '#ueber-uns' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Guide: Google updates', href: '/en/google-core-update' },
+    { label: 'Guide: PHP updates', href: '/en/php-security-updates' },
     /** Autorenseite gibt es nur auf Deutsch – alle Bücher sind deutschsprachig */
     { label: 'Books (in German)', href: '/buecher' },
     /** Newsroom nur auf Deutsch */

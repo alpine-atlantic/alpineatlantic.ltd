@@ -34,6 +34,7 @@ export const seitenPaare: [de: string, en: string][] = [
   ['/branchen/handwerk-dienstleister', '/en/industries/trades-services'],
   ['/branchen/immobilien', '/en/industries/real-estate'],
   ['/google-core-update', '/en/google-core-update'],
+  ['/php-sicherheitsupdates', '/en/php-security-updates'],
   ['/termin', '/en/book-a-call'],
   ['/impressum', '/en/imprint'],
   ['/datenschutz', '/en/privacy'],
