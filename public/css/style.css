@@ -660,6 +660,9 @@ html.datenschutz-offen .wa-float { display: none; }
 .legal ul { padding-left: 20px; margin: 0 0 14px; }
 .legal a { text-underline-offset: 3px; }
 .legal .mono { margin-bottom: 20px; }
+.legal-portrait { margin: 4px 0 18px; display: flex; flex-direction: column; gap: 10px; width: 200px; }
+.legal-portrait img { width: 200px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px var(--linie); }
+.legal-portrait figcaption { font: 400 14px/1.4 var(--sans); color: var(--tinte-2); }
 
 /* Hervorhebungen in grauem Fließtext (z. B. „Zahlung nach Fertigstellung möglich“) */
 .lead strong, .service-text p strong { color: var(--tinte); font-weight: 600; }

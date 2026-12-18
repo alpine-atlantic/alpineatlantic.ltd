@@ -27,6 +27,11 @@ WhatsApp: <a href="https://wa.me/436508344991" target="_blank" rel="noopener">+4
 
 Ambrosius Schmidt (Managing Director)
 
+<figure class="legal-portrait">
+  <img src="/assets/ambrosius-portrait-quadrat-400.webp" srcset="/assets/ambrosius-portrait-quadrat-400.webp 400w, /assets/ambrosius-portrait-quadrat-800.webp 800w" sizes="200px" alt="Ambrosius Schmidt, Managing Director of Alpine Atlantic LLC" width="400" height="400" loading="lazy" decoding="async">
+  <figcaption>Ambrosius Schmidt – Managing Director</figcaption>
+</figure>
+
 ## Responsible for Content (§ 18(2) MStV)
 
 Ambrosius Schmidt\
