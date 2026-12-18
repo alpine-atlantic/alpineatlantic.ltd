@@ -78,7 +78,7 @@ export interface SubPage {
   /** Ratgeber-Beitrag: Article-Markup, eigenes Vorschaubild und Datum (ISO, z. B. '2026-12-09') */
   article?: { image: string; ogImage: string; ogImageAlt: string; datePublished: string; dateModified: string };
   /** Eingebautes Werkzeug zwischen Kopf und Inhalt (z. B. das Prüfformular auf /sicherheitscheck) */
-  werkzeug?: 'sicherheitscheck' | 'twin';
+  werkzeug?: 'sicherheitscheck' | 'twin' | 'php';
   /** Service-Markup (Schema.org) für die Seite */
   service?: { name: string; serviceType: string; description: string };
 }

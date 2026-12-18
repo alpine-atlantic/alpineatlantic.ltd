@@ -35,6 +35,8 @@ const seite: SubPage = {
       { text: 'Everything taken directly from the PHP project’s own advisories.', strong: true },
     ],
   },
+  heroCta: { label: 'Check your PHP version', href: '#php-pruefen', icon: 'arrow-down' },
+  werkzeug: 'php',
   layoutLabel: 'Guide to PHP security updates',
   facts: [
     { label: 'Updated', value: 'December 18, 2026' },
@@ -113,7 +115,7 @@ const seite: SubPage = {
           text: [
             'The dates come from the list of ',
             { text: 'supported versions', href: VERSIONS, external: true },
-            ' on php.net. PHP 8.1 and older are no longer listed – the PHP project does not fix anything in them, including these vulnerabilities.',
+            ' on php.net. PHP 8.1 and older are no longer listed – the PHP project does not fix anything in them anymore.',
           ],
         },
       ],

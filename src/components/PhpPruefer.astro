@@ -1,0 +1,187 @@
+---
+/**
+ * Versions-Prüfer auf /php-sicherheitsupdates und /en/php-security-updates: Besucher tippen ihre PHP-Version ein
+ * und sehen sofort, ob sie die Korrekturen vom 17.12.2026 enthält und wie lange der Zweig unterstützt wird.
+ * Läuft nur im Browser – die Eingabe wird nirgends hin geschickt. Ausgabe nur per textContent.
+ *
+ * Daten geprüft am 18.12.2026: php.net/supported-versions.php (unterstützte Zweige, Supportende),
+ * php.net/eol.php (Ende und letzte Version alter Zweige), Meldung vom 17.12.2026 (aktuelle Versionen).
+ * Bei einem neuen PHP-Release: STAND, ZWEIGE (aktuell) und die Texte der Ratgeberseite nachziehen.
+ */
+import Icon from './Icon.astro';
+import { inhalte } from '../inhalte';
+
+const d = inhalte(Astro.url);
+const en = d.lang === 'en';
+
+/** Datum der letzten Sicherheitsversionen */
+const STAND = '2026-12-17';
+/** Unterstützte Zweige: aktuelle Patch-Nummer und Ende der Sicherheitsupdates */
+const ZWEIGE: Record<string, { aktuell: number; ende: string }> = {
+  '8.2': { aktuell: 37, ende: '2026-12-31' },
+  '8.3': { aktuell: 38, ende: '2027-12-31' },
+  '8.4': { aktuell: 29, ende: '2028-12-31' },
+  '8.5': { aktuell: 14, ende: '2029-12-31' },
+  '8.6': { aktuell: 1, ende: '2030-12-31' },
+};
+/** Nicht mehr unterstützte Zweige laut php.net/eol.php */
+const ALT: Record<string, { ende: string; letzte: string }> = {
+  '8.1': { ende: '2025-12-31', letzte: '8.1.34' },
+  '8.0': { ende: '2023-11-26', letzte: '8.0.30' },
+  '7.4': { ende: '2022-11-28', letzte: '7.4.33' },
+  '7.3': { ende: '2021-12-06', letzte: '7.3.33' },
+  '7.2': { ende: '2020-11-30', letzte: '7.2.34' },
+  '7.1': { ende: '2019-12-01', letzte: '7.1.33' },
+  '7.0': { ende: '2019-01-10', letzte: '7.0.33' },
+  '5.6': { ende: '2018-12-31', letzte: '5.6.40' },
+};
+
+const T = en
+  ? {
+      label: 'Is your PHP version up to date?',
+      wo: 'Enter the version number – you can find it in your hosting control panel, in WordPress under Tools › Site Health › Info › Server, or on the server with php -v.',
+      platzhalter: 'e.g. 8.3.38',
+      knopf: 'Check version',
+      datenschutz: 'The check runs only in your browser – nothing is sent anywhere. Data as of December 17, 2026, according to php.net.',
+      leer: 'Please enter a version number such as 8.3.38.',
+      unbekannt: 'We do not know this version. Our data is as of December 17, 2026; the newest version then was 8.6.1. Please check the number.',
+      urteil: { gut: 'Up to date', mittel: 'Please check', schlecht: 'Update needed' },
+      aktuell: 'PHP {v} contains the security fixes of December 17, 2026.',
+      neuer: 'PHP {v} is newer than our data from December 17, 2026, so it contains those fixes too.',
+      veraltet: 'PHP {v} is older than {soll}, released on December 17, 2026. It lacks the fixes for 15 security vulnerabilities, five of them rated critical.',
+      ohnePatch: 'PHP {zweig} is supported, but the fixes of December 17, 2026 are only included from version {soll}. Please enter the full number (e.g. {soll}) – “{zweig}” alone does not tell whether the update is installed.',
+      support: 'Security updates for PHP {zweig} until {ende}.',
+      bald: 'Support for PHP {zweig} ends on {ende}. Plan the upgrade to PHP 8.4 or 8.5 now.',
+      knapp: 'PHP {zweig} is only supported for a short while longer. If you upgrade anyway, PHP 8.4 or 8.5 lasts longer.',
+      abgelaufen: 'PHP {zweig} has received no security updates since {ende}. Vulnerabilities found since then remain open.',
+      letzte: 'The last official version was {letzte}.',
+      sehrAlt: 'PHP {zweig} has not been supported for many years. Vulnerabilities found since then remain open.',
+      umstieg: 'Upgrade to PHP 8.4 (supported until the end of 2028) or 8.5 (until the end of 2029), provided your software supports it.',
+      distro: 'Exception: Linux distributions such as Debian or Ubuntu often backport fixes without raising the version number. In that case, the package changelog shows whether the fixes of December 17 are included.',
+      distroAlt: 'Some Linux distributions and vendors ship their own fixes for older versions – whether and for how long depends on the vendor.',
+      hilfe: 'Have the update installed',
+    }
+  : {
+      label: 'Ist Ihre PHP-Version aktuell?',
+      wo: 'Tippen Sie die Versionsnummer ein – Sie finden sie in der Hosting-Verwaltung, in WordPress unter Werkzeuge › Website-Zustand › Bericht › Server oder auf dem Server mit php -v.',
+      platzhalter: 'z. B. 8.3.38',
+      knopf: 'Version prüfen',
+      datenschutz: 'Die Prüfung läuft nur in Ihrem Browser – es wird nichts übertragen. Stand der Daten: 17. Dezember 2026 laut php.net.',
+      leer: 'Bitte eine Versionsnummer wie 8.3.38 eingeben.',
+      unbekannt: 'Diese Version kennen wir nicht. Unser Stand ist der 17. Dezember 2026, die neueste Version war damals 8.6.1. Bitte prüfen Sie die Nummer.',
+      urteil: { gut: 'Aktuell', mittel: 'Bitte prüfen', schlecht: 'Update nötig' },
+      aktuell: 'PHP {v} enthält die Sicherheitskorrekturen vom 17. Dezember 2026.',
+      neuer: 'PHP {v} ist neuer als unser Stand vom 17. Dezember 2026 und enthält diese Korrekturen ebenfalls.',
+      veraltet: 'PHP {v} ist älter als {soll} vom 17. Dezember 2026. Es fehlen die Korrekturen für 15 Sicherheitslücken, fünf davon als kritisch eingestuft.',
+      ohnePatch: 'PHP {zweig} wird unterstützt, die Korrekturen vom 17. Dezember 2026 sind aber erst ab Version {soll} enthalten. Bitte geben Sie die vollständige Nummer ein (z. B. {soll}) – „{zweig}“ allein sagt nicht, ob das Update eingespielt ist.',
+      support: 'Sicherheitsupdates für PHP {zweig} bis {ende}.',
+      bald: 'Die Unterstützung für PHP {zweig} endet am {ende}. Planen Sie jetzt den Umstieg auf PHP 8.4 oder 8.5.',
+      knapp: 'PHP {zweig} wird nur noch kurze Zeit unterstützt. Wer ohnehin umsteigt, hat mit PHP 8.4 oder 8.5 länger Ruhe.',
+      abgelaufen: 'PHP {zweig} bekommt seit {ende} keine Sicherheitsupdates mehr. Seither gefundene Lücken bleiben offen.',
+      letzte: 'Die letzte offizielle Version war {letzte}.',
+      sehrAlt: 'PHP {zweig} wird seit vielen Jahren nicht mehr unterstützt. Seither gefundene Lücken bleiben offen.',
+      umstieg: 'Steigen Sie auf PHP 8.4 (Unterstützung bis Ende 2028) oder 8.5 (bis Ende 2029) um, sofern Ihre Software dafür freigegeben ist.',
+      distro: 'Ausnahme: Linux-Distributionen wie Debian oder Ubuntu bauen Korrekturen oft ein, ohne die Versionsnummer anzuheben. Dann zeigt das Änderungsprotokoll des Pakets, ob die Korrekturen vom 17. Dezember enthalten sind.',
+      distroAlt: 'Manche Linux-Distributionen und Anbieter liefern für ältere Versionen eigene Korrekturen – ob und wie lange, hängt vom jeweiligen Anbieter ab.',
+      hilfe: 'Update einspielen lassen',
+    };
+---
+<section class="container sc pp" id="php-pruefen" aria-labelledby="pp-label">
+  <form class="sc-form" id="pp-form" novalidate>
+    <label for="pp-version" id="pp-label" class="sc-label">{T.label}</label>
+    <p class="sc-hinweis">{T.wo}</p>
+    <div class="sc-eingabe">
+      <input id="pp-version" name="version" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder={T.platzhalter} aria-describedby="pp-datenschutz">
+      <button type="submit" class="btn"><Icon name="search" /><span>{T.knopf}</span></button>
+    </div>
+    <p class="sc-hinweis" id="pp-datenschutz">{T.datenschutz}</p>
+  </form>
+  <div class="pp-ergebnis" id="pp-ergebnis" role="status" aria-live="polite" hidden>
+    <p class="pp-urteil mono" id="pp-urteil"></p>
+    <p class="pp-text" id="pp-text"></p>
+    <ul class="pp-punkte" id="pp-punkte"></ul>
+    <a class="btn btn-outline pp-hilfe" href={d.site.terminPage}><Icon name="arrow-right" />{T.hilfe}</a>
+  </div>
+</section>
+
+<script is:inline define:vars={{ T: T, ZWEIGE: ZWEIGE, ALT: ALT, STAND: STAND, LOCALE: en ? 'en-GB' : 'de-AT' }}>
+  (function () {
+    var form = document.getElementById('pp-form');
+    if (!form) return;
+    var feld = document.getElementById('pp-version');
+    var box = document.getElementById('pp-ergebnis');
+    var urteil = document.getElementById('pp-urteil');
+    var text = document.getElementById('pp-text');
+    var punkte = document.getElementById('pp-punkte');
+
+    function datum(iso) {
+      return new Date(iso + 'T00:00:00Z').toLocaleDateString(LOCALE, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function fuellen(vorlage, w) {
+      return vorlage.replace(/\{(\w+)\}/g, function (_, k) { return w[k] != null ? w[k] : ''; });
+    }
+    function vorbei(iso) { return Date.now() > new Date(iso + 'T23:59:59Z').getTime(); }
+    function tageBis(iso) { return (new Date(iso + 'T23:59:59Z').getTime() - Date.now()) / 864e5; }
+
+    function zeigen(stufe, haupt, liste) {
+      box.hidden = false;
+      box.className = 'pp-ergebnis ' + (stufe || '');
+      urteil.textContent = stufe ? T.urteil[stufe] : '';
+      urteil.hidden = !stufe;
+      text.textContent = haupt;
+      punkte.replaceChildren();
+      (liste || []).forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p;
+        punkte.appendChild(li);
+      });
+      punkte.hidden = !(liste && liste.length);
+      box.querySelector('.pp-hilfe').hidden = stufe === 'gut' || !stufe;
+    }
+
+    function pruefen(eingabe) {
+      var m = /(\d{1,2})[.,](\d{1,2})(?:[.,](\d{1,3}))?/.exec(eingabe);
+      if (!m) { feld.setAttribute('aria-invalid', 'true'); return zeigen('', T.leer); }
+      feld.removeAttribute('aria-invalid');
+      var zweig = +m[1] + '.' + +m[2];
+      var patch = m[3] == null ? null : +m[3];
+      var v = patch == null ? zweig : zweig + '.' + patch;
+      var z = ZWEIGE[zweig];
+
+      if (!z) {
+        var a = ALT[zweig];
+        if (a) {
+          return zeigen('schlecht', fuellen(T.abgelaufen, { zweig: zweig, ende: datum(a.ende) }),
+            [fuellen(T.letzte, { letzte: a.letzte }), T.umstieg, T.distroAlt]);
+        }
+        if (+m[1] < 8 || (+m[1] === 8 && +m[2] < 2)) {
+          return zeigen('schlecht', fuellen(T.sehrAlt, { zweig: zweig }), [T.umstieg]);
+        }
+        return zeigen('mittel', T.unbekannt);
+      }
+
+      var soll = zweig + '.' + z.aktuell;
+      var ende = datum(z.ende);
+      if (vorbei(z.ende)) {
+        return zeigen('schlecht', fuellen(T.abgelaufen, { zweig: zweig, ende: ende }), [T.umstieg, T.distroAlt]);
+      }
+      // Unter 45 Tagen bis zum Supportende: Umstieg planen; unter 400 Tagen: Hinweis auf längere Zweige
+      var tage = tageBis(z.ende);
+      var supportZeile = fuellen(tage < 45 ? T.bald : T.support, { zweig: zweig, ende: ende });
+      if (patch == null) {
+        return zeigen('mittel', fuellen(T.ohnePatch, { zweig: zweig, soll: soll }), [supportZeile]);
+      }
+      if (patch < z.aktuell) {
+        return zeigen('schlecht', fuellen(T.veraltet, { v: v, soll: soll }), [supportZeile, T.distro]);
+      }
+      var haupt = fuellen(patch > z.aktuell ? T.neuer : T.aktuell, { v: v });
+      if (tage < 45) return zeigen('mittel', haupt, [supportZeile]);
+      return zeigen('gut', haupt, tage < 400 ? [supportZeile, fuellen(T.knapp, { zweig: zweig })] : [supportZeile]);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      pruefen(feld.value.trim());
+    });
+  })();
+</script>

@@ -36,6 +36,8 @@ const seite: SubPage = {
       { text: 'Alle Angaben direkt aus den Meldungen des PHP-Projekts.', strong: true },
     ],
   },
+  heroCta: { label: 'PHP-Version prüfen', href: '#php-pruefen', icon: 'arrow-down' },
+  werkzeug: 'php',
   layoutLabel: 'Ratgeber PHP-Sicherheitsupdates',
   facts: [
     { label: 'Stand', value: '18. Dezember 2026' },
@@ -114,7 +116,7 @@ const seite: SubPage = {
           text: [
             'Die Daten stammen aus der Übersicht der ',
             { text: 'unterstützten Versionen', href: VERSIONEN, external: true },
-            ' auf php.net. PHP 8.1 und ältere Versionen stehen dort nicht mehr – sie bekommen vom PHP-Projekt gar keine Korrekturen mehr, auch nicht für diese Lücken.',
+            ' auf php.net. PHP 8.1 und ältere Versionen stehen dort nicht mehr – sie bekommen vom PHP-Projekt überhaupt keine Korrekturen mehr.',
           ],
         },
       ],

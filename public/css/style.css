@@ -896,6 +896,26 @@ html[data-theme="dark"] { --sc-gut: #8FD19E; --sc-schlecht: #F29B8C; }
   .sc-schwere { display: none; }
 }
 
+/* ---------- PHP-Versions-Prüfer (/php-sicherheitsupdates, /en/php-security-updates), components/PhpPruefer.astro ---------- */
+:root { --pp-mittel: #8A5A00; }
+html[data-theme="dark"] { --pp-mittel: #F2C46B; }
+.pp-ergebnis {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: clamp(20px, 3vw, 32px); background: var(--flaeche); border: 1px solid var(--linie); border-left: 4px solid var(--tinte-2); border-radius: 2px;
+}
+.pp-ergebnis[hidden], .pp-ergebnis [hidden] { display: none; }
+.pp-ergebnis.gut { border-left-color: var(--sc-gut); }
+.pp-ergebnis.mittel { border-left-color: var(--pp-mittel); }
+.pp-ergebnis.schlecht { border-left-color: var(--sc-schlecht); }
+.pp-urteil { margin: 0; font-size: 13px; color: var(--tinte-2); }
+.pp-ergebnis.gut .pp-urteil { color: var(--sc-gut); }
+.pp-ergebnis.mittel .pp-urteil { color: var(--pp-mittel); }
+.pp-ergebnis.schlecht .pp-urteil { color: var(--sc-schlecht); }
+.pp-text { margin: 0; max-width: 72ch; font: 500 18px/1.5 var(--sans); color: var(--tinte); }
+.pp-punkte { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+.pp-punkte li { font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
+.pp-hilfe { margin-top: 4px; }
+
 /* ---------- Live-Feld der Rechenzentrums-Demo (/rechenzentrum, /en/data-center), components/TwinLive.astro ---------- */
 :root { --tw-gut: #2B6A3B; --tw-mittel: #8A5A00; --tw-schlecht: #A3372A; }
 html[data-theme="dark"] { --tw-gut: #8FD19E; --tw-mittel: #F2C46B; --tw-schlecht: #F29B8C; }
