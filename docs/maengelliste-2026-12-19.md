@@ -5,6 +5,7 @@
   - Kurz: „Notfall-Hotline bei Stillstand“ / EN „Emergency hotline for downtime“
   - Lang: „Bei Anlagenstillstand und für Wartungskunden rund um die Uhr. Anfragen beantworten wir in 24 Stunden.“
   - Faktenboxen: „Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr“
+- Arbeitsweise: remote, kein Büro und keine Mitarbeiter in AT/DE/CH. Vor-Ort-Einsätze nur „nach Vereinbarung“ / EN „on site by arrangement“ – nie „sonst kommen wir vor Ort“ oder „kommen wir zu Ihnen“. „Per Fernzugriff entfallen Anfahrt und Reisezeit“ bleibt. Kein Wohnsitzland des Geschäftsführers nennen.
 - Kosten: drei Abrechnungsmodelle (Festpreis · nach Aufwand mit vorab genanntem Stundensatz · monatlicher Festpreis für Betrieb/Wartung).
 - Umsatzsteuer: nur die neutrale Formel aus `faq.ts` verwenden, bis der Steuerberater freigibt (TODO STEUER).
 

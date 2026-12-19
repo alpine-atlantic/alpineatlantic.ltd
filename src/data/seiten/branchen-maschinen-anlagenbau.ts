@@ -40,7 +40,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Inbetriebnahme:', strong: true },
-              ' bei Ihnen im Haus oder beim Endkunden, auf Wunsch mit Einweisung des Bedienpersonals',
+              ' per Fernzugriff oder nach Vereinbarung vor Ort, bei Ihnen oder beim Endkunden, auf Wunsch mit Einweisung des Bedienpersonals',
             ],
             [
               { text: 'Visualisierung (HMI):', strong: true },

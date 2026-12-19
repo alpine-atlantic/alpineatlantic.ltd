@@ -11,7 +11,7 @@ export const wegweiser = {
     {
       frage: 'A machine is down and the controller shows an error',
       titel: 'Remote troubleshooting – around the clock',
-      text: 'Through a secure remote access connection we usually look at your controller online the same day; otherwise we come on site. If the machine is down, we are reachable around the clock, weekends included.',
+      text: 'Through a secure remote access connection we usually look at your controller online the same day. An on-site visit can be arranged. If the machine is down, we are reachable around the clock, weekends included.',
       abrechnung: 'Time and materials, hourly rate stated before we start',
       links: [{ label: 'PLC troubleshooting', href: '/en/plc-troubleshooting' }],
       telefon: true,
@@ -29,7 +29,7 @@ export const wegweiser = {
     {
       frage: 'We need a PLC programmer',
       titel: 'Controls work on a temporary basis',
-      text: 'If your own programmer is fully booked or the position is vacant, we step in – at short notice, remotely or on site.',
+      text: 'If your own programmer is fully booked or the position is vacant, we step in – at short notice, remotely, on site by arrangement.',
       abrechnung: 'Fixed price for defined packages, otherwise time and materials',
       links: [{ label: 'External PLC programmer', href: '/en/plc-programmer' }],
     },

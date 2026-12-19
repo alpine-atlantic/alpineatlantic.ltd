@@ -35,7 +35,7 @@ export const focusService: FocusService = {
   text: 'Komplexe Steuerungen programmieren, erweitern oder Fehler beheben: Wir entwickeln SPS-Anwendungen für Maschinen und Anlagen und bringen stillstehende Steuerungen wieder zum Laufen – zuverlässig, dokumentiert und mit Festpreis nach Analyse.',
   bullets: [
     'Neuentwicklung, Erweiterung und Modernisierung bestehender Anlagen',
-    'Fehlersuche per Fernzugriff oder vor Ort – bei Stillstand rund um die Uhr',
+    'Fehlersuche per Fernzugriff, vor Ort nach Vereinbarung – bei Stillstand rund um die Uhr',
     'Visualisierung (HMI), Nachdokumentation, Anbindung an ERP und Cloud',
     'Externer SPS-Programmierer, wenn Ihr Team ausgelastet ist',
   ],

@@ -11,7 +11,7 @@ export const focusService: FocusService = {
   text: 'Programming, extending or debugging complex control systems: we develop PLC applications for machines and plants and get stalled controls running again – reliably, documented, and at a fixed price after analysis.',
   bullets: [
     'New development, extension and modernization of existing plants',
-    'Troubleshooting remotely or on site – around the clock if a machine is down',
+    'Troubleshooting remotely, on site by arrangement – around the clock if a machine is down',
     'Visualization (HMI), retrospective documentation, ERP and cloud integration',
     'An external PLC programmer when your team is at capacity',
   ],

@@ -138,7 +138,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Analyse.', strong: true },
-              ' Wir sehen uns Programm, Dokumentation und Anlage an – per Fernzugriff oder vor Ort – und sagen Ihnen ehrlich, was machbar ist.',
+              ' Wir sehen uns Programm, Dokumentation und Anlage an – per Fernzugriff, vor Ort nach Vereinbarung – und sagen Ihnen ehrlich, was machbar ist.',
             ],
             [
               { text: 'Festpreisangebot.', strong: true },
@@ -150,7 +150,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Inbetriebnahme und Dokumentation.', strong: true },
-              ' Vor Ort oder aus der Ferne, mit Einweisung Ihres Personals und vollständiger Doku zur Übergabe.',
+              ' Per Fernzugriff oder nach Vereinbarung vor Ort, mit Einweisung Ihres Personals und vollständiger Doku zur Übergabe.',
             ],
             [
               { text: 'Support.', strong: true },
@@ -204,7 +204,7 @@ const seite: SubPage = {
     },
     {
       q: 'Arbeiten Sie auch per Fernwartung?',
-      a: 'Ja. Wenn Ihre Steuerung über einen gesicherten Fernzugang erreichbar ist, können wir Diagnose, Programmänderungen und viele Fehlerbehebungen aus der Ferne erledigen – ohne Anfahrt und meist am selben Tag. Für Inbetriebnahmen und Arbeiten an der Hardware kommen wir zu Ihnen.',
+      a: 'Ja. Wenn Ihre Steuerung über einen gesicherten Fernzugang erreichbar ist, können wir Diagnose, Programmänderungen und viele Fehlerbehebungen aus der Ferne erledigen – ohne Anfahrt und meist am selben Tag. Inbetriebnahmen und Arbeiten an der Hardware sind nach Vereinbarung vor Ort möglich.',
     },
   ],
   cta: {

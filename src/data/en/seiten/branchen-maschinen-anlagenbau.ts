@@ -40,7 +40,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Commissioning:', strong: true },
-              ' at your facility or at your end customer’s site, with operator training if you wish',
+              ' remotely or on site by arrangement, at your facility or your end customer’s, with operator training if you wish',
             ],
             [
               { text: 'Visualization (HMI):', strong: true },

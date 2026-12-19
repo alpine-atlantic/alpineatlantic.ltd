@@ -27,7 +27,7 @@ export const wegweiser = {
     {
       frage: 'Die Anlage steht, die Steuerung meldet einen Fehler',
       titel: 'Fehlersuche per Fernzugriff – rund um die Uhr',
-      text: 'Über einen gesicherten Fernwartungszugang schauen wir meist noch am selben Tag online auf Ihre Steuerung, sonst kommen wir vor Ort. Bei Stillstand erreichbar rund um die Uhr, auch am Wochenende.',
+      text: 'Über einen gesicherten Fernwartungszugang schauen wir meist noch am selben Tag online auf Ihre Steuerung. Ein Einsatz vor Ort ist nach Vereinbarung möglich. Bei Stillstand erreichbar rund um die Uhr, auch am Wochenende.',
       abrechnung: 'Nach Aufwand, Stundensatz vor dem Einsatz',
       links: [{ label: 'SPS-Fehlersuche', href: '/sps-fehlersuche' }],
       telefon: true,
@@ -45,7 +45,7 @@ export const wegweiser = {
     {
       frage: 'Uns fehlt ein SPS-Programmierer',
       titel: 'Steuerungsaufgaben auf Zeit',
-      text: 'Ist der eigene Programmierer ausgelastet oder die Stelle unbesetzt, springen wir ein – kurzfristig, per Fernzugriff oder vor Ort.',
+      text: 'Ist der eigene Programmierer ausgelastet oder die Stelle unbesetzt, springen wir ein – kurzfristig, per Fernzugriff, vor Ort nach Vereinbarung.',
       abrechnung: 'Festpreis für abgegrenzte Pakete, sonst nach Aufwand',
       links: [{ label: 'Externer SPS-Programmierer', href: '/sps-programmierer' }],
     },

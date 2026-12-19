@@ -58,7 +58,7 @@ export const stepLabel = 'Step';
 export const steps: { title: string; text: string }[] = [
   { title: 'Free consultation', text: 'We listen: where is time being lost, what should work better? Free and without obligation.' },
   { title: 'Concept & fixed price', text: 'You get a clear proposal with scope, schedule and fixed price – no surprises.' },
-  { title: 'Implementation', text: 'We start with one session together, online or on site, and get every sign-up and verification done in one go. After that you see progress along the way and give feedback – until everything fits.' },
+  { title: 'Implementation', text: 'We start with one online session together and get every sign-up and verification done in one go. After that you see progress along the way and give feedback – until everything fits.' },
   { title: 'Operation & support', text: 'We don’t leave you alone after launch: maintenance and extensions, with an around-the-clock emergency hotline for maintenance clients.' },
 ];
 

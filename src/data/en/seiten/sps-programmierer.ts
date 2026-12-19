@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/plc-programmer',
   title: 'Need an External PLC Programmer? | Alpine Atlantic',
-  description: 'Contract PLC programmers for machine builders, maintenance teams and operators: at short notice, remote or on site. Source code and docs are yours.',
+  description: 'Contract PLC programmers for machine builders, maintenance teams and operators: at short notice, remote, on site by arrangement. Source code and docs are yours.',
   waText: 'Hello! We’re looking for an external PLC programmer.',
   breadcrumb: [
     { name: 'PLC Programming', href: '/en/plc-programming' },
@@ -19,7 +19,7 @@ const seite: SubPage = {
   },
   hero: {
     title: 'External PLC Programmer: Capacity When You Need It',
-    lead: 'The project is waiting, your in-house programmer is fully booked, the position remains unfilled: we take on control engineering tasks on a temporary basis – at short notice, remotely or on site, at a fixed price or on a time-and-materials basis.',
+    lead: 'The project is waiting, your in-house programmer is fully booked, the position remains unfilled: we take on control engineering tasks on a temporary basis – at short notice, remotely, on site by arrangement, at a fixed price or on a time-and-materials basis.',
   },
   layoutLabel: 'Service description',
   facts: [
@@ -72,7 +72,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Commissioning', strong: true },
-              ' at your site or your end customer’s, with operator training on request',
+              ' remotely or on site by arrangement, at your site or your end customer’s, with operator training on request',
             ],
             [
               { text: 'Documentation', strong: true },
@@ -148,7 +148,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'We handle most of the programming via remote access – that saves you travel costs and saves us time we can put into your project. Commissioning, work involving the mechanics and anything where you need to see and hear the machine, we do on site. We work in Austria, Germany and Switzerland.',
+          text: 'We handle most of the programming via remote access – that saves you travel costs and saves us time we can put into your project. Commissioning, work involving the mechanics and anything where you need to see and hear the machine can also be done on site by arrangement. We work for businesses in Austria, Germany and Switzerland.',
         },
       ],
     },

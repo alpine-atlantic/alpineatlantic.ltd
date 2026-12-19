@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/plc-troubleshooting',
   title: 'PLC Troubleshooting: Machine Down? | Alpine Atlantic',
-  description: 'Controller showing faults, machine down? Systematic PLC troubleshooting remotely or on site, available around the clock. Common causes and our approach.',
+  description: 'Controller showing faults, machine down? Systematic PLC troubleshooting remotely, on site by arrangement, available around the clock. Common causes and our approach.',
   waText: 'Hello! Our machine is down – I need help with PLC troubleshooting.',
   waLabel: 'Report a fault',
   breadcrumb: [
@@ -20,7 +20,7 @@ const seite: SubPage = {
   },
   hero: {
     title: 'PLC Troubleshooting: When Your Machine Is Down',
-    lead: 'Every hour of downtime costs money. We track down faults in control systems systematically – usually the same day via remote access, otherwise on site. Available around the clock, weekends included.',
+    lead: 'Every hour of downtime costs money. We track down faults in control systems systematically – usually the same day via remote access. An on-site visit can be arranged. Available around the clock, weekends included.',
   },
   layoutLabel: 'Service description',
   facts: [
@@ -112,7 +112,7 @@ const seite: SubPage = {
           items: [
             [
               { text: 'First contact and assessment.', strong: true },
-              ' You describe the problem, we ask targeted questions and tell you whether remote access will do or an on-site visit is needed.',
+              ' You describe the problem, we ask targeted questions and tell you whether remote access will do or an on-site visit should be arranged.',
             ],
             [
               { text: 'Online diagnostics.', strong: true },
@@ -183,7 +183,7 @@ const seite: SubPage = {
     },
     {
       q: 'What if the machine has no remote access?',
-      a: 'Then we come to you. For the future, we can set up a secure remote maintenance connection on request, so later faults can be fixed faster and without travel.',
+      a: 'Then we arrange an on-site visit. For the future, we can set up a secure remote maintenance connection on request, so later faults can be fixed faster and without travel.',
     },
     {
       q: 'Can you also find faults that only occur sporadically?',

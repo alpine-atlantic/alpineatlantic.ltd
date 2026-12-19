@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/sps-fehlersuche',
   title: 'SPS-Fehlersuche: Anlage steht still? | Alpine Atlantic',
-  description: 'Steuerung meldet Fehler, Anlage steht: systematische SPS-Fehlersuche per Fernzugriff oder vor Ort, rund um die Uhr erreichbar. Ursachen und Vorgehen.',
+  description: 'Steuerung meldet Fehler, Anlage steht: systematische SPS-Fehlersuche per Fernzugriff, vor Ort nach Vereinbarung, rund um die Uhr erreichbar. Ursachen und Vorgehen.',
   waText: 'Hallo! Unsere Anlage steht – ich brauche Hilfe bei der SPS-Fehlersuche.',
   waLabel: 'Störung melden',
   breadcrumb: [
@@ -20,7 +20,7 @@ const seite: SubPage = {
   },
   hero: {
     title: 'SPS-Fehlersuche: Wenn die Anlage steht',
-    lead: 'Jede Stunde Stillstand kostet. Wir finden Fehler in Steuerungen systematisch – per Fernzugriff meist noch am selben Tag, sonst vor Ort. Erreichbar rund um die Uhr, auch am Wochenende.',
+    lead: 'Jede Stunde Stillstand kostet. Wir finden Fehler in Steuerungen systematisch – per Fernzugriff meist noch am selben Tag. Ein Einsatz vor Ort ist nach Vereinbarung möglich. Erreichbar rund um die Uhr, auch am Wochenende.',
   },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
@@ -112,7 +112,7 @@ const seite: SubPage = {
           items: [
             [
               { text: 'Erstkontakt und Einschätzung.', strong: true },
-              ' Sie schildern das Problem, wir stellen gezielte Rückfragen und sagen Ihnen, ob Fernzugriff reicht oder ein Vor-Ort-Einsatz nötig ist.',
+              ' Sie schildern das Problem, wir stellen gezielte Rückfragen und sagen Ihnen, ob Fernzugriff reicht oder ein Einsatz vor Ort vereinbart werden sollte.',
             ],
             [
               { text: 'Online-Diagnose.', strong: true },
@@ -183,7 +183,7 @@ const seite: SubPage = {
     },
     {
       q: 'Was, wenn die Anlage keinen Fernzugang hat?',
-      a: 'Dann kommen wir zu Ihnen. Für die Zeit danach richten wir auf Wunsch einen gesicherten Fernwartungszugang ein, damit künftige Störungen schneller und ohne Anfahrt behoben werden können.',
+      a: 'Dann vereinbaren wir einen Einsatz vor Ort. Für die Zeit danach richten wir auf Wunsch einen gesicherten Fernwartungszugang ein, damit künftige Störungen schneller und ohne Anfahrt behoben werden können.',
     },
     {
       q: 'Können Sie auch Fehler finden, die nur sporadisch auftreten?',

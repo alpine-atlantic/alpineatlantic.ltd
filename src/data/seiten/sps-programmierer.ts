@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/sps-programmierer',
   title: 'Externer SPS-Programmierer gesucht? | Alpine Atlantic',
-  description: 'SPS-Programmierer auf Zeit für Maschinenbau, Instandhaltung und Betreiber: kurzfristig, per Fernzugriff oder vor Ort. Quellcode und Doku gehören Ihnen.',
+  description: 'SPS-Programmierer auf Zeit für Maschinenbau, Instandhaltung und Betreiber: kurzfristig, per Fernzugriff, vor Ort nach Vereinbarung. Quellcode und Doku gehören Ihnen.',
   waText: 'Hallo! Wir suchen einen externen SPS-Programmierer.',
   breadcrumb: [
     { name: 'SPS-Programmierung', href: '/sps-programmierung' },
@@ -19,7 +19,7 @@ const seite: SubPage = {
   },
   hero: {
     title: 'Externer SPS-Programmierer: Kapazität, wenn Sie sie brauchen',
-    lead: 'Das Projekt wartet, der eigene Programmierer ist ausgelastet, die Stelle bleibt unbesetzt: Wir übernehmen Steuerungsaufgaben auf Zeit – kurzfristig, per Fernzugriff oder vor Ort, zum Festpreis oder nach Aufwand.',
+    lead: 'Das Projekt wartet, der eigene Programmierer ist ausgelastet, die Stelle bleibt unbesetzt: Wir übernehmen Steuerungsaufgaben auf Zeit – kurzfristig, per Fernzugriff, vor Ort nach Vereinbarung, zum Festpreis oder nach Aufwand.',
   },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
@@ -72,7 +72,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Inbetriebnahme', strong: true },
-              ' bei Ihnen oder bei Ihrem Endkunden, auf Wunsch mit Einweisung des Bedienpersonals',
+              ' per Fernzugriff oder nach Vereinbarung vor Ort, bei Ihnen oder bei Ihrem Endkunden, auf Wunsch mit Einweisung des Bedienpersonals',
             ],
             [
               { text: 'Dokumentation', strong: true },
@@ -148,7 +148,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Den Großteil der Programmierung erledigen wir per Fernzugriff – das spart Ihnen Reisekosten und uns Zeit, die wir in Ihr Projekt stecken. Inbetriebnahmen, Arbeiten mit der Mechanik und alles, bei dem man die Anlage sehen und hören muss, machen wir vor Ort. Wir sind in Österreich, Deutschland und der Schweiz tätig.',
+          text: 'Den Großteil der Programmierung erledigen wir per Fernzugriff – das spart Ihnen Reisekosten und uns Zeit, die wir in Ihr Projekt stecken. Inbetriebnahmen, Arbeiten mit der Mechanik und alles, bei dem man die Anlage sehen und hören muss, sind nach Vereinbarung auch vor Ort möglich. Wir arbeiten für Betriebe in Österreich, Deutschland und der Schweiz.',
         },
       ],
     },

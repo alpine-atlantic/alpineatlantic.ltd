@@ -138,7 +138,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Analysis.', strong: true },
-              ' We review the program, documentation and machine – remotely or on site – and tell you honestly what is feasible.',
+              ' We review the program, documentation and machine – remotely, on site by arrangement – and tell you honestly what is feasible.',
             ],
             [
               { text: 'Fixed-price quote.', strong: true },
@@ -150,7 +150,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Commissioning and documentation.', strong: true },
-              ' On site or remotely, with training for your staff and complete documentation at handover.',
+              ' Remotely or on site by arrangement, with training for your staff and complete documentation at handover.',
             ],
             [
               { text: 'Support.', strong: true },
@@ -204,7 +204,7 @@ const seite: SubPage = {
     },
     {
       q: 'Do you also work via remote maintenance?',
-      a: 'Yes. If your controller can be reached through a secure remote connection, we can handle diagnostics, program changes and many fault fixes remotely – no travel required and usually on the same day. For commissioning and hardware work, we come to you.',
+      a: 'Yes. If your controller can be reached through a secure remote connection, we can handle diagnostics, program changes and many fault fixes remotely – no travel required and usually on the same day. Commissioning and hardware work can be done on site by arrangement.',
     },
   ],
   cta: {
