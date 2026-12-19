@@ -1,0 +1,126 @@
+---
+/**
+ * Rechner auf /affiliate-provisionen und /en/affiliate-commissions: Was kosten Provisionen auf Retouren und Stornos,
+ * und was kostet es, sie von Hand zu prüfen? Beispielrechnung, läuft nur im Browser, nichts wird übertragen.
+ * Ausgabe nur per textContent.
+ *
+ * Rechnung je Monat:
+ *   Provision auf Retouren/Stornos = Bestellungen × Anteil % × Provision je Bestellung
+ *   Prüfaufwand von Hand            = Bestellungen × Minuten je Prüfung / 60 × Stundensatz
+ * Jahreswerte = Monatswerte × 12.
+ */
+import Icon from './Icon.astro';
+import { inhalte } from '../inhalte';
+
+const d = inhalte(Astro.url);
+const en = d.lang === 'en';
+
+const T = en
+  ? {
+      titel: 'What do commissions on returns cost you?',
+      hinweis: 'Enter your own figures. The calculation runs only in your browser – nothing is sent.',
+      felder: {
+        bestellungen: 'Orders via affiliate partners per month',
+        anteil: 'Of which returned or cancelled (%)',
+        provision: 'Average commission per order (€)',
+        minuten: 'Minutes per manual check',
+        satz: 'Internal hourly rate (€)',
+      },
+      provMonat: 'Commission on returns and cancellations',
+      zeitMonat: 'Manual checks',
+      proMonat: 'per month',
+      proJahr: '{w} per year',
+      stunden: '{h} hours',
+      satzOhne: 'If nobody checks, you pay the first figure. If everything is checked by hand, it costs the second. Automatic reconciliation reduces both – by how much depends on your data and rules.',
+      vorbehalt: 'Example calculation, not a savings guarantee. Net amounts.',
+      knopf: 'Discuss your figures',
+    }
+  : {
+      titel: 'Was kosten Sie Provisionen auf Retouren?',
+      hinweis: 'Tragen Sie Ihre eigenen Zahlen ein. Die Rechnung läuft nur in Ihrem Browser – es wird nichts übertragen.',
+      felder: {
+        bestellungen: 'Bestellungen über Affiliate-Partner pro Monat',
+        anteil: 'Davon retourniert oder storniert (%)',
+        provision: 'Durchschnittliche Provision je Bestellung (€)',
+        minuten: 'Minuten je Prüfung von Hand',
+        satz: 'Interner Stundensatz (€)',
+      },
+      provMonat: 'Provision auf Retouren und Stornos',
+      zeitMonat: 'Prüfung von Hand',
+      proMonat: 'pro Monat',
+      proJahr: '{w} pro Jahr',
+      stunden: '{h} Stunden',
+      satzOhne: 'Prüft niemand, zahlen Sie die erste Zahl. Wird alles von Hand geprüft, kostet es die zweite. Ein automatischer Abgleich senkt beides – wie stark, hängt von Ihren Daten und Regeln ab.',
+      vorbehalt: 'Beispielrechnung, keine Einsparzusage. Nettobeträge.',
+      knopf: 'Ihre Zahlen besprechen',
+    };
+
+const felder = [
+  { id: 'bestellungen', wert: 300, min: 0, max: 100000, schritt: 10 },
+  { id: 'anteil', wert: 12, min: 0, max: 100, schritt: 1 },
+  { id: 'provision', wert: 8, min: 0, max: 1000, schritt: 0.5 },
+  { id: 'minuten', wert: 2, min: 0, max: 60, schritt: 0.5 },
+  { id: 'satz', wert: 35, min: 0, max: 500, schritt: 1 },
+] as const;
+---
+<section class="container sc pr" id="rechner" aria-labelledby="pr-titel">
+  <form class="sc-form" id="pr-form" novalidate>
+    <h2 id="pr-titel" class="sc-label">{T.titel}</h2>
+    <p class="sc-hinweis">{T.hinweis}</p>
+    <div class="pr-felder">
+      {felder.map((f) => (
+        <label class="pr-feld" for={`pr-${f.id}`}>
+          <span>{T.felder[f.id]}</span>
+          <input id={`pr-${f.id}`} name={f.id} type="number" inputmode="decimal" value={f.wert} min={f.min} max={f.max} step={f.schritt}>
+        </label>
+      ))}
+    </div>
+  </form>
+  <div class="pr-ergebnis" role="status" aria-live="polite">
+    <div class="pr-wert">
+      <span class="mono">{T.provMonat}</span>
+      <strong id="pr-prov">–</strong>
+      <span class="pr-unter">{T.proMonat} · <span id="pr-prov-jahr"></span></span>
+    </div>
+    <div class="pr-wert">
+      <span class="mono">{T.zeitMonat}</span>
+      <strong id="pr-zeit">–</strong>
+      <span class="pr-unter">{T.proMonat} · <span id="pr-stunden"></span> · <span id="pr-zeit-jahr"></span></span>
+    </div>
+    <p class="pr-text">{T.satzOhne}</p>
+    <p class="sc-hinweis">{T.vorbehalt}</p>
+    <a class="btn btn-outline pr-knopf" href={d.site.terminPage}><Icon name="arrow-right" />{T.knopf}</a>
+  </div>
+</section>
+
+<script is:inline define:vars={{ T: T, LOCALE: en ? 'en-GB' : 'de-AT' }}>
+  (function () {
+    var form = document.getElementById('pr-form');
+    if (!form) return;
+    var euro = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    var zahl = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
+    function wert(name) {
+      var feld = form.elements.namedItem(name);
+      var v = parseFloat(String(feld.value).replace(',', '.'));
+      var ok = isFinite(v) && v >= 0;
+      if (ok) feld.removeAttribute('aria-invalid'); else feld.setAttribute('aria-invalid', 'true');
+      return ok ? v : 0;
+    }
+    function setzen(id, text) { document.getElementById(id).textContent = text; }
+    function rechnen() {
+      var b = wert('bestellungen');
+      var anteil = Math.min(wert('anteil'), 100) / 100;
+      var prov = b * anteil * wert('provision');
+      var std = b * wert('minuten') / 60;
+      var zeit = std * wert('satz');
+      setzen('pr-prov', euro.format(prov));
+      setzen('pr-prov-jahr', T.proJahr.replace('{w}', euro.format(prov * 12)));
+      setzen('pr-zeit', euro.format(zeit));
+      setzen('pr-stunden', T.stunden.replace('{h}', zahl.format(std)));
+      setzen('pr-zeit-jahr', T.proJahr.replace('{w}', euro.format(zeit * 12)));
+    }
+    form.addEventListener('input', rechnen);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    rechnen();
+  })();
+</script>

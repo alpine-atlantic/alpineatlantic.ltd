@@ -941,6 +941,28 @@ html[data-theme="dark"] { --pp-mittel: #F2C46B; }
 .pp-punkte li { font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
 .pp-hilfe { margin-top: 4px; }
 
+/* ---------- Provisionsrechner (/affiliate-provisionen, /en/affiliate-commissions), components/ProvisionsRechner.astro ---------- */
+.pr .sc-label { margin: 0; max-width: none; }
+.pr-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px; }
+.pr-feld { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font: 500 14px/1.4 var(--sans); color: var(--tinte); }
+.pr-feld input {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--linie); border-radius: 2px;
+  background: var(--papier); color: var(--tinte); font: 500 17px/1.2 var(--sans);
+}
+.pr-feld input:focus { outline: none; border-color: var(--tinte); }
+.pr-feld input[aria-invalid="true"] { border-color: var(--sc-schlecht); }
+.pr-ergebnis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 32px; align-items: start;
+  padding: clamp(20px, 3vw, 32px); background: var(--flaeche); border: 1px solid var(--linie); border-left: 4px solid var(--akzent); border-radius: 2px;
+}
+.pr-wert { display: flex; flex-direction: column; gap: 6px; }
+.pr-wert .mono { font-size: 13px; color: var(--tinte-2); }
+.pr-wert strong { font: 600 clamp(32px, 4vw, 44px)/1 var(--sans); letter-spacing: -.02em; color: var(--tinte); }
+.pr-unter { font: 400 14px/1.5 var(--sans); color: var(--tinte-2); }
+.pr-text, .pr-ergebnis .sc-hinweis, .pr-knopf { grid-column: 1 / -1; }
+.pr-text { margin: 0; max-width: 72ch; font: 400 16px/1.55 var(--sans); color: var(--tinte); }
+.pr-knopf { justify-self: start; }
+
 /* ---------- Live-Feld der Rechenzentrums-Demo (/rechenzentrum, /en/data-center), components/TwinLive.astro ---------- */
 :root { --tw-gut: #2B6A3B; --tw-mittel: #8A5A00; --tw-schlecht: #A3372A; }
 html[data-theme="dark"] { --tw-gut: #8FD19E; --tw-mittel: #F2C46B; --tw-schlecht: #F29B8C; }

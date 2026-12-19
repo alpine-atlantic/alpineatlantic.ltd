@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Services', href: '/en#leistungen' },
     ],
-    current: '05 · Automotive Software',
+    current: '02 · Automotive Software',
   },
   hero: {
     title: 'Engineering & Automotive Software: Technology You Can Rely On',

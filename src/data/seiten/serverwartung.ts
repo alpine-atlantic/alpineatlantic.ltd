@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '06 · Serverwartung',
+    current: '07 · Serverwartung',
   },
   hero: {
     title: 'Serverwartung für Onlineshops und Websites',

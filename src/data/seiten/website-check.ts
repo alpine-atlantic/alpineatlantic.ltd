@@ -19,7 +19,7 @@ const seite: SubPage = {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '07 · Website-Check',
+    current: '08 · Website-Check',
   },
   hero: {
     title: 'Kostenloser Website-Check: Fehler finden, bevor sie teuer werden',

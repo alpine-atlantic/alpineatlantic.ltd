@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Services', href: '/en#leistungen' },
     ],
-    current: '03 · Web Development',
+    current: '05 · Web Development',
   },
   hero: {
     title: 'Websites, Online Stores, CRM & Apps – All from One Team',

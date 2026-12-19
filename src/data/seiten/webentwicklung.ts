@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '03 · Webentwicklung',
+    current: '05 · Webentwicklung',
   },
   hero: {
     title: 'Website, Shop, CRM & App – Entwicklung aus einer Hand',

@@ -14,7 +14,7 @@ const seite: SubPage = {
   pathline: {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
-      { label: '03 · Webentwicklung', href: '/webentwicklung' },
+      { label: '05 · Webentwicklung', href: '/webentwicklung' },
     ],
     current: 'Shopware',
   },
@@ -142,6 +142,7 @@ const seite: SubPage = {
             [{ text: 'Zahlung:', strong: true }, ' Anbieter wie PayPal, Mollie, Stripe oder Klarna sauber eingebunden'],
             [{ text: 'Versand:', strong: true }, ' Etiketten und Sendungsverfolgung mit DHL, Österreichischer Post, DPD oder GLS'],
             [{ text: 'Marktplätze:', strong: true }, ' Produkte und Bestellungen mit Amazon, eBay oder Kaufland abgleichen'],
+            [{ text: 'Affiliate-Netzwerke:', strong: true }, ' Provisionen mit Retouren und Stornos abgleichen – mehr unter ', { text: 'Affiliate-Provisionen prüfen', href: '/affiliate-provisionen' }],
             [{ text: 'Buchhaltung:', strong: true }, ' Rechnungen und Zahlungen für Steuerberatung und DATEV aufbereiten'],
           ],
         },

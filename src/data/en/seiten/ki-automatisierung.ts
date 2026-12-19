@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Services', href: '/en#leistungen' },
     ],
-    current: '02 · AI Automation',
+    current: '04 · AI Automation',
   },
   hero: {
     title: 'AI Automation for SMEs: No More Busywork',

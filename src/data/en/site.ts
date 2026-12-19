@@ -109,6 +109,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string; unter?
       { label: 'AI automation', href: '/en/ai-automation', hint: 'Quotes, invoices, documents' },
       { label: 'Website, shop, CRM & app', href: '/en/web-development', hint: 'Websites: pay on completion' },
       { label: 'Shopware', href: '/en/shopware', hint: 'Shopware 6, migration from Shopware 5, plugins', unter: true },
+      { label: 'Affiliate commission checks', href: '/en/affiliate-commissions', hint: 'Matched against returns and cancellations', unter: true },
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
       { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },

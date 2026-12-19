@@ -14,7 +14,7 @@ const seite: SubPage = {
   pathline: {
     links: [
       { label: 'Services', href: '/en#leistungen' },
-      { label: '03 · Web Development', href: '/en/web-development' },
+      { label: '05 · Web Development', href: '/en/web-development' },
     ],
     current: 'Shopware',
   },
@@ -142,6 +142,7 @@ const seite: SubPage = {
             [{ text: 'Payment:', strong: true }, ' providers such as PayPal, Mollie, Stripe or Klarna, cleanly integrated'],
             [{ text: 'Shipping:', strong: true }, ' labels and shipment tracking with DHL, Austrian Post, DPD or GLS'],
             [{ text: 'Marketplaces:', strong: true }, ' sync products and orders with Amazon, eBay or Kaufland'],
+            [{ text: 'Affiliate networks:', strong: true }, ' reconcile commissions with returns and cancellations – see ', { text: 'affiliate commission checks', href: '/en/affiliate-commissions' }],
             [{ text: 'Accounting:', strong: true }, ' invoices and payments prepared for your tax advisor and DATEV'],
           ],
         },

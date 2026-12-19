@@ -11,6 +11,7 @@ import Icon from './Icon.astro';
 import Sicherheitscheck from './Sicherheitscheck.astro';
 import TwinLive from './TwinLive.astro';
 import PhpPruefer from './PhpPruefer.astro';
+import ProvisionsRechner from './ProvisionsRechner.astro';
 import type { SubPage } from '../data/types';
 import { inhalte } from '../inhalte';
 import { breadcrumbList, service, article } from '../lib/schema';
@@ -66,6 +67,7 @@ const schema = [
   {s.werkzeug === 'ruf' && <Sicherheitscheck art="ruf" />}
   {s.werkzeug === 'twin' && <TwinLive />}
   {s.werkzeug === 'php' && <PhpPruefer />}
+  {s.werkzeug === 'provision' && <ProvisionsRechner />}
 
   <section class="container sublayout" aria-label={s.layoutLabel}>
     <aside class="subnav">

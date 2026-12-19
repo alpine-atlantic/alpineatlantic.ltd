@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '02 · KI-Automatisierung',
+    current: '04 · KI-Automatisierung',
   },
   hero: {
     title: 'KI-Automatisierung für KMU: Schluss mit Routinearbeit',

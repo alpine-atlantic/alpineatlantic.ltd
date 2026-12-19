@@ -26,6 +26,7 @@ export const seitenPaare: [de: string, en: string][] = [
   ['/ki-automatisierung', '/en/ai-automation'],
   ['/webentwicklung', '/en/web-development'],
   ['/shopware', '/en/shopware'],
+  ['/affiliate-provisionen', '/en/affiliate-commissions'],
   ['/serverwartung', '/en/server-maintenance'],
   ['/website-check', '/en/website-check'],
   ['/sicherheitscheck', '/en/security-check'],
