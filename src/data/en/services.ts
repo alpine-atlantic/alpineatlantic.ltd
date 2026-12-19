@@ -31,7 +31,7 @@ export const services: Service[] = [
     title: 'Engineering & automotive software',
     icon: 'tool',
     page: '/en/automotive-software',
-    footerLabel: 'Automotive software',
+    footerLabel: 'Engineering & automotive',
     text: 'Engineering for automation projects of every size – from small jobs to large plants. Plus software for the automotive sector: designed, built and thoroughly tested.',
     cta: { label: 'Learn more', href: '/en/automotive-software', ariaLabel: 'Learn more: engineering and automotive software' },
   },

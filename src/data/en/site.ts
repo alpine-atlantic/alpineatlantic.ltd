@@ -113,7 +113,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string; unter?
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
       { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
-      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, quantum safety – instantly', unter: true },
+      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, DNS – instantly', unter: true },
       { label: 'Is this site safe?', href: '/en/website-safety-check', hint: 'Do Google or antivirus tools warn?', unter: true },
       { label: 'IT services & support', href: '/en#kontakt', hint: 'Emergency hotline for downtime' },
     ],

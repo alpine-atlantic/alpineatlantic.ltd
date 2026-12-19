@@ -62,7 +62,7 @@ export const services: Service[] = [
     title: 'Engineering & Automotive-Software',
     icon: 'tool',
     page: '/automotive-software',
-    footerLabel: 'Automotive-Software',
+    footerLabel: 'Engineering & Automotive',
     text: 'Engineering für Automatisierungsprojekte jeder Größe – vom Kleinprojekt bis zur Großanlage. Dazu Software für den Automotive-Bereich: konzipiert, umgesetzt, gründlich getestet.',
     cta: { label: 'Mehr erfahren', href: '/automotive-software', ariaLabel: 'Mehr erfahren: Engineering und Automotive-Software' },
   },

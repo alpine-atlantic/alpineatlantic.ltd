@@ -70,7 +70,7 @@ export const wegweiser = {
     {
       frage: 'We don’t know how secure our website is',
       titel: 'Check it yourself first – free, in seconds',
-      text: 'Our security check shows the state of your certificate, encryption, security headers and DNS, and whether your server already connects quantum-safely. For cookie banners, legal notice and privacy policy there is our website check.',
+      text: 'Our security check shows the state of your certificate, encryption, security headers and DNS. For cookie banners, legal notice and privacy policy there is our website check.',
       abrechnung: 'Both checks free, fixes at a fixed price',
       links: [
         { label: 'Security check', href: '/en/security-check' },

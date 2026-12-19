@@ -9,8 +9,8 @@ import type { SubPage } from '../types';
 
 const seite: SubPage = {
   path: '/sicherheitscheck',
-  title: 'Website-Sicherheitscheck: TLS und Quantensicherheit | Alpine Atlantic',
-  description: 'Kostenloser Sicherheitscheck für Ihre Website: Verschlüsselung, Zertifikat, HTTPS, Sicherheits-Header und quantensicherer Schlüsselaustausch – Ergebnis in Sekunden.',
+  title: 'Website-Sicherheitscheck: TLS, Header, DNS | Alpine Atlantic',
+  description: 'Kostenloser Sicherheitscheck für Ihre Website: Verschlüsselung, Zertifikat, HTTPS, Sicherheits-Header und DNS – Ergebnis in Sekunden.',
   waText: 'Hallo! Ich habe den Sicherheitscheck für meine Website gemacht und würde das Ergebnis gerne besprechen.',
   breadcrumb: [{ name: 'Leistungen', href: '/#leistungen' }],
   breadcrumbName: 'Sicherheitscheck',

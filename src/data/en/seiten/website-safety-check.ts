@@ -125,7 +125,7 @@ const seite: SubPage = {
         {
           type: 'related',
           links: [
-            { label: 'Free security check (TLS, headers, quantum safety)', href: '/en/security-check' },
+            { label: 'Free security check (TLS, headers, DNS)', href: '/en/security-check' },
             { label: 'Free website check (legal notice, cookies, privacy)', href: '/en/website-check' },
             { label: 'Server maintenance: updates, backups, monitoring', href: '/en/server-maintenance' },
           ],

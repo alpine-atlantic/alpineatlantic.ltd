@@ -14,7 +14,7 @@ const seite: SubPage = {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '02 · Automotive-Software',
+    current: '02 · Engineering & Automotive',
   },
   hero: {
     title: 'Engineering & Automotive-Software: Technik, die trägt',

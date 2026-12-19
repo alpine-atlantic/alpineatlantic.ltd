@@ -161,7 +161,7 @@ export const serviceMenu: { title: string; links: (Link & { hint: string; unter?
       { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo', hint: 'Gefunden werden – auch in KI-Antworten' },
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },
       { label: 'Website-Check', href: '/website-check', hint: 'Kostenlos und unverbindlich' },
-      { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, Quantensicherheit – sofort', unter: true },
+      { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, DNS – sofort', unter: true },
       { label: 'Website prüfen', href: '/website-pruefen', hint: 'Warnen Google oder Virenscanner?', unter: true },
       { label: 'IT-Dienstleister & Support', href: '/#kontakt', hint: 'Notfall-Hotline bei Stillstand' },
     ],

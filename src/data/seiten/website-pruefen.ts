@@ -137,7 +137,7 @@ const seite: SubPage = {
         {
           type: 'related',
           links: [
-            { label: 'Kostenloser Sicherheitscheck (TLS, Header, Quantensicherheit)', href: '/sicherheitscheck' },
+            { label: 'Kostenloser Sicherheitscheck (TLS, Header, DNS)', href: '/sicherheitscheck' },
             { label: 'Kostenloser Website-Check (Impressum, Cookies, Datenschutz)', href: '/website-check' },
             { label: 'Serverwartung: Updates, Backups, Überwachung', href: '/serverwartung' },
           ],

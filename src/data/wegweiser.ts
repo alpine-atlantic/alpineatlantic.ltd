@@ -86,7 +86,7 @@ export const wegweiser = {
     {
       frage: 'Wir wissen nicht, wie sicher unsere Website ist',
       titel: 'Erst selbst prüfen – kostenlos, in Sekunden',
-      text: 'Unser Sicherheitscheck zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht und ob Ihr Server schon quantensicher verbindet. Für Cookie-Banner, Impressum und Datenschutzerklärung gibt es den Website-Check.',
+      text: 'Unser Sicherheitscheck zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht. Für Cookie-Banner, Impressum und Datenschutzerklärung gibt es den Website-Check.',
       abrechnung: 'Beide Checks kostenlos, Behebung zum Festpreis',
       links: [
         { label: 'Sicherheitscheck', href: '/sicherheitscheck' },
