@@ -27,7 +27,7 @@ export const sections = [
   },
   { id: 'branchen', titleId: 'branchen-title', label: 'Branchen', title: 'Wo wir zu Hause sind', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Passen wir zusammen?', title: 'Ehrlich vorab: für wen wir arbeiten' },
-  { id: 'ablauf', titleId: 'ablauf-title', label: 'Ablauf', title: 'So läuft eine Zusammenarbeit', className: 'band band-ton' },
+  { id: 'ablauf', titleId: 'ablauf-title', label: 'Ablauf', title: 'So läuft eine Zusammenarbeit', lead: 'Wir arbeiten remote: Besprechungen per Video oder Telefon, Zugriff auf Ihre Systeme über gesicherte Verbindungen.', className: 'band band-ton' },
   {
     id: 'preise',
     titleId: 'preise-title',

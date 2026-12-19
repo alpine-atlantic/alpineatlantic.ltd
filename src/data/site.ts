@@ -72,7 +72,6 @@ export const site = {
     image: '/assets/ambrosius-portrait-quadrat.jpg',
     description:
       'IT-Dienstleister für kleine und mittlere Betriebe: SPS-Programmierung, Software-Entwicklung, KI-Automatisierung, Website-, Shop- und App-Entwicklung, SEO, Engineering & Automotive-Software, Rechenzentrum & digitaler Zwilling, technischer Support mit Notfall-Hotline bei Stillstand.',
-    openingHours: 'Mo-Su 00:00-24:00',
     priceRange: '$$',
     knowsLanguage: ['de', 'en'],
     areaServed: ['Österreich', 'Deutschland', 'Schweiz'],

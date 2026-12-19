@@ -132,7 +132,7 @@ export const sections = [
   },
   { id: 'branchen', titleId: 'branchen-title', label: 'Industries', title: 'Where we feel at home', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Are we a good fit?', title: 'Honest up front: who we work for' },
-  { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', className: 'band band-ton' },
+  { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', lead: 'We work remotely: meetings by video or phone, access to your systems via secure connections.', className: 'band band-ton' },
   {
     id: 'preise',
     titleId: 'preise-title',
