@@ -58,7 +58,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
               {serviceMenu.map((g) => (
                 <div class="nav-group">
                   <span class="mono">{g.title}</span>
-                  {g.links.map((l) => <a href={l.href}><span class="nav-label">{l.label}</span><span class="nav-hint">{l.hint}</span></a>)}
+                  {g.links.map((l) => <a href={l.href} class={l.unter ? 'nav-unter' : undefined}><span class="nav-label">{l.label}</span><span class="nav-hint">{l.hint}</span></a>)}
                 </div>
               ))}
               <a class="nav-all" href={href(header.menuAllServices.href)}>{header.menuAllServices.label}<Icon name="arrow-right" class="ico-go" /></a>
@@ -85,7 +85,7 @@ const einfacheLinks = nav.filter((n) => !n.dropdown);
         <div class="mnav-panel">
           <div class="mnav-group">
             <span class="mono">{header.menuGroups.services}</span>
-            {serviceMenu.flatMap((g) => g.links).map((l) => <a href={l.href}>{l.label}</a>)}
+            {serviceMenu.flatMap((g) => g.links).map((l) => <a href={l.href} class={l.unter ? 'mnav-unter' : undefined}>{l.label}</a>)}
           </div>
           <div class="mnav-group">
             <span class="mono">{header.menuGroups.branches}</span>

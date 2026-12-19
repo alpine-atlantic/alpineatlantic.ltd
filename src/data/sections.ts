@@ -44,7 +44,7 @@ export const sections = [
     titleId: 'kontakt-title',
     label: 'Kontakt',
     title: 'Kostenlose Erstberatung',
-    lead: 'Schildern Sie kurz Ihr Anliegen – wir melden uns innerhalb von 24 Stunden mit einer ehrlichen Einschätzung. Bei Anlagenstillstand erreichen Sie uns sofort per Telefon oder WhatsApp.',
+    lead: 'Schildern Sie kurz Ihr Anliegen – wir melden uns innerhalb von 24 Stunden mit einer ehrlichen Einschätzung. Bei Anlagenstillstand und für Wartungskunden erreichen Sie uns im Notfall rund um die Uhr per Telefon oder WhatsApp.',
     className: 'contact',
   },
 ] as const satisfies readonly SectionMeta[];

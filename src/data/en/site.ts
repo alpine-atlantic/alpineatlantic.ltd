@@ -26,7 +26,7 @@ export const site = {
   schema: {
     ...de.schema,
     description:
-      'IT services for small and medium-sized businesses: PLC programming, software development, AI automation, website, shop and app development, SEO, engineering & automotive software, 24/7 technical support.',
+      'IT services for small and medium-sized businesses: PLC programming, software development, AI automation, website, shop and app development, SEO, engineering & automotive software, data center digital twin, technical support with an emergency hotline for downtime.',
     areaServed: ['Austria', 'Germany', 'Switzerland'],
     offerCatalogName: 'Services',
   },
@@ -43,7 +43,7 @@ export const ui = {
     'Software and engineering services for small and medium-sized businesses in Austria, Germany and Switzerland.',
   waFloat: 'WhatsApp',
   /** Light/dark switch: the visible word is the target mode; screen readers get the fixed name “aria” plus pressed/not pressed */
-  theme: { dark: 'Dark', light: 'Light', aria: 'Dark mode' },
+  theme: { dark: 'Dark mode', light: 'Light mode', ariaDark: 'Switch to the dark color scheme', ariaLight: 'Switch to the light color scheme' },
   waAria: `Message us on WhatsApp: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Language switch */
@@ -79,7 +79,7 @@ export const ui = {
 /** Header: info bar (desktop only), logo, mobile menu. */
 export const header = {
   topbar: {
-    available: 'Available 24/7',
+    available: 'Emergency hotline for downtime',
     check: { label: 'Free website check', href: '/en/website-check' } as Link,
   },
   menuOpen: 'Menu',
@@ -88,14 +88,17 @@ export const header = {
   call: 'Call',
 };
 
-/** “Services” dropdown: two groups with a short line per service. */
-export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[] = [
+/**
+ * “Services” dropdown: the same nine services in the same order as the home page and footer (services.ts).
+ * Entries with unter: true are subpages of the service above and appear indented.
+ */
+export const serviceMenu: { title: string; links: (Link & { hint: string; unter?: boolean })[] }[] = [
   {
     title: 'Industry & control engineering',
     links: [
       { label: 'PLC programming', href: '/en/plc-programming', hint: 'New builds, extensions, retrofits' },
-      { label: 'PLC troubleshooting', href: '/en/plc-troubleshooting', hint: 'Machine down? Help around the clock' },
-      { label: 'External PLC programmer', href: '/en/plc-programmer', hint: 'Extra capacity when you need it' },
+      { label: 'PLC troubleshooting', href: '/en/plc-troubleshooting', hint: 'Machine down? Help around the clock', unter: true },
+      { label: 'External PLC programmer', href: '/en/plc-programmer', hint: 'Extra capacity when you need it', unter: true },
       { label: 'Engineering & automotive', href: '/en/automotive-software', hint: 'From small jobs to large plants' },
       { label: 'Data center digital twin', href: '/en/data-center', hint: 'Simulation and live monitoring' },
     ],
@@ -105,12 +108,13 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
     links: [
       { label: 'AI automation', href: '/en/ai-automation', hint: 'Quotes, invoices, documents' },
       { label: 'Website, shop, CRM & app', href: '/en/web-development', hint: 'Websites: pay on completion' },
-      { label: 'Shopware', href: '/en/shopware', hint: 'Shopware 6, migration from Shopware 5, plugins' },
+      { label: 'Shopware', href: '/en/shopware', hint: 'Shopware 6, migration from Shopware 5, plugins', unter: true },
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
       { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
-      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, quantum safety – instantly' },
-      { label: 'Is this site safe?', href: '/en/website-safety-check', hint: 'Do Google or antivirus tools warn?' },
+      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, quantum safety – instantly', unter: true },
+      { label: 'Is this site safe?', href: '/en/website-safety-check', hint: 'Do Google or antivirus tools warn?', unter: true },
+      { label: 'IT services & support', href: '/en#kontakt', hint: 'Emergency hotline for downtime' },
     ],
   },
 ];

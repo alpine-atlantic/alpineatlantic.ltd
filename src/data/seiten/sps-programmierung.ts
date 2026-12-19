@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/sps-programmierung',
   title: 'SPS-Programmierung & Steuerungstechnik | Alpine Atlantic',
-  description: 'SPS-Programmierung vom Dienstleister: Neuentwicklung, Erweiterung, Fehlersuche und Doku von Steuerungen. Festpreis nach Analyse, 24h erreichbar.',
+  description: 'SPS-Programmierung vom Dienstleister: Neuentwicklung, Erweiterung, Fehlersuche und Doku von Steuerungen. Festpreis nach Analyse, Notfall-Hotline bei Stillstand.',
   waText: 'Hallo! Ich habe eine Frage zur SPS-Programmierung.',
   breadcrumb: [
     { name: 'Leistungen', href: '/#leistungen' },
@@ -18,13 +18,13 @@ const seite: SubPage = {
   },
   hero: {
     title: 'SPS-Programmierung: Steuerungen entwickeln, erweitern, retten',
-    lead: 'Ob Neuentwicklung, Erweiterung einer bestehenden Anlage oder Fehlersuche unter Zeitdruck: Wir programmieren speicherprogrammierbare Steuerungen für Maschinen und Anlagen – sauber dokumentiert, zum Festpreis und mit Support rund um die Uhr.',
+    lead: 'Ob Neuentwicklung, Erweiterung einer bestehenden Anlage oder Fehlersuche unter Zeitdruck: Wir programmieren speicherprogrammierbare Steuerungen für Maschinen und Anlagen – sauber dokumentiert, zum Festpreis und bei Stillstand rund um die Uhr erreichbar.',
   },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Festpreis nach Analyse' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {
@@ -154,7 +154,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Support.', strong: true },
-              ' Danach sind wir erreichbar – auch nachts und am Wochenende, wenn es sein muss.',
+              ' Danach sind wir für Sie da – bei Stillstand rund um die Uhr, auch am Wochenende.',
             ],
           ],
         },

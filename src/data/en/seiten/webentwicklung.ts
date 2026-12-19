@@ -28,7 +28,7 @@ const seite: SubPage = {
     { label: 'Price', value: 'Fixed price after initial consultation' },
     { label: 'Payment', value: 'For websites: on completion' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {
@@ -140,7 +140,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'After the free initial consultation, you receive a concept with a clear scope, timeline and fixed price. You see progress updates throughout development – and after launch, we don’t leave you on your own: maintenance, extensions and 24h support are included if you want them.',
+          text: 'After the free initial consultation, you receive a concept with a clear scope, timeline and fixed price. You see progress updates throughout development – and after launch, we don’t leave you on your own: maintenance and extensions if you want them, with an around-the-clock emergency hotline for maintenance clients.',
         },
         {
           type: 'p',

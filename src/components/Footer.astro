@@ -27,7 +27,7 @@ interface Props {
   waFloat?: boolean;
 }
 
-const { site, ui, footer, allServices, footerExtra, branches, home } = inhalte(Astro.url);
+const { site, ui, footer, allServices, branches, home } = inhalte(Astro.url);
 const {
   onHome = false,
   current = [],
@@ -37,8 +37,11 @@ const {
 } = Astro.props;
 const href = (h: string) => homeHref(h, onHome, home);
 const andere = gegenstueck(current[0] ?? Astro.url.pathname)?.href ?? (home === '/' ? '/en' : '/');
-const serviceLinks = [...allServices.filter((s) => s.page && s.footerLabel), ...footerExtra];
-const footerHrefs = [...serviceLinks.map((s) => s.page), ...branches.map((b) => b.href), ...footer.legal.map((l) => l.href)];
+/** Dieselben Leistungen in derselben Reihenfolge wie auf der Startseite; ohne eigene Seite zählt footerHref (z. B. Kontakt). */
+const serviceLinks = allServices
+  .filter((s) => (s.page || s.footerHref) && s.footerLabel)
+  .map((s) => ({ href: (s.page ?? s.footerHref)!, label: s.footerLabel! }));
+const footerHrefs = [...serviceLinks.map((s) => s.href), ...branches.map((b) => b.href), ...footer.legal.map((l) => l.href)];
 const aktiv = current.find((p) => footerHrefs.includes(p));
 const cur = (h: string) => (h === aktiv ? 'page' : undefined);
 /** Datenschutzauswahl gibt es nur, wenn eine Reichweitenmessung eingerichtet ist */
@@ -65,7 +68,7 @@ const mitAuswahl = Boolean(site.analyticsToken);
       <div class="footer-col footer-col-services">
         <h2 class="footer-heading">{footer.headings.services}</h2>
         <ul>
-          {serviceLinks.map((s) => <li><a href={s.page} aria-current={cur(s.page!)}>{s.footerLabel}</a></li>)}
+          {serviceLinks.map((s) => <li><a href={s.href} aria-current={cur(s.href)}>{s.label}</a></li>)}
         </ul>
         <a href={href(footer.allServices.href)} class="footer-pill">{footer.allServices.label}<Icon name="arrow-right" class="ico-go" /></a>
       </div>

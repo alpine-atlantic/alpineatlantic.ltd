@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Preis', value: 'Monatlicher Festpreis nach Bestandsaufnahme' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {
@@ -90,7 +90,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Notfallhilfe:', strong: true },
-              ' Fällt der Shop aus oder wurde er angegriffen, sind wir erreichbar – auch nachts und am Wochenende',
+              ' Fällt der Shop aus oder wurde er angegriffen, sind wir für Wartungskunden im Notfall rund um die Uhr erreichbar',
             ],
             [
               { text: 'Monatlicher Bericht:', strong: true },
@@ -213,7 +213,7 @@ const seite: SubPage = {
     },
     {
       q: 'Was passiert, wenn der Shop nachts ausfällt?',
-      a: 'Die Überwachung meldet den Ausfall, und wir kümmern uns – auch nachts und am Wochenende. Welche Reaktionszeit gilt, legen wir im Wartungsvertrag schriftlich fest.',
+      a: 'Die Überwachung meldet den Ausfall, und wir kümmern uns – für Wartungskunden im Notfall rund um die Uhr. Welche Reaktionszeit gilt, legen wir im Wartungsvertrag schriftlich fest.',
     },
   ],
   faqInToc: true,

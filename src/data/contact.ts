@@ -51,7 +51,7 @@ export const contact = {
   },
   email: { tag: 'E-Mail', subject: 'Kostenlose Erstberatung' },
   phone: { tag: 'Telefon' },
-  whatsapp: { tag: 'WhatsApp', hint: 'Rund um die Uhr, auch am Wochenende.' },
+  whatsapp: { tag: 'WhatsApp', hint: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr.' },
   person: { tag: 'Ihr Ansprechpartner', name: `${site.founder.name}, ${site.founder.roleDe}` },
 
   /** Meldungen des Formularskripts. */

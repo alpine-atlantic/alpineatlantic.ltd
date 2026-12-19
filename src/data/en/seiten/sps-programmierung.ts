@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/plc-programming',
   title: 'PLC Programming & Control Engineering | Alpine Atlantic',
-  description: 'PLC programming services: new development, extensions, troubleshooting and documentation of control systems. Fixed price after analysis, available 24/7.',
+  description: 'PLC programming services: new development, extensions, troubleshooting and documentation of control systems. Fixed price after analysis, emergency hotline for downtime.',
   waText: 'Hello! I have a question about PLC programming.',
   breadcrumb: [
     { name: 'Services', href: '/en#leistungen' },
@@ -18,13 +18,13 @@ const seite: SubPage = {
   },
   hero: {
     title: 'PLC Programming: Build, Extend and Rescue Control Systems',
-    lead: 'Whether it’s new development, extending an existing machine or tracking down a fault against the clock: we program programmable logic controllers for machines and plants – cleanly documented, at a fixed price and with round-the-clock support.',
+    lead: 'Whether it’s new development, extending an existing machine or tracking down a fault against the clock: we program programmable logic controllers for machines and plants – cleanly documented, at a fixed price, and reachable around the clock if a machine is down.',
   },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Fixed price after analysis' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {
@@ -154,7 +154,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Support.', strong: true },
-              ' After that, we’re available – at night and on weekends too, if need be.',
+              ' After that, we’re there for you – around the clock if a machine is down, weekends included.',
             ],
           ],
         },

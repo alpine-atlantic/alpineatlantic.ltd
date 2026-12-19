@@ -27,7 +27,7 @@ export const wegweiser = {
     {
       frage: 'Die Anlage steht, die Steuerung meldet einen Fehler',
       titel: 'Fehlersuche per Fernzugriff – rund um die Uhr',
-      text: 'Über einen gesicherten Fernwartungszugang schauen wir meist noch am selben Tag online auf Ihre Steuerung, sonst kommen wir vor Ort. Erreichbar auch nachts und am Wochenende.',
+      text: 'Über einen gesicherten Fernwartungszugang schauen wir meist noch am selben Tag online auf Ihre Steuerung, sonst kommen wir vor Ort. Bei Stillstand erreichbar rund um die Uhr, auch am Wochenende.',
       abrechnung: 'Nach Aufwand, Stundensatz vor dem Einsatz',
       links: [{ label: 'SPS-Fehlersuche', href: '/sps-fehlersuche' }],
       telefon: true,
@@ -152,7 +152,7 @@ export const hinweise = {
   sicherheitscheck: {
     tag: 'Kostenlos · ohne Anmeldung',
     titel: 'Wie sicher ist Ihre Website?',
-    text: 'Zertifikat, Verschlüsselung, Sicherheits-Header, DNS und Quantensicherheit: Unser Sicherheitscheck zeigt das Ergebnis in wenigen Sekunden.',
+    text: 'Zertifikat, Verschlüsselung, Sicherheits-Header und DNS: Unser Sicherheitscheck zeigt das Ergebnis in wenigen Sekunden.',
     link: { label: 'Website prüfen', href: '/sicherheitscheck' },
   },
   websiteCheck: {

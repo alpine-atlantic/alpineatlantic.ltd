@@ -35,6 +35,6 @@ export const hero = {
   promises: [
     { icon: 'tag', title: 'Fixed price', text: 'A quote before we start, no extras without your OK.' },
     { icon: 'user', title: 'One contact', text: 'The same person from the first call to ongoing support.' },
-    { icon: 'clock', title: 'Available 24/7', text: 'When a line is down, every hour counts – weekends included.' },
+    { icon: 'clock', title: 'Emergency hotline for downtime', text: 'Around the clock if a machine is down and for maintenance clients. We answer inquiries within 24 hours.' },
   ] as { icon: IconName; title: string; text: string }[],
 };

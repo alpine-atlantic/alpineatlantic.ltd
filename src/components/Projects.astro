@@ -11,10 +11,10 @@ const { projects, projectLabel, factLabels } = inhalte(Astro.url);
 <Section id="projekte">
   <div class="projects">
     {projects.map((p, i) => (
-      <article class="project">
-        <div class="project-media">
+      <article class:list={['project', { 'project-kurz': !p.image }]}>
+        {p.image && <div class="project-media">
           <Img image={p.image} />
-        </div>
+        </div>}
         <div class="project-text">
           <span class="mono">{projectLabel} {pad(i + 1)}</span>
           <h3>{p.title}</h3>
@@ -24,6 +24,7 @@ const { projects, projectLabel, factLabels } = inhalte(Astro.url);
             <dt>{factLabels.leistung}</dt><dd>{p.leistung}</dd>
             <dt>{factLabels.website}</dt><dd><a href={p.website.href} target="_blank" rel="noopener">{p.website.label}<Icon name="arrow-ext" /></a></dd>
           </dl>
+          {p.verweis && <a href={p.verweis.href} class="textlink">{p.verweis.label}<Icon name="arrow-right" class="ico-go" /></a>}
         </div>
       </article>
     ))}

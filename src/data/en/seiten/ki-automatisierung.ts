@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Price', value: 'Fixed price after initial consultation' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {
@@ -102,7 +102,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'It starts with a free consultation: we listen to where your time is being lost. Then you receive a concept with a fixed price. Once it’s built, we test it together in your real day-to-day operations – and stay by your side with our 24h support.',
+          text: 'It starts with a free consultation: we listen to where your time is being lost. Then you receive a concept with a fixed price. Once it’s built, we test it together in your real day-to-day operations – and stay by your side – with an around-the-clock emergency hotline for maintenance clients.',
         },
       ],
     },

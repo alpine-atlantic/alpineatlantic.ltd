@@ -8,6 +8,8 @@ export interface Service {
   page?: string;
   /** Kurzname in der Fußzeile; ohne Angabe erscheint die Leistung dort nicht. */
   footerLabel?: string;
+  /** Ziel in Fußzeile und Menü, wenn die Leistung keine eigene Seite hat (z. B. Kontakt-Anker). */
+  footerHref?: string;
   /** Abweichender Name im Schema.org-Markup. */
   schemaName?: string;
   text: Rich;
@@ -33,7 +35,7 @@ export const focusService: FocusService = {
   text: 'Komplexe Steuerungen programmieren, erweitern oder Fehler beheben: Wir entwickeln SPS-Anwendungen für Maschinen und Anlagen und bringen stillstehende Steuerungen wieder zum Laufen – zuverlässig, dokumentiert und mit Festpreis nach Analyse.',
   bullets: [
     'Neuentwicklung, Erweiterung und Modernisierung bestehender Anlagen',
-    'Fehlersuche per Fernzugriff oder vor Ort – rund um die Uhr',
+    'Fehlersuche per Fernzugriff oder vor Ort – bei Stillstand rund um die Uhr',
     'Visualisierung (HMI), Nachdokumentation, Anbindung an ERP und Cloud',
     'Externer SPS-Programmierer, wenn Ihr Team ausgelastet ist',
   ],
@@ -56,6 +58,22 @@ export const focusService: FocusService = {
 };
 
 export const services: Service[] = [
+  {
+    title: 'Engineering & Automotive-Software',
+    icon: 'tool',
+    page: '/automotive-software',
+    footerLabel: 'Automotive-Software',
+    text: 'Engineering für Automatisierungsprojekte jeder Größe – vom Kleinprojekt bis zur Großanlage. Dazu Software für den Automotive-Bereich: konzipiert, umgesetzt, gründlich getestet.',
+    cta: { label: 'Mehr erfahren', href: '/automotive-software', ariaLabel: 'Mehr erfahren: Engineering und Automotive-Software' },
+  },
+  {
+    title: 'Rechenzentrum & digitaler Zwilling',
+    icon: 'activity',
+    page: '/rechenzentrum',
+    footerLabel: 'Rechenzentrum & digitaler Zwilling',
+    text: 'Digitaler Zwilling für Ihr Rechenzentrum: Stromkette, USV, Kühlung und PUE simulieren, Anlagen per SNMP nur lesend überwachen und bei Störungen alarmieren. Mit Live-Demo.',
+    cta: { label: 'Mehr erfahren', href: '/rechenzentrum', ariaLabel: 'Mehr erfahren: Rechenzentrum und digitaler Zwilling' },
+  },
   {
     title: 'KI-Automatisierung',
     icon: 'cpu',
@@ -84,14 +102,6 @@ export const services: Service[] = [
     cta: { label: 'Mehr erfahren', href: '/webentwicklung#seo', ariaLabel: 'Mehr erfahren: SEO, GEO und Backlinks' },
   },
   {
-    title: 'Engineering & Automotive-Software',
-    icon: 'tool',
-    page: '/automotive-software',
-    footerLabel: 'Automotive-Software',
-    text: 'Engineering für Automatisierungsprojekte jeder Größe – vom Kleinprojekt bis zur Großanlage. Dazu Software für den Automotive-Bereich: konzipiert, umgesetzt, gründlich getestet.',
-    cta: { label: 'Mehr erfahren', href: '/automotive-software', ariaLabel: 'Mehr erfahren: Engineering und Automotive-Software' },
-  },
-  {
     title: 'Serverwartung für Onlineshops & Websites',
     icon: 'server',
     page: '/serverwartung',
@@ -105,26 +115,23 @@ export const services: Service[] = [
     page: '/website-check',
     footerLabel: 'Website-Check (kostenlos)',
     text: [
-      'Cookie-Banner ohne „Ablehnen“-Knopf, unvollständiges Impressum, veralteter Link zur EU-Streitbeilegung: Wir prüfen Ihre Website auf häufige Fehler, die bis zu 50.000 € kosten können, und schicken Ihnen eine verständliche Mängelliste. ',
+      'Cookie-Banner ohne „Ablehnen“-Knopf, unvollständiges Impressum, veralteter Link zur EU-Streitbeilegung: Wir prüfen Ihre Website auf häufige Fehler, die zu Abmahnungen oder Bußgeldern führen können, und schicken Ihnen eine verständliche Mängelliste. ',
       { text: 'Kostenlos und unverbindlich.', strong: true },
     ],
     cta: { label: 'Mehr erfahren', href: '/website-check', ariaLabel: 'Mehr erfahren: kostenloser Website-Check' },
   },
   {
-    title: 'IT-Dienstleister & 24h technischer Support',
+    title: 'IT-Dienstleister & technischer Support',
     icon: 'headphones',
-    text: 'Wenn es klemmt, sind wir da – rund um die Uhr. Ob Website, Shop, Automatisierung oder Steuerung: ein Anruf, ein Ansprechpartner, auch nachts und am Wochenende.',
+    footerLabel: 'IT-Dienstleister & Support',
+    footerHref: '/#kontakt',
+    text: 'Ob Website, Shop, Automatisierung oder Steuerung: ein Ansprechpartner für alles. Anfragen beantworten wir innerhalb von 24 Stunden; bei Anlagenstillstand und für Wartungskunden sind wir im Notfall rund um die Uhr erreichbar.',
     cta: { label: 'Anfragen', href: '#kontakt', ariaLabel: 'Anfragen: IT-Betreuung und Support' },
   },
 ];
 
 /** Alle Leistungen in Reihenfolge – für Fußzeile und Schema.org. */
-export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'schemaName'>[] = [focusService, ...services];
-
-/** Nur in der Fußzeile (Spalte Leistungen, nach allServices): Seiten ohne eigene Zeile auf der Startseite. */
-export const footerExtra: { page: string; footerLabel: string }[] = [
-  { page: '/rechenzentrum', footerLabel: 'Rechenzentrum & digitaler Zwilling' },
-];
+export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'footerHref' | 'schemaName'>[] = [focusService, ...services];
 
 /** Nur im Schema.org-Angebotskatalog: SPS-Unterseiten, die auf der Startseite keine eigene Zeile haben. */
 export const catalogExtra: { title: string; page: string }[] = [

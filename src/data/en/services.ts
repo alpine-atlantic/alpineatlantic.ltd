@@ -11,7 +11,7 @@ export const focusService: FocusService = {
   text: 'Programming, extending or debugging complex control systems: we develop PLC applications for machines and plants and get stalled controls running again – reliably, documented, and at a fixed price after analysis.',
   bullets: [
     'New development, extension and modernization of existing plants',
-    'Troubleshooting remotely or on site – around the clock',
+    'Troubleshooting remotely or on site – around the clock if a machine is down',
     'Visualization (HMI), retrospective documentation, ERP and cloud integration',
     'An external PLC programmer when your team is at capacity',
   ],
@@ -27,6 +27,22 @@ export const focusService: FocusService = {
 };
 
 export const services: Service[] = [
+  {
+    title: 'Engineering & automotive software',
+    icon: 'tool',
+    page: '/en/automotive-software',
+    footerLabel: 'Automotive software',
+    text: 'Engineering for automation projects of every size – from small jobs to large plants. Plus software for the automotive sector: designed, built and thoroughly tested.',
+    cta: { label: 'Learn more', href: '/en/automotive-software', ariaLabel: 'Learn more: engineering and automotive software' },
+  },
+  {
+    title: 'Data center digital twin',
+    icon: 'activity',
+    page: '/en/data-center',
+    footerLabel: 'Data center digital twin',
+    text: 'A digital twin for your data center: simulate the power chain, UPS, cooling and PUE, monitor equipment read-only via SNMP and raise alerts when something fails. With a live demo.',
+    cta: { label: 'Learn more', href: '/en/data-center', ariaLabel: 'Learn more: data center digital twin' },
+  },
   {
     title: 'AI automation',
     icon: 'cpu',
@@ -55,14 +71,6 @@ export const services: Service[] = [
     cta: { label: 'Learn more', href: '/en/web-development#seo', ariaLabel: 'Learn more: SEO, GEO and backlinks' },
   },
   {
-    title: 'Engineering & automotive software',
-    icon: 'tool',
-    page: '/en/automotive-software',
-    footerLabel: 'Automotive software',
-    text: 'Engineering for automation projects of every size – from small jobs to large plants. Plus software for the automotive sector: designed, built and thoroughly tested.',
-    cta: { label: 'Learn more', href: '/en/automotive-software', ariaLabel: 'Learn more: engineering and automotive software' },
-  },
-  {
     title: 'Server maintenance for online shops & websites',
     icon: 'server',
     page: '/en/server-maintenance',
@@ -76,26 +84,23 @@ export const services: Service[] = [
     page: '/en/website-check',
     footerLabel: 'Website check (free)',
     text: [
-      'A cookie banner without a “Reject” button, an incomplete legal notice, an outdated link to EU dispute resolution: we check your website for common mistakes that can cost up to €50,000 and send you a clear list of issues. ',
+      'A cookie banner without a “Reject” button, an incomplete legal notice, an outdated link to EU dispute resolution: we check your website for common mistakes that can lead to legal warnings or fines, and send you a clear list of issues. ',
       { text: 'Free and without obligation.', strong: true },
     ],
     cta: { label: 'Learn more', href: '/en/website-check', ariaLabel: 'Learn more: free website check' },
   },
   {
-    title: 'IT services & 24/7 technical support',
+    title: 'IT services & technical support',
     icon: 'headphones',
-    text: 'When something gets stuck, we’re there – around the clock. Website, shop, automation or control system: one call, one contact, at night and on weekends too.',
+    footerLabel: 'IT services & support',
+    footerHref: '/en#kontakt',
+    text: 'Website, shop, automation or control system: one contact for everything. We answer inquiries within 24 hours; if a machine or plant is down, and for maintenance clients, we are reachable around the clock in an emergency.',
     cta: { label: 'Get in touch', href: '#kontakt', ariaLabel: 'Get in touch: IT support' },
   },
 ];
 
 /** All services in order – for footer and Schema.org. */
-export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'schemaName'>[] = [focusService, ...services];
-
-/** Footer only (services column, after allServices): pages without their own row on the home page. */
-export const footerExtra: { page: string; footerLabel: string }[] = [
-  { page: '/en/data-center', footerLabel: 'Data center digital twin' },
-];
+export const allServices: Pick<Service, 'title' | 'page' | 'footerLabel' | 'footerHref' | 'schemaName'>[] = [focusService, ...services];
 
 /** Schema.org offer catalog only: PLC subpages without their own row on the home page. */
 export const catalogExtra: { title: string; page: string }[] = [

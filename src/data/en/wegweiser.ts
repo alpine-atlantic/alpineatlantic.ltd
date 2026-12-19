@@ -11,7 +11,7 @@ export const wegweiser = {
     {
       frage: 'A machine is down and the controller shows an error',
       titel: 'Remote troubleshooting – around the clock',
-      text: 'Through a secure remote access connection we usually look at your controller online the same day; otherwise we come on site. Available at night and on weekends, too.',
+      text: 'Through a secure remote access connection we usually look at your controller online the same day; otherwise we come on site. If the machine is down, we are reachable around the clock, weekends included.',
       abrechnung: 'Time and materials, hourly rate stated before we start',
       links: [{ label: 'PLC troubleshooting', href: '/en/plc-troubleshooting' }],
       telefon: true,
@@ -121,7 +121,7 @@ export const hinweise = {
   sicherheitscheck: {
     tag: 'Free · no sign-up',
     titel: 'How secure is your website?',
-    text: 'Certificate, encryption, security headers, DNS and quantum safety: our security check shows the result within seconds.',
+    text: 'Certificate, encryption, security headers and DNS: our security check shows the result within seconds.',
     link: { label: 'Check a website', href: '/en/security-check' },
   },
   websiteCheck: {

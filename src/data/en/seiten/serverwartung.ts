@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Price', value: 'Fixed monthly price after an initial audit' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {
@@ -90,7 +90,7 @@ const seite: SubPage = {
             ],
             [
               { text: 'Emergency support:', strong: true },
-              ' if your store goes down or has been attacked, we’re reachable – even at night and on weekends',
+              ' if your store goes down or has been attacked, we’re reachable around the clock for maintenance clients in an emergency',
             ],
             [
               { text: 'Monthly report:', strong: true },
@@ -213,7 +213,7 @@ const seite: SubPage = {
     },
     {
       q: 'What happens if the store goes down at night?',
-      a: 'Monitoring reports the outage, and we take care of it – even at night and on weekends. The applicable response time is set out in writing in the maintenance contract.',
+      a: 'Monitoring reports the outage, and we take care of it – around the clock for maintenance clients in an emergency. The applicable response time is set out in writing in the maintenance contract.',
     },
   ],
   faqInToc: true,

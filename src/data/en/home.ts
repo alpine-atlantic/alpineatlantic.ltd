@@ -59,7 +59,7 @@ export const steps: { title: string; text: string }[] = [
   { title: 'Free consultation', text: 'We listen: where is time being lost, what should work better? Free and without obligation.' },
   { title: 'Concept & fixed price', text: 'You get a clear proposal with scope, schedule and fixed price – no surprises.' },
   { title: 'Implementation', text: 'We start with one session together, online or on site, and get every sign-up and verification done in one go. After that you see progress along the way and give feedback – until everything fits.' },
-  { title: 'Operation & support', text: 'We don’t leave you alone after launch: maintenance, extensions and 24/7 support.' },
+  { title: 'Operation & support', text: 'We don’t leave you alone after launch: maintenance and extensions, with an around-the-clock emergency hotline for maintenance clients.' },
 ];
 
 export const about = {
@@ -80,7 +80,7 @@ export const about = {
 export const faq: FaqItem[] = [
   {
     q: 'What does working with Alpine Atlantic cost?',
-    a: 'The initial consultation is free and without obligation. After that you receive a concept with a clear scope, schedule and fixed price – no surprises along the way.',
+    a: 'The initial consultation is free and without obligation. After that, billing depends on the task: a fixed price, time and materials at an hourly rate stated in advance (for example for PLC troubleshooting), or a monthly fixed price for operation and maintenance. In every case, what applies is set out in writing before we start.',
   },
   {
     q: 'Do you work with small businesses?',
@@ -92,7 +92,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How quickly will I get a reply?',
-    a: 'We respond to inquiries via the form, email or WhatsApp within 24 hours. For faults in running systems you can reach us around the clock.',
+    a: 'We answer inquiries via the form, email or WhatsApp within 24 hours. If a machine or plant is down, and for maintenance clients, we are reachable around the clock in an emergency.',
   },
   {
     q: 'Alpine Atlantic is a US LLC – which law governs the contract?',
@@ -100,7 +100,8 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How does invoicing work?',
-    a: 'You receive an invoice from Alpine Atlantic LLC in euros, payable by bank transfer. As a company outside the EU we do not charge VAT; for businesses in Austria, Germany and Switzerland the reverse-charge procedure applies, so you account for the tax yourself, as with other foreign service providers. Websites can be paid for on completion if you wish.',
+    // TODO STEUER: endgültige Formulierung nach Rücksprache mit dem Steuerberater (Betriebsstätte/Ort der Geschäftsleitung in AT? Reverse-Charge AT/DE, Bezugsteuer CH)
+    a: 'You receive an invoice from Alpine Atlantic LLC in euros, payable by bank transfer. How VAT is treated depends on where you are based and whether you act as a business; the exact details are shown on every invoice. Websites can be paid for on completion if you wish.',
   },
   {
     q: 'How do you comply with the GDPR – including for AI automation?',
@@ -110,7 +111,7 @@ export const faq: FaqItem[] = [
 
 export const faqHint = {
   title: 'Your question isn’t listed?',
-  text: 'Ask us directly. We reply within 24 hours – and around the clock for outages.',
+  text: 'Ask us directly. We reply within 24 hours – and around the clock in an emergency if a machine is down or you are a maintenance client.',
 };
 
 export const sections = [
@@ -148,7 +149,7 @@ export const sections = [
     titleId: 'kontakt-title',
     label: 'Contact',
     title: 'Free initial consultation',
-    lead: 'Briefly describe what you need – we’ll get back to you within 24 hours with an honest assessment. If a plant is down, reach us immediately by phone or WhatsApp.',
+    lead: 'Briefly describe what you need – we’ll get back to you within 24 hours with an honest assessment. If a machine or plant is down, or you are a maintenance client, you can reach us around the clock by phone or WhatsApp in an emergency.',
     className: 'contact',
   },
 ] as const satisfies readonly SectionMeta[];

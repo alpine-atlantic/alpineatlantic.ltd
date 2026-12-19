@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Preis', value: 'Festpreis nach Spezifikation' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {
@@ -109,7 +109,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Unser Hintergrund verbindet Steuerungstechnik mit moderner Software-Entwicklung. Deshalb können wir Projekte übernehmen, die zwischen den Disziplinen liegen – dort, wo der Maschinenbauer auf die IT zeigt und die IT auf den Maschinenbauer. Sie bekommen eine Lösung aus einer Hand, mit einem Ansprechpartner und Support rund um die Uhr.',
+          text: 'Unser Hintergrund verbindet Steuerungstechnik mit moderner Software-Entwicklung. Deshalb können wir Projekte übernehmen, die zwischen den Disziplinen liegen – dort, wo der Maschinenbauer auf die IT zeigt und die IT auf den Maschinenbauer. Sie bekommen eine Lösung aus einer Hand, mit einem Ansprechpartner und einer Notfall-Hotline bei Stillstand.',
         },
       ],
     },

@@ -1,5 +1,5 @@
 /** Referenzprojekte. Die Nummerierung („Projekt 01“ …) entsteht automatisch aus der Reihenfolge. */
-import type { Image, Rich } from './types';
+import type { Image, Link, Rich } from './types';
 
 export const projectLabel = 'Projekt';
 export const factLabels = { branche: 'Branche', leistung: 'Leistung', website: 'Website' };
@@ -10,7 +10,10 @@ export interface Project {
   branche: string;
   leistung: string;
   website: { label: string; href: string };
-  image: Image;
+  /** Ohne Bild erscheint das Projekt als Kurzkarte (z. B. wenn es oben schon als Fallstudie steht). */
+  image?: Image;
+  /** Zusätzlicher Link unter den Fakten, z. B. zur Fallstudie */
+  verweis?: Link;
 }
 
 /** Projektbilder liegen als name.webp (1400 px) und name-800.webp (800 px) vor; sizes entspricht der echten Kartenbreite. */
@@ -29,6 +32,24 @@ function screenshot(name: string, alt: string): Image {
 
 export const projects: Project[] = [
   {
+    title: 'Inventurklar',
+    text: 'Inventur-App für Produktions- und Lagerbetriebe: Etikett aufs Material kleben, mit dem Handy scannen, gezählte Menge eintragen. Die Bestandsliste zeigt, was da sein soll, was gezählt wurde und wo es abweicht. Listen kommen aus Excel und gehen als Excel-Datei mit Protokoll zurück ins Büro.',
+    branche: 'Handwerk, Produktion, Lager',
+    leistung: 'Web-App im Abo, Etikettendruck, Excel-Import und -Export',
+    website: { label: 'inventurklar.com', href: 'https://inventurklar.com' },
+    image: screenshot('projekt-inventurklar-2026-12', 'Startseite der Inventur-App Inventurklar mit Beispiel einer Bestandsliste'),
+  },
+  // TODO INHALT: anonymisierte Industrie-Referenz (SPS/Steuerungstechnik) – Karte einkommentieren, sobald Text und Bild freigegeben sind.
+  // Die englische Fassung (src/data/en/projects.ts) braucht dann an derselben Stelle einen Eintrag.
+  // {
+  //   title: 'Industrie-Referenz (anonymisiert)',
+  //   text: 'TODO INHALT: Anlage, Aufgabe, Ergebnis in zwei bis drei Sätzen.',
+  //   branche: 'TODO INHALT: z. B. Maschinenbau',
+  //   leistung: 'TODO INHALT: z. B. SPS-Programmierung, Inbetriebnahme',
+  //   website: { label: 'TODO INHALT', href: '#' },
+  //   image: screenshot('projekt-industrie-referenz', 'TODO INHALT: Bildbeschreibung'),
+  // },
+  {
     title: 'VPU-Vorbereitung',
     text: 'Online-Trainingsplattform für die verkehrspsychologische Untersuchung in Österreich: Vorbereitung auf Gespräch und Computer-Leistungstests – 100 % online, mit interaktiven Übungen.',
     branche: 'Verkehrspsychologie, E-Learning',
@@ -37,36 +58,12 @@ export const projects: Project[] = [
     image: screenshot('projekt-vpu-2026-12', 'Startseite der Online-Plattform VPU-Vorbereitung mit Foto eines Testplatzes und Knopf für das kostenlose Erstgespräch'),
   },
   {
-    title: 'Inventurklar',
-    text: 'Inventur-App für Produktions- und Lagerbetriebe: Etikett aufs Material kleben, mit dem Handy scannen, gezählte Menge eintragen. Die Bestandsliste zeigt, was da sein soll, was gezählt wurde und wo es abweicht. Listen kommen aus Excel und gehen als Excel-Datei mit Protokoll zurück ins Büro.',
-    branche: 'Handwerk, Produktion, Lager',
-    leistung: 'Web-App im Abo, Etikettendruck, Excel-Import und -Export',
-    website: { label: 'inventurklar.com', href: 'https://inventurklar.com' },
-    image: screenshot('projekt-inventurklar-2026-12', 'Startseite der Inventur-App Inventurklar mit Beispiel einer Bestandsliste'),
-  },
-  {
     title: 'Alpine Ride',
-    text: 'Website mit Fixpreis-Rechner und Online-Buchung für einen Tiroler Transferdienst: Strecke wählen, Preis sehen, in zwei Minuten buchen – in fünf Sprachen: Deutsch, Englisch, Niederländisch, Dänisch und Russisch.',
+    text: 'Transfer-Website mit Fixpreis-Rechner und Online-Buchung für einen Tiroler Transferdienst, in fünf Sprachen.',
     branche: 'Tourismus, Transferdienst',
     leistung: 'Website, Preisrechner, Online-Buchung',
     website: { label: 'alpine-ride.at', href: 'https://alpine-ride.at' },
-    image: screenshot('projekt-alpineride-2026-12', 'Startseite der Transfer-Website Alpine Ride mit Buchungsformular für den Flughafentransfer Innsbruck'),
-  },
-  {
-    title: 'Beet & Wasser',
-    text: 'Hochbeet-Magazin für Balkon, Terrasse und kleine Gärten: Ratgeber zu Planen, Befüllen und Bewässern, Lexikon, Rezepte und ein Rechner für die nötige Füllmenge. Themen und Aufbau nach Suchdaten geplant.',
-    branche: 'Garten, Online-Magazin',
-    leistung: 'Website, Füllmengen-Rechner, SEO',
-    website: { label: 'beetundwasser.de', href: 'https://beetundwasser.de' },
-    image: screenshot('projekt-beetundwasser-2026-12', 'Startseite des Hochbeet-Magazins Beet & Wasser mit Illustration eines Gärtners, der ein Hochbeet gießt'),
-  },
-  {
-    title: 'Mary Jane Austria',
-    text: 'Journal für Cannabiskultur in Österreich: Lexikon, Ratgeber, Rezepte mit Speisehanf und rechtliche Themen – mit dem Archiv der Initiative für faire THC-Grenzwerte im Straßenverkehr.',
-    branche: 'Online-Magazin, Cannabiskultur',
-    leistung: 'Magazin-Website, SEO',
-    website: { label: 'maryjaneaustria.at', href: 'https://maryjaneaustria.at' },
-    image: screenshot('projekt-maryjane-2026-12', 'Startseite des Magazins Mary Jane Austria mit Zugängen zu Lexikon, Ratgebern, Rezepten und Recht'),
+    verweis: { label: 'Zur Fallstudie', href: '#fallstudie' },
   },
   {
     title: 'Prince Properties',
@@ -75,6 +72,14 @@ export const projects: Project[] = [
     leistung: 'Mehrsprachige Website, Server & Hosting',
     website: { label: 'prince.properties', href: 'https://www.prince.properties' },
     image: screenshot('projekt-prince-properties-2026', 'Startseite von Prince Properties mit nächtlichem Blick auf die Bucht von Pattaya'),
+  },
+  {
+    title: 'Beet & Wasser',
+    text: 'Hochbeet-Magazin für Balkon, Terrasse und kleine Gärten: Ratgeber zu Planen, Befüllen und Bewässern, Lexikon, Rezepte und ein Rechner für die nötige Füllmenge. Themen und Aufbau nach Suchdaten geplant.',
+    branche: 'Garten, Online-Magazin',
+    leistung: 'Website, Füllmengen-Rechner, SEO',
+    website: { label: 'beetundwasser.de', href: 'https://beetundwasser.de' },
+    image: screenshot('projekt-beetundwasser-2026-12', 'Startseite des Hochbeet-Magazins Beet & Wasser mit Illustration eines Gärtners, der ein Hochbeet gießt'),
   },
   {
     title: 'Schadensbörse',
@@ -87,5 +92,13 @@ export const projects: Project[] = [
     leistung: 'Website, Suchfunktion, Kleinanzeigen, SEO',
     website: { label: 'schadensboerse.de', href: 'https://schadensboerse.de/' },
     image: screenshot('projekt-schadensboerse-2026-12', 'Startseite des Verbraucher-Ratgebers Schadensbörse mit Knopf zum kostenlosen Kündigungsschreiben'),
+  },
+  {
+    title: 'Mary Jane Austria',
+    text: 'Journal für Cannabiskultur in Österreich: Lexikon, Ratgeber, Rezepte mit Speisehanf und rechtliche Themen – mit dem Archiv der Initiative für faire THC-Grenzwerte im Straßenverkehr.',
+    branche: 'Online-Magazin, Cannabiskultur',
+    leistung: 'Magazin-Website, SEO',
+    website: { label: 'maryjaneaustria.at', href: 'https://maryjaneaustria.at' },
+    image: screenshot('projekt-maryjane-2026-12', 'Startseite des Magazins Mary Jane Austria mit Zugängen zu Lexikon, Ratgebern, Rezepten und Recht'),
   },
 ];

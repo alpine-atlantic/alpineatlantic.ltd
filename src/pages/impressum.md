@@ -1,4 +1,6 @@
 ---
+# TODO RECHTLICH: Vollständigkeit von Anwalt prüfen lassen (Aufsichtsbehörde/Gewerbeberechtigung falls zutreffend).
+#   Betrifft den Abschnitt „Angaben nach § 5 ECG und Offenlegung nach § 25 MedienG“. Als YAML-Kommentar hier, weil HTML-Kommentare im Markdown öffentlich im Seitenquelltext landen.
 layout: ../layouts/LegalLayout.astro
 title: "Impressum – Alpine Atlantic LLC"
 description: "Impressum der Alpine Atlantic LLC: Anschrift, Kontakt, Vertretung, Rechtsform und Vertreter in der EU."
@@ -22,11 +24,10 @@ WhatsApp: <a href="https://wa.me/436508344991" target="_blank" rel="noopener">+4
 
 ## Vertretungsberechtigt
 
-Ambrosius Schmidt (Managing Director)
+Ambrosius Schmidt, Geschäftsführer (Managing Director)
 
 <figure class="legal-portrait">
   <img src="/assets/ambrosius-portrait-quadrat-400.webp" srcset="/assets/ambrosius-portrait-quadrat-400.webp 400w, /assets/ambrosius-portrait-quadrat-800.webp 800w" sizes="200px" alt="Ambrosius Schmidt, Geschäftsführer der Alpine Atlantic LLC" width="400" height="400" loading="lazy" decoding="async">
-  <figcaption>Ambrosius Schmidt – Geschäftsführer</figcaption>
 </figure>
 
 ## Inhaltlich verantwortlich (§ 18 Abs. 2 MStV)
@@ -34,6 +35,12 @@ Ambrosius Schmidt (Managing Director)
 Ambrosius Schmidt\
 1209 Mountain Road Pl NE, Ste N\
 Albuquerque, NM 87110, USA
+
+## Angaben nach § 5 ECG und Offenlegung nach § 25 MedienG
+
+Medieninhaber: Alpine Atlantic LLC, 1209 Mountain Road Pl NE, Ste N, Albuquerque, NM 87110, USA\
+Unternehmensgegenstand: IT-Dienstleistungen, Software- und Webentwicklung, SPS-Programmierung und Steuerungstechnik\
+Grundlegende Richtung: Information über die Leistungen der Alpine Atlantic LLC
 
 ## Rechtsform
 

@@ -28,7 +28,7 @@ const seite: SubPage = {
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },
     { label: 'Zahlung', value: 'Bei Websites nach Fertigstellung möglich' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {
@@ -140,7 +140,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Nach der kostenlosen Erstberatung erhalten Sie ein Konzept mit klarem Umfang, Zeitplan und Festpreis. Während der Umsetzung sehen Sie laufend Zwischenstände – und nach dem Start lassen wir Sie nicht allein: Wartung, Erweiterungen und 24h-Support inklusive, wenn Sie es wünschen.',
+          text: 'Nach der kostenlosen Erstberatung erhalten Sie ein Konzept mit klarem Umfang, Zeitplan und Festpreis. Während der Umsetzung sehen Sie laufend Zwischenstände – und nach dem Start lassen wir Sie nicht allein: Wartung und Erweiterungen, wenn Sie es wünschen, für Wartungskunden mit Notfall-Hotline rund um die Uhr.',
         },
         {
           type: 'p',

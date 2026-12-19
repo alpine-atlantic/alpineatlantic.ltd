@@ -8,7 +8,7 @@ export interface FaqItem {
 export const faq: FaqItem[] = [
   {
     q: 'Was kostet die Zusammenarbeit mit Alpine Atlantic?',
-    a: 'Die Erstberatung ist kostenlos und unverbindlich. Danach erhalten Sie ein Konzept mit klarem Umfang, Zeitplan und Festpreis – ohne laufende Überraschungen.',
+    a: 'Die Erstberatung ist kostenlos und unverbindlich. Danach rechnen wir je nach Aufgabe ab: zum Festpreis, nach Aufwand mit vorab genanntem Stundensatz (etwa bei der SPS-Fehlersuche) oder zum monatlichen Festpreis für Betrieb und Wartung. In allen Fällen steht vor Beginn schriftlich fest, was gilt.',
   },
   {
     q: 'Arbeiten Sie auch mit kleinen Betrieben?',
@@ -20,7 +20,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Wie schnell bekomme ich eine Antwort?',
-    a: 'Auf Anfragen über das Formular, per E-Mail oder WhatsApp melden wir uns innerhalb von 24 Stunden. Bei Störungen an laufenden Systemen erreichen Sie uns rund um die Uhr.',
+    a: 'Auf Anfragen über das Formular, per E-Mail oder WhatsApp antworten wir innerhalb von 24 Stunden. Bei Anlagenstillstand und für Wartungskunden sind wir im Notfall rund um die Uhr erreichbar.',
   },
   {
     q: 'Alpine Atlantic ist eine US-LLC – welches Recht gilt für den Vertrag?',
@@ -28,7 +28,8 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'Wie läuft die Rechnungsstellung?',
-    a: 'Sie erhalten eine Rechnung der Alpine Atlantic LLC in Euro, zahlbar per Banküberweisung. Als Unternehmen außerhalb der EU weisen wir keine Umsatzsteuer aus; für Unternehmer in Österreich, Deutschland und der Schweiz gilt das Reverse-Charge-Verfahren, Sie führen die Steuer also wie bei anderen Auslandsdienstleistern selbst ab. Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.',
+    // TODO STEUER: endgültige Formulierung nach Rücksprache mit dem Steuerberater (Betriebsstätte/Ort der Geschäftsleitung in AT? Reverse-Charge AT/DE, Bezugsteuer CH)
+    a: 'Sie erhalten eine Rechnung der Alpine Atlantic LLC in Euro, zahlbar per Banküberweisung. Die umsatzsteuerliche Behandlung richtet sich nach Ihrem Sitz und Ihrer Unternehmereigenschaft; die genauen Angaben stehen auf jeder Rechnung. Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.',
   },
   {
     q: 'Wie halten Sie die DSGVO ein – auch bei KI-Automatisierung?',
@@ -39,5 +40,5 @@ export const faq: FaqItem[] = [
 /** Kasten neben den Fragen auf der Startseite */
 export const faqHint = {
   title: 'Ihre Frage ist nicht dabei?',
-  text: 'Fragen Sie uns direkt. Wir antworten innerhalb von 24 Stunden – bei Störungen rund um die Uhr.',
+  text: 'Fragen Sie uns direkt. Wir antworten innerhalb von 24 Stunden – bei Anlagenstillstand und für Wartungskunden im Notfall rund um die Uhr.',
 };

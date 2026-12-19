@@ -6,7 +6,22 @@ export const projectLabel = 'Project';
 export const factLabels = { branche: 'Industry', leistung: 'Service', website: 'Website' };
 
 /** Same order as the German list – image, link and website label are taken from there. */
-const texte: Pick<Project, 'title' | 'text' | 'branche' | 'leistung'>[] & { alt: string }[] = [
+const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis'> & { alt?: string })[] = [
+  {
+    title: 'Inventurklar',
+    text: 'Stocktaking app for production and warehouse businesses: stick a label on the material, scan it with a phone, enter the counted quantity. The stock list shows what should be there, what was counted and where it differs. Lists come in from Excel and go back to the office as an Excel file with a log.',
+    branche: 'Trades, production, warehousing',
+    leistung: 'Subscription web app, label printing, Excel import and export',
+    alt: 'Home page of the stocktaking app Inventurklar with an example stock list',
+  },
+  // TODO INHALT: anonymised industry reference – uncomment together with the German entry in src/data/projects.ts.
+  // {
+  //   title: 'Industry reference (anonymised)',
+  //   text: 'TODO INHALT',
+  //   branche: 'TODO INHALT',
+  //   leistung: 'TODO INHALT',
+  //   alt: 'TODO INHALT',
+  // },
   {
     title: 'VPU preparation',
     text: 'Online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
@@ -15,32 +30,11 @@ const texte: Pick<Project, 'title' | 'text' | 'branche' | 'leistung'>[] & { alt:
     alt: 'Home page of the VPU preparation platform with a photo of a test station and a button for the free initial call',
   },
   {
-    title: 'Inventurklar',
-    text: 'Stocktaking app for production and warehouse businesses: stick a label on the material, scan it with a phone, enter the counted quantity. The stock list shows what should be there, what was counted and where it differs. Lists come in from Excel and go back to the office as an Excel file with a log.',
-    branche: 'Trades, production, warehousing',
-    leistung: 'Subscription web app, label printing, Excel import and export',
-    alt: 'Home page of the stocktaking app Inventurklar with an example stock list',
-  },
-  {
     title: 'Alpine Ride',
-    text: 'Website with a fixed-price calculator and online booking for a Tyrolean transfer service: pick a route, see the price, book in two minutes – in five languages: German, English, Dutch, Danish and Russian.',
+    text: 'Transfer website with a fixed-price calculator and online booking for a Tyrolean transfer service, in five languages.',
     branche: 'Tourism, transfer service',
     leistung: 'Website, price calculator, online booking',
-    alt: 'Home page of the transfer website Alpine Ride with a booking form for Innsbruck airport transfers',
-  },
-  {
-    title: 'Beet & Wasser',
-    text: 'Raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
-    branche: 'Gardening, online magazine',
-    leistung: 'Website, fill calculator, SEO',
-    alt: 'Home page of the raised-bed magazine Beet & Wasser with an illustration of a gardener watering a raised bed',
-  },
-  {
-    title: 'Mary Jane Austria',
-    text: 'Journal for cannabis culture in Austria: glossary, guides, recipes with food-grade hemp and legal topics – including the archive of the initiative for fair THC limits in road traffic.',
-    branche: 'Online magazine, cannabis culture',
-    leistung: 'Magazine website, SEO',
-    alt: 'Home page of the magazine Mary Jane Austria with entry points to glossary, guides, recipes and law',
+    verweis: { label: 'Read the case study', href: '#fallstudie' },
   },
   {
     title: 'Prince Properties',
@@ -48,6 +42,13 @@ const texte: Pick<Project, 'title' | 'text' | 'branche' | 'leistung'>[] & { alt:
     branche: 'Real estate, Thailand',
     leistung: 'Multilingual website, server & hosting',
     alt: 'Home page of Prince Properties with a night view over the bay of Pattaya',
+  },
+  {
+    title: 'Beet & Wasser',
+    text: 'Raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
+    branche: 'Gardening, online magazine',
+    leistung: 'Website, fill calculator, SEO',
+    alt: 'Home page of the raised-bed magazine Beet & Wasser with an illustration of a gardener watering a raised bed',
   },
   {
     title: 'Schadensbörse',
@@ -60,11 +61,21 @@ const texte: Pick<Project, 'title' | 'text' | 'branche' | 'leistung'>[] & { alt:
     leistung: 'Website, search, classifieds, SEO',
     alt: 'Home page of the consumer guide Schadensbörse with a button for writing a free cancellation letter',
   },
+  {
+    title: 'Mary Jane Austria',
+    text: 'Journal for cannabis culture in Austria: glossary, guides, recipes with food-grade hemp and legal topics – including the archive of the initiative for fair THC limits in road traffic.',
+    branche: 'Online magazine, cannabis culture',
+    leistung: 'Magazine website, SEO',
+    alt: 'Home page of the magazine Mary Jane Austria with entry points to glossary, guides, recipes and law',
+  },
 ];
 
 if (texte.length !== de.length) throw new Error('en/projects.ts: number of projects differs from the German list');
 
 export const projects: Project[] = de.map((p, i) => {
   const { alt, ...t } = texte[i];
-  return { ...p, ...t, image: { ...p.image, alt } };
+  if (t.title !== p.title && !(p.title === 'VPU-Vorbereitung' && t.title === 'VPU preparation')) {
+    throw new Error(`en/projects.ts: order differs from the German list at position ${i + 1} (${p.title} / ${t.title})`);
+  }
+  return { ...p, ...t, image: p.image && { ...p.image, alt: alt ?? p.image.alt } };
 });

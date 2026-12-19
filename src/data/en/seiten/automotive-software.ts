@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Price', value: 'Fixed price based on specification' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {
@@ -109,7 +109,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Our background combines control engineering with modern software development. That’s why we can take on projects that fall between disciplines – where the machine builder points to IT and IT points back to the machine builder. You get a single-source solution, with one point of contact and round-the-clock support.',
+          text: 'Our background combines control engineering with modern software development. That’s why we can take on projects that fall between disciplines – where the machine builder points to IT and IT points back to the machine builder. You get a single-source solution, with one point of contact and an emergency hotline for downtime.',
         },
       ],
     },

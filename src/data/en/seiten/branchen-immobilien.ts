@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Price', value: 'Fixed price after the initial consultation' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {

@@ -2,7 +2,7 @@
 /**
  * Hell/Dunkel-Umschalter wie auf yutt.de: halb gefüllter Kreis (Untitled UI „Contrast02“) und das Wort,
  * zu dem gewechselt wird. Steht in Kopfzeile (ab 900 px), Handy-Menü und Fußzeile; das Skript in
- * BaseLayout.astro bedient alle Exemplare und hält aria-pressed synchron (true = Dunkelmodus an).
+ * BaseLayout.astro bedient alle Exemplare und setzt aria-label auf das Ziel („Zum hellen Farbschema wechseln“).
  * Welches Wort sichtbar ist, regelt das CSS über data-theme.
  */
 import { inhalte } from '../inhalte';
@@ -13,7 +13,7 @@ interface Props {
 const { class: extra } = Astro.props;
 const { ui } = inhalte(Astro.url);
 ---
-<button type="button" class:list={['theme-toggle', extra]} data-theme-toggle aria-label={ui.theme.aria} aria-pressed="false" hidden>
+<button type="button" class:list={['theme-toggle', extra]} data-theme-toggle aria-label={ui.theme.ariaDark} data-aria-dark={ui.theme.ariaDark} data-aria-light={ui.theme.ariaLight} hidden>
   <svg class="ico ico-kontrast" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/><path d="M12 18.5a6.5 6.5 0 1 0 0-13v13Z"/></svg>
   <span class="tt-dunkel" aria-hidden="true">{ui.theme.dark}</span>
   <span class="tt-hell" aria-hidden="true">{ui.theme.light}</span>

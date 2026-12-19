@@ -30,7 +30,7 @@ const seite: SubPage = {
     { label: 'Price', value: 'Fixed price after initial consultation' },
     { label: 'Shopware version', value: 'Shopware 6, migration from Shopware 5' },
     { label: 'Contact', value: 'Ambrosius Schmidt' },
-    { label: 'Availability', value: '24/7 by phone and WhatsApp' },
+    { label: 'Availability', value: 'Reply within 24 hours; around the clock for downtime and maintenance clients' },
   ],
   blocks: [
     {

@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {
@@ -102,7 +102,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Erst die kostenlose Beratung: Wir hören zu, wo Zeit verloren geht. Dann erhalten Sie ein Konzept mit Festpreis. Nach der Umsetzung testen wir gemeinsam im echten Tagesgeschäft – und bleiben mit unserem 24h-Support an Ihrer Seite.',
+          text: 'Erst die kostenlose Beratung: Wir hören zu, wo Zeit verloren geht. Dann erhalten Sie ein Konzept mit Festpreis. Nach der Umsetzung testen wir gemeinsam im echten Tagesgeschäft – und bleiben an Ihrer Seite – als Wartungskunde mit Notfall-Hotline rund um die Uhr.',
         },
       ],
     },

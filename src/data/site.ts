@@ -11,7 +11,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '59', icons: '3' },
+  assetVersion: { fonts: '5', style: '61', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -71,7 +71,7 @@ export const site = {
     logoPng: '/assets/icon-512.png?v=3',
     image: '/assets/ambrosius-portrait-quadrat.jpg',
     description:
-      'IT-Dienstleister für kleine und mittlere Betriebe: SPS-Programmierung, Software-Entwicklung, KI-Automatisierung, Website-, Shop- und App-Entwicklung, SEO, Engineering & Automotive-Software, 24h technischer Support.',
+      'IT-Dienstleister für kleine und mittlere Betriebe: SPS-Programmierung, Software-Entwicklung, KI-Automatisierung, Website-, Shop- und App-Entwicklung, SEO, Engineering & Automotive-Software, Rechenzentrum & digitaler Zwilling, technischer Support mit Notfall-Hotline bei Stillstand.',
     openingHours: 'Mo-Su 00:00-24:00',
     priceRange: '$$',
     knowsLanguage: ['de', 'en'],
@@ -90,8 +90,8 @@ export const ui = {
   footerBrandText:
     'Software- und Engineering-Dienstleister für kleine und mittlere Betriebe in Österreich, Deutschland und der Schweiz.',
   waFloat: 'WhatsApp',
-  /** Umschalter Hell/Dunkel (wie yutt.de): sichtbar ist das Wort, zu dem gewechselt wird; Screenreader hören den festen Namen „aria“ plus gedrückt/nicht gedrückt */
-  theme: { dark: 'Dunkel', light: 'Hell', aria: 'Dunkel darstellen' },
+  /** Umschalter Hell/Dunkel: sichtbar ist der Modus, zu dem gewechselt wird; aria-label nennt das Ziel ausdrücklich */
+  theme: { dark: 'Dunkler Modus', light: 'Heller Modus', ariaDark: 'Zum dunklen Farbschema wechseln', ariaLight: 'Zum hellen Farbschema wechseln' },
   waAria: `Per WhatsApp schreiben: ${site.whatsapp.display}`,
   whatsappFooter: 'WhatsApp',
   /** Sprachumschalter */
@@ -127,7 +127,7 @@ export const ui = {
 /** Kopfzeile: Infoleiste (nur Desktop), Logo, Handy-Menü. */
 export const header = {
   topbar: {
-    available: '24/7 erreichbar',
+    available: 'Notfall-Hotline bei Stillstand',
     check: { label: 'Kostenloser Website-Check', href: '/website-check' } as Link,
   },
   menuOpen: 'Menü',
@@ -136,14 +136,17 @@ export const header = {
   call: 'Anrufen',
 };
 
-/** Ausklappmenü „Leistungen“: zwei Gruppen mit Kurzzeile je Leistung. */
-export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[] = [
+/**
+ * Ausklappmenü „Leistungen“: dieselben neun Leistungen in derselben Reihenfolge wie Startseite und Fußzeile
+ * (services.ts). Einträge mit unter: true sind Unterseiten der Leistung darüber und erscheinen eingerückt.
+ */
+export const serviceMenu: { title: string; links: (Link & { hint: string; unter?: boolean })[] }[] = [
   {
     title: 'Industrie & Steuerungstechnik',
     links: [
       { label: 'SPS-Programmierung', href: '/sps-programmierung', hint: 'Neu, Erweiterung, Modernisierung' },
-      { label: 'SPS-Fehlersuche', href: '/sps-fehlersuche', hint: 'Anlage steht – Hilfe rund um die Uhr' },
-      { label: 'Externer SPS-Programmierer', href: '/sps-programmierer', hint: 'Kapazität auf Zeit' },
+      { label: 'SPS-Fehlersuche', href: '/sps-fehlersuche', hint: 'Anlage steht – Hilfe rund um die Uhr', unter: true },
+      { label: 'Externer SPS-Programmierer', href: '/sps-programmierer', hint: 'Kapazität auf Zeit', unter: true },
       { label: 'Engineering & Automotive', href: '/automotive-software', hint: 'Vom Kleinprojekt bis zur Großanlage' },
       { label: 'Rechenzentrum & digitaler Zwilling', href: '/rechenzentrum', hint: 'Simulation und Live-Überwachung' },
     ],
@@ -153,12 +156,13 @@ export const serviceMenu: { title: string; links: (Link & { hint: string })[] }[
     links: [
       { label: 'KI-Automatisierung', href: '/ki-automatisierung', hint: 'Angebote, Rechnungen, Dokumente' },
       { label: 'Website, Shop, CRM & App', href: '/webentwicklung', hint: 'Websites: Zahlung nach Fertigstellung' },
-      { label: 'Shopware', href: '/shopware', hint: 'Shopware 6, Umzug von Shopware 5, Plugins' },
+      { label: 'Shopware', href: '/shopware', hint: 'Shopware 6, Umzug von Shopware 5, Plugins', unter: true },
       { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo', hint: 'Gefunden werden – auch in KI-Antworten' },
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },
       { label: 'Website-Check', href: '/website-check', hint: 'Kostenlos und unverbindlich' },
-      { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, Quantensicherheit – sofort' },
-      { label: 'Website prüfen', href: '/website-pruefen', hint: 'Warnen Google oder Virenscanner?' },
+      { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, Quantensicherheit – sofort', unter: true },
+      { label: 'Website prüfen', href: '/website-pruefen', hint: 'Warnen Google oder Virenscanner?', unter: true },
+      { label: 'IT-Dienstleister & Support', href: '/#kontakt', hint: 'Notfall-Hotline bei Stillstand' },
     ],
   },
 ];

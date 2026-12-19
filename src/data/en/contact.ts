@@ -38,7 +38,7 @@ export const contact = {
   },
   email: { tag: 'Email', subject: 'Free initial consultation' },
   phone: { tag: 'Phone' },
-  whatsapp: { tag: 'WhatsApp', hint: 'Around the clock, weekends included.' },
+  whatsapp: { tag: 'WhatsApp', hint: 'Reply within 24 hours; around the clock for downtime and maintenance clients.' },
   person: { tag: 'Your contact', name: `${site.founder.name}, ${site.founder.roleDe}` },
 
   messages: {

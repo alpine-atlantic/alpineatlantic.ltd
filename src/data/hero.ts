@@ -44,6 +44,6 @@ export const hero = {
   promises: [
     { icon: 'tag', title: 'Festpreis', text: 'Angebot vor Beginn, keine Nachträge ohne Ihr Ja.' },
     { icon: 'user', title: 'Ein Ansprechpartner', text: 'Vom Erstgespräch bis zur Betreuung dieselbe Person.' },
-    { icon: 'clock', title: '24/7 erreichbar', text: 'Bei Stillstand zählt jede Stunde – auch am Wochenende.' },
+    { icon: 'clock', title: 'Notfall-Hotline bei Stillstand', text: 'Bei Anlagenstillstand und für Wartungskunden rund um die Uhr. Anfragen beantworten wir in 24 Stunden.' },
   ] as { icon: IconName; title: string; text: string }[],
 };

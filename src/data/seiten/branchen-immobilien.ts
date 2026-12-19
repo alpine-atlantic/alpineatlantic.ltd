@@ -24,7 +24,7 @@ const seite: SubPage = {
   facts: [
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },
     { label: 'Ansprechpartner', value: 'Ambrosius Schmidt' },
-    { label: 'Erreichbar', value: '24/7 per Telefon und WhatsApp' },
+    { label: 'Erreichbar', value: 'Antwort in 24 Stunden; bei Stillstand und für Wartungskunden rund um die Uhr' },
   ],
   blocks: [
     {

@@ -17,6 +17,6 @@ export const steps: { title: string; text: string }[] = [
   },
   {
     title: 'Betrieb & Support',
-    text: 'Nach dem Start lassen wir Sie nicht allein: Wartung, Erweiterungen und 24h-Support.',
+    text: 'Nach dem Start lassen wir Sie nicht allein: Wartung und Erweiterungen, für Wartungskunden mit Notfall-Hotline rund um die Uhr.',
   },
 ];

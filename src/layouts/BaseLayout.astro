@@ -140,7 +140,7 @@ const v = site.assetVersion;
       }
       if (dunkel) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
       if (meta) meta.setAttribute('content', dunkel ? farben.dunkel : farben.hell);
-      knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', dunkel ? 'true' : 'false'); });
+      knoepfe.forEach(function (k) { k.setAttribute('aria-label', dunkel ? k.getAttribute('data-aria-light') : k.getAttribute('data-aria-dark')); });
     };
     setze(root.getAttribute('data-theme') === 'dark', false);
     knoepfe.forEach(function (knopf) {
