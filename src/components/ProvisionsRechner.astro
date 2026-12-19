@@ -4,10 +4,13 @@
  * und was kostet es, sie von Hand zu prüfen? Beispielrechnung, läuft nur im Browser, nichts wird übertragen.
  * Ausgabe nur per textContent.
  *
- * Rechnung je Monat:
+ * Rechnung je Monat (Monatswerte auf ganze Euro gerundet, Jahr = gerundeter Monatswert × 12):
  *   Provision auf Retouren/Stornos = Bestellungen × Anteil % × Provision je Bestellung
- *   Prüfaufwand von Hand            = Bestellungen × Minuten je Prüfung / 60 × Stundensatz
- * Jahreswerte = Monatswerte × 12.
+ *   Prüfaufwand von Hand            = Bestellungen × Minuten je Bestellung / 60 × Stundensatz
+ *
+ * Felder sind type="text" mit inputmode="decimal": Chrome macht in type="number" aus „7,5“ sonst „75“.
+ * Eigenes Parsen (Komma und Punkt als Dezimalzeichen, Leerzeichen raus, Ungültiges = 0), Begrenzung auf min/max,
+ * Pfeiltasten hoch/runter in Schritten von `schritt`. Tausendertrennzeichen für Stunden wie bei Euro-Beträgen.
  */
 import Icon from './Icon.astro';
 import { inhalte } from '../inhalte';
@@ -23,7 +26,7 @@ const T = en
         bestellungen: 'Orders via affiliate partners per month',
         anteil: 'Of which returned or cancelled (%)',
         provision: 'Average commission per order (€)',
-        minuten: 'Minutes per manual check',
+        minuten: 'Minutes of checking per order',
         satz: 'Internal hourly rate (€)',
       },
       provMonat: 'Commission on returns and cancellations',
@@ -42,7 +45,7 @@ const T = en
         bestellungen: 'Bestellungen über Affiliate-Partner pro Monat',
         anteil: 'Davon retourniert oder storniert (%)',
         provision: 'Durchschnittliche Provision je Bestellung (€)',
-        minuten: 'Minuten je Prüfung von Hand',
+        minuten: 'Minuten Prüfung je Bestellung',
         satz: 'Interner Stundensatz (€)',
       },
       provMonat: 'Provision auf Retouren und Stornos',
@@ -71,7 +74,7 @@ const felder = [
       {felder.map((f) => (
         <label class="pr-feld" for={`pr-${f.id}`}>
           <span>{T.felder[f.id]}</span>
-          <input id={`pr-${f.id}`} name={f.id} type="number" inputmode="decimal" value={f.wert} min={f.min} max={f.max} step={f.schritt}>
+          <input id={`pr-${f.id}`} name={f.id} type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value={String(f.wert)} data-min={f.min} data-max={f.max} data-schritt={f.schritt}>
         </label>
       ))}
     </div>
@@ -99,27 +102,53 @@ const felder = [
     if (!form) return;
     var euro = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
     var zahl = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
-    function wert(name) {
-      var feld = form.elements.namedItem(name);
-      var v = parseFloat(String(feld.value).replace(',', '.'));
-      var ok = isFinite(v) && v >= 0;
-      if (ok) feld.removeAttribute('aria-invalid'); else feld.setAttribute('aria-invalid', 'true');
-      return ok ? v : 0;
+    var feldZahl = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2, useGrouping: false });
+    // de-AT trennt Tausender bei Beträgen mit Punkt, bei reinen Zahlen mit Leerzeichen – Stunden bekommen das Zeichen der Beträge.
+    var gruppe = (euro.formatToParts(100000).find(function (t) { return t.type === 'group'; }) || { value: '' }).value;
+    function stunden(h) {
+      return zahl.formatToParts(h).map(function (t) { return t.type === 'group' ? gruppe : t.value; }).join('');
     }
+    function lesen(feld) {
+      var roh = String(feld.value).replace(/[\s\u00a0\u202f]/g, '').replace(/,/g, '.');
+      var gueltig = /^[-+]?(\d+\.?\d*|\.\d+)$/.test(roh);
+      var v = gueltig ? parseFloat(roh) : 0;
+      var min = +feld.dataset.min, max = +feld.dataset.max;
+      var begrenzt = Math.min(Math.max(v, min), max);
+      if (roh !== '' && (!gueltig || begrenzt !== v)) feld.setAttribute('aria-invalid', 'true');
+      else feld.removeAttribute('aria-invalid');
+      return { wert: begrenzt, gueltig: gueltig, ausserhalb: gueltig && begrenzt !== v };
+    }
+    function wert(name) { return lesen(form.elements.namedItem(name)).wert; }
     function setzen(id, text) { document.getElementById(id).textContent = text; }
     function rechnen() {
       var b = wert('bestellungen');
-      var anteil = Math.min(wert('anteil'), 100) / 100;
-      var prov = b * anteil * wert('provision');
+      var prov = Math.round(b * wert('anteil') / 100 * wert('provision'));
       var std = b * wert('minuten') / 60;
-      var zeit = std * wert('satz');
+      var zeit = Math.round(std * wert('satz'));
       setzen('pr-prov', euro.format(prov));
       setzen('pr-prov-jahr', T.proJahr.replace('{w}', euro.format(prov * 12)));
       setzen('pr-zeit', euro.format(zeit));
-      setzen('pr-stunden', T.stunden.replace('{h}', zahl.format(std)));
+      setzen('pr-stunden', T.stunden.replace('{h}', stunden(std)));
       setzen('pr-zeit-jahr', T.proJahr.replace('{w}', euro.format(zeit * 12)));
     }
     form.addEventListener('input', rechnen);
+    // Beim Verlassen des Feldes: Werte außerhalb der Grenzen sichtbar auf die Grenze setzen (nicht beim Tippen).
+    form.addEventListener('change', function (e) {
+      var feld = e.target;
+      if (!feld.dataset || feld.dataset.max == null) return;
+      var r = lesen(feld);
+      if (r.ausserhalb) { feld.value = feldZahl.format(r.wert); feld.removeAttribute('aria-invalid'); rechnen(); }
+    });
+    form.addEventListener('keydown', function (e) {
+      var feld = e.target;
+      if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || !feld.dataset || feld.dataset.schritt == null) return;
+      e.preventDefault();
+      var schritt = +feld.dataset.schritt;
+      var neu = lesen(feld).wert + (e.key === 'ArrowUp' ? schritt : -schritt);
+      neu = Math.min(Math.max(Math.round(neu / schritt) * schritt, +feld.dataset.min), +feld.dataset.max);
+      feld.value = feldZahl.format(neu);
+      rechnen();
+    });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     rechnen();
   })();

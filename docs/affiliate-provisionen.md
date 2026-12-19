@@ -9,3 +9,5 @@ Stand 19.12.2026.
 - Suchnachfrage (DataForSEO, 19.12.2026, DE): „affiliate provisionen“ 110/Monat, „adcell“ 1.600; „provisionsabgleich“, „adcell storno“, „affiliate storno“, „adcell shopware“ ohne messbares Volumen.
 - Rechner `src/components/ProvisionsRechner.astro`: Provision auf Retouren = Bestellungen × Anteil × Provision; Handprüfung = Bestellungen × Minuten / 60 × Stundensatz; Jahr = × 12. Nur im Browser, Ausgabe per textContent.
 - Im Menü eingerückt unter „Website, Shop, CRM & App“ nach Shopware; Verweis aus der Shopware-Seite (Schnittstellen). Keine eigene Startseiten-Karte, die 9 Hauptleistungen bleiben.
+- Falle: `type="number"` macht im deutschen Chrome aus „7,5“ den Wert 75. Felder deshalb `type="text"` + `inputmode="decimal"`, eigenes Parsen (Komma/Punkt), Begrenzung über `data-min`/`data-max`, Pfeiltasten über `data-schritt`.
+- Rundung: Monatswert auf ganze Euro, Jahr = gerundeter Monat × 12. de-AT trennt Tausender bei Beträgen mit Punkt, bei reinen Zahlen mit Leerzeichen – Stunden übernehmen das Zeichen der Beträge.

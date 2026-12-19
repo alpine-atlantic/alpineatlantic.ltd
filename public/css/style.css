@@ -943,7 +943,8 @@ html[data-theme="dark"] { --pp-mittel: #F2C46B; }
 
 /* ---------- Provisionsrechner (/affiliate-provisionen, /en/affiliate-commissions), components/ProvisionsRechner.astro ---------- */
 .pr .sc-label { margin: 0; max-width: none; }
-.pr-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px; }
+.pr-felder { display: grid; grid-template-columns: 1fr; gap: 16px 20px; }
+@media (min-width: 640px) { .pr-felder { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pr-feld { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font: 500 14px/1.4 var(--sans); color: var(--tinte); }
 .pr-feld input {
   width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--linie); border-radius: 2px;
