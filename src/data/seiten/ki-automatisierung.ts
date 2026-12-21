@@ -120,6 +120,17 @@ const seite: SubPage = {
       q: 'Brauchen wir dafür neue Software oder neue Systeme?',
       a: 'In der Regel nicht. Wir bauen die Automatisierung um Ihre bestehenden Werkzeuge herum – E-Mail, Excel, Ihre Branchensoftware oder Ihr CRM. Ihr Team arbeitet weiter wie gewohnt, nur ohne die lästigen Routineschritte.',
     },
+    {
+      q: 'Was bedeutet der EU AI Act für unsere Automatisierung?',
+      a: 'Die EU-KI-Verordnung (AI Act) teilt KI-Anwendungen nach ihrem Risiko ein. Typische Büro-Automatisierungen – E-Mails sortieren, Rechnungen erfassen, Daten zwischen Systemen übertragen – zählen nicht zu den Hochrisiko-Anwendungen. Strenger wird es, wenn KI über Bewerbungen oder Kredite mitentscheidet oder Teil einer Sicherheitsfunktion ist. Ein Chatbot muss erkennbar machen, dass Kunden mit einer KI sprechen.',
+      link: {
+        vor: 'Wer die Einstufung der eigenen Anwendung selbst prüfen möchte, findet Werkzeuge dazu beim ',
+        text: 'KI-Audit',
+        href: 'https://www.aiactaudit.de/',
+        nach: '. Eine Rechtsberatung ersetzt das nicht.',
+        rel: 'sponsored noopener',
+      },
+    },
   ],
   faqInToc: true,
   cta: {

@@ -3,6 +3,8 @@
 export interface FaqItem {
   q: string;
   a: string;
+  /** Optionaler Satz mit Link, wird an die Antwort angehängt (nur sichtbar, nicht im FAQPage-Markup). */
+  link?: { vor: string; text: string; href: string; nach: string; rel: string };
 }
 
 export const faq: FaqItem[] = [

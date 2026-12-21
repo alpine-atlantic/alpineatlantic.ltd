@@ -14,7 +14,7 @@ const { items, class: cls = 'faq' } = Astro.props;
   {items.map((f) => (
     <details>
       <summary><span>{f.q}</span><Icon name="plus" class="ico-plus" /><Icon name="minus" class="ico-minus" /></summary>
-      <p>{f.a}</p>
+      <p>{f.a}{f.link && <> {f.link.vor}<a href={f.link.href} rel={f.link.rel} target="_blank">{f.link.text}</a>{f.link.nach}</>}</p>
     </details>
   ))}
 </div>
