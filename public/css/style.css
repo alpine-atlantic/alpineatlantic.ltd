@@ -1012,3 +1012,33 @@ html[data-theme="dark"] { --tw-gut: #8FD19E; --tw-mittel: #F2C46B; --tw-schlecht
 .tw-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 4px; }
 .tw-hinweis { margin: 0; flex: 1 1 420px; font: 400 14px/1.55 var(--sans); color: var(--tinte-2); max-width: 80ch; }
 .tw-fuss .btn { flex: 0 0 auto; }
+
+/* ---------- Zahlengrafik KI-Übersichten und Klicks (/google-core-update, /en/google-core-update), components/KlickGrafik.astro ---------- */
+.kg {
+  margin: 8px 0; display: flex; flex-direction: column; gap: 24px; container-type: inline-size;
+  padding: clamp(20px, 3vw, 36px); background: var(--flaeche); border: 1px solid var(--linie); border-radius: 2px;
+}
+.kg-kopf { display: flex; flex-direction: column; gap: 6px; }
+.kg-kopf .mono { color: var(--akzent); }
+.kg-kopf h3 { margin: 0; font: 600 clamp(24px, 3vw, 32px)/1.15 var(--sans); }
+.kg-raster { display: grid; gap: 24px; }
+@container (min-width: 620px) { .kg-raster { grid-template-columns: 1fr 1.2fr; gap: 32px; } }
+.kg-aussagen { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.kg-aussage { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 18px; background: var(--papier-2); border-left: 3px solid var(--rand); border-radius: 2px; }
+.kg-aussage .mono { color: var(--tinte-2); }
+.kg .kg-aussage p { font: 600 18px/1.4 var(--sans); }
+.kg-zurueck { border-left-color: var(--akzent); }
+.kg-zusatz { padding: 5px 10px; background: var(--knopf); color: var(--auf-knopf); font: 600 13px/1.2 var(--sans); border-radius: 2px; }
+.kg-zahlen { display: flex; flex-direction: column; gap: 16px; }
+.kg .kg-zahlen-titel { font: 600 15px/1.4 var(--sans); color: var(--tinte-2); }
+.kg-balken { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.kg-b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.kg-wert { font: 700 clamp(34px, 4.5vw, 48px)/1 var(--sans); letter-spacing: -.02em; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.kg-label { flex: 1 1 12em; font: 400 15px/1.4 var(--sans); color: var(--tinte-2); }
+.kg-spur { flex: 0 0 100%; display: block; width: 100%; height: 10px; }
+.kg-hinten { fill: var(--linie); }
+.kg-vorn { fill: var(--tinte); }
+.kg-b2 .kg-wert, .kg-b3 .kg-wert { color: var(--akzent); }
+.kg-b2 .kg-vorn, .kg-b3 .kg-vorn { fill: var(--akzent); }
+.kg figcaption { font: 400 13px/1.55 var(--sans); color: var(--tinte-2); }
+.kg figcaption a { color: var(--tinte-2); text-underline-offset: 3px; }

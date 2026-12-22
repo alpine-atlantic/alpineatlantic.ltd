@@ -1,5 +1,6 @@
 /** Gemeinsame Typen für alle Inhaltsdateien. */
 import type { IconName } from '../lib/icons';
+import type { FaqItem } from './faq';
 
 export interface Image {
   src: string;
@@ -25,6 +26,18 @@ export interface Link {
 export type RichPart = string | { text: string; href?: string; external?: boolean; strong?: boolean };
 export type Rich = string | RichPart[];
 
+/** Zahlengrafik zu KI-Übersichten und Klicks (components/KlickGrafik.astro). */
+export interface KlickGrafikDaten {
+  marke: string;
+  titel: string;
+  /** Aussagen mit Quelle; zusatz markiert z. B. einen zurückgezogenen Beitrag. */
+  aussagen: { quelle: string; text: string; zusatz?: string }[];
+  balkenTitel: string;
+  /** Werte in Prozent; der größte Wert füllt die Spur ganz. */
+  balken: { label: string; wert: number }[];
+  quellen: Rich;
+}
+
 /** Bausteine im Inhaltsbereich einer Unterseite. */
 export type ContentNode =
   | { type: 'p'; text: Rich }
@@ -37,7 +50,8 @@ export type ContentNode =
   | { type: 'related'; links: Link[] }
   | { type: 'figure'; image: Image; caption: string }
   /** Hinweiskasten auf ein kostenloses Werkzeug (Texte in wegweiser.ts → hinweise) */
-  | { type: 'hinweis'; hinweis: 'sicherheitscheck' | 'websiteCheck' };
+  | { type: 'hinweis'; hinweis: 'sicherheitscheck' | 'websiteCheck' }
+  | { type: 'klickgrafik'; daten: KlickGrafikDaten };
 
 export interface Block {
   /** Sprungmarke; Blöcke mit id und title erscheinen im Inhaltsverzeichnis links. */
@@ -71,7 +85,7 @@ export interface SubPage {
   /** Eckdaten unter dem Inhaltsverzeichnis */
   facts: { label: string; value: Rich }[];
   blocks: Block[];
-  faq: { q: string; a: string }[];
+  faq: FaqItem[];
   /** „Häufige Fragen“ im Inhaltsverzeichnis aufführen */
   faqInToc?: boolean;
   cta: { title: string; text: Rich; mailSubject: string };

@@ -225,6 +225,32 @@ const seite: SubPage = {
           text: 'Seit dem 26. März 2025 zeigt Google auch in Deutschland, Österreich und der Schweiz „Übersichten mit KI“ über den Suchergebnissen, seit dem 8. Oktober 2025 gibt es zusätzlich den KI-Modus. Beantwortet die KI-Übersicht eine Frage bereits, klicken weniger Menschen auf die Ergebnisse darunter – Ihre Position kann gleich bleiben, die Besucherzahl trotzdem sinken. In der Search Console zeigt sich das oft als stabile Impressionen bei weniger Klicks.',
         },
         {
+          type: 'klickgrafik',
+          daten: {
+            marke: 'Zahlen und Aussagen',
+            titel: 'Google im Widerspruch',
+            aussagen: [
+              { quelle: 'Google Search · August 2025', text: 'Das Klickvolumen auf Websites ist insgesamt relativ stabil.' },
+              { quelle: 'Google Cloud · Dezember 2026', text: 'Mit KI-Antworten klicken weit weniger Menschen auf die Quelle.', zusatz: 'Beitrag inzwischen zurückgezogen' },
+            ],
+            balkenTitel: 'Anteil der Google-Suchen mit Klick',
+            balken: [
+              { label: 'auf ein Suchergebnis, ohne KI-Übersicht', wert: 15 },
+              { label: 'auf ein Suchergebnis, mit KI-Übersicht', wert: 8 },
+              { label: 'auf einen Link in der KI-Übersicht', wert: 1 },
+            ],
+            quellen: [
+              'Quellen: ',
+              { text: 'Google Search Blog', href: 'https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/', external: true },
+              ' (6. 8. 2025) · ',
+              { text: 'Pew Research Center', href: 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/', external: true },
+              ' (22. 7. 2025; 68.879 Google-Suchen von 900 Erwachsenen in den USA, März 2025) · ',
+              { text: 'TechCrunch', href: 'https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/', external: true },
+              ' (21. 12. 2026)',
+            ],
+          },
+        },
+        {
           type: 'p',
           text: [
             'Das ist kein Update im klassischen Sinn, verlangt aber dieselbe Antwort: klare, nachprüfbare Aussagen, strukturierte Daten und erkennbare Fachleute hinter den Inhalten. So wird Ihre Website eher als Quelle in der KI-Übersicht genannt – das nennt man Generative Engine Optimization, kurz ',

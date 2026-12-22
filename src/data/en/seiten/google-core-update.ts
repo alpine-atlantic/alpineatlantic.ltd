@@ -224,6 +224,32 @@ const seite: SubPage = {
           text: 'Since March 26, 2025, Google has also shown AI Overviews above the search results in Germany, Austria and Switzerland, and since October 8, 2025 there has been AI Mode as well. When the AI Overview already answers a question, fewer people click the results below – your position may stay the same while visits still fall. In Search Console this often shows up as stable impressions with fewer clicks.',
         },
         {
+          type: 'klickgrafik',
+          daten: {
+            marke: 'Figures and statements',
+            titel: 'Google contradicts itself',
+            aussagen: [
+              { quelle: 'Google Search · August 2025', text: 'Total click volume to websites is relatively stable overall.' },
+              { quelle: 'Google Cloud · December 2026', text: 'With AI answers, far fewer people click through to the source.', zusatz: 'Post since withdrawn' },
+            ],
+            balkenTitel: 'Share of Google searches with a click',
+            balken: [
+              { label: 'on a search result, without AI Overview', wert: 15 },
+              { label: 'on a search result, with AI Overview', wert: 8 },
+              { label: 'on a link inside the AI Overview', wert: 1 },
+            ],
+            quellen: [
+              'Sources: ',
+              { text: 'Google Search Blog', href: 'https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/', external: true },
+              ' (Aug 6, 2025) · ',
+              { text: 'Pew Research Center', href: 'https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/', external: true },
+              ' (Jul 22, 2025; 68,879 Google searches by 900 U.S. adults, March 2025) · ',
+              { text: 'TechCrunch', href: 'https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/', external: true },
+              ' (Dec 21, 2026)',
+            ],
+          },
+        },
+        {
           type: 'p',
           text: [
             'This isn’t an update in the classic sense, but it calls for the same response: clear, verifiable statements, structured data and recognizable experts behind the content. That makes your website more likely to be cited as a source in AI Overviews – known as generative engine optimization, or ',

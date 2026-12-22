@@ -1,0 +1,43 @@
+---
+/** Zahlengrafik „KI-Übersichten und Klicks“: zwei Google-Aussagen und Balken mit Studienwerten. Texte in den Seitendaten (type 'klickgrafik'). */
+import type { KlickGrafikDaten } from '../data/types';
+import RichText from './RichText.astro';
+
+interface Props {
+  daten: KlickGrafikDaten;
+}
+
+const { daten: d } = Astro.props;
+const max = Math.max(...d.balken.map((b) => b.wert));
+const format = (w: number) => `${w}\u202f%`;
+---
+<figure class="kg">
+  <div class="kg-kopf">
+    <span class="mono">{d.marke}</span>
+    <h3>{d.titel}</h3>
+  </div>
+  <div class="kg-raster">
+    <ul class="kg-aussagen">
+      {d.aussagen.map((a) => (
+        <li class={a.zusatz ? 'kg-aussage kg-zurueck' : 'kg-aussage'}>
+          <span class="mono">{a.quelle}</span>
+          <p>{a.text}</p>
+          {a.zusatz && <span class="kg-zusatz">{a.zusatz}</span>}
+        </li>
+      ))}
+    </ul>
+    <div class="kg-zahlen">
+      <p class="kg-zahlen-titel">{d.balkenTitel}</p>
+      <ul class="kg-balken">
+        {d.balken.map((b, i) => (
+          <li class={`kg-b kg-b${i + 1}`}>
+            <span class="kg-wert">{format(b.wert)}</span>
+            <span class="kg-label">{b.label}</span>
+            <svg class="kg-spur" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="kg-hinten" width="100" height="10" /><rect class="kg-vorn" width={Math.max(b.wert / max * 100, 1.5)} height="10" /></svg>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <figcaption><RichText value={d.quellen} /></figcaption>
+</figure>
