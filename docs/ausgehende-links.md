@@ -20,4 +20,4 @@ link: { vor: 'Satzanfang ', text: 'Ankertext', href: 'https://…', nach: '. Res
 
 | Seite | Abschnitt | Ankertext | Ziel | rel | seit |
 |---|---|---|---|---|---|
-| /ki-automatisierung | Häufige Fragen → „Was bedeutet der EU AI Act für unsere Automatisierung?“ | KI-Audit | https://www.aiactaudit.de/ | sponsored noopener | 21.12.2026 |
+| /ki-automatisierung | Häufige Fragen → „Was bedeutet der EU AI Act für unsere Automatisierung?“ | KI-Audit | https://www.aiactaudit.de/anwendungsfaelle (bis 22.12.2026: Startseite) | sponsored noopener | 21.12.2026 |
