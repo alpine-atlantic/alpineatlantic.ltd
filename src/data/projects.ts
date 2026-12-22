@@ -74,6 +74,14 @@ export const projects: Project[] = [
     image: screenshot('projekt-prince-properties-2026', 'Startseite von Prince Properties mit nächtlichem Blick auf die Bucht von Pattaya'),
   },
   {
+    title: 'Daniela MyVoice',
+    text: 'Website für die Sprecherin Daniela Rüttinger: Sprachaufnahmen für Imagefilm, Werbespot, Erklärvideo und Hörbuch auf Deutsch und Englisch, Hörproben, eine eigene Seite für Live-Musik und ein Formular für ein kostenloses Demo. Neu gebaut statt Baukasten-Seite, Anfragen landen in einem eigenen Verwaltungsbereich.',
+    branche: 'Sprecherin, Sprachaufnahmen',
+    leistung: 'Website, Anfrageformular, Server & Hosting',
+    website: { label: 'daniela-myvoice.com', href: 'https://daniela-myvoice.com/' },
+    image: screenshot('projekt-daniela-myvoice-2026-12', 'Startseite von Daniela MyVoice mit Foto der Sprecherin am Studiomikrofon und Knopf für ein kostenloses Demo'),
+  },
+  {
     title: 'Beet & Wasser',
     text: 'Hochbeet-Magazin für Balkon, Terrasse und kleine Gärten: Ratgeber zu Planen, Befüllen und Bewässern, Lexikon, Rezepte und ein Rechner für die nötige Füllmenge. Themen und Aufbau nach Suchdaten geplant.',
     branche: 'Garten, Online-Magazin',

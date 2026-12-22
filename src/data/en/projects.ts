@@ -44,6 +44,13 @@ const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis
     alt: 'Home page of Prince Properties with a night view over the bay of Pattaya',
   },
   {
+    title: 'Daniela MyVoice',
+    text: 'Website for the voice-over artist Daniela Rüttinger: voice recordings for corporate films, commercials, explainer videos and audiobooks in German and English, audio samples, a separate page for live music and a form for a free demo. Rebuilt from scratch instead of a site-builder page, with inquiries collected in a dedicated admin area.',
+    branche: 'Voice-over artist, voice recordings',
+    leistung: 'Website, inquiry form, server & hosting',
+    alt: 'Home page of Daniela MyVoice with a photo of the voice-over artist at a studio microphone and a button for a free demo',
+  },
+  {
     title: 'Beet & Wasser',
     text: 'Raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
     branche: 'Gardening, online magazine',
