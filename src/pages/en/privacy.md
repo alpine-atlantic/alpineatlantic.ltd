@@ -21,13 +21,13 @@ Email: [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd)
 
 As we have no establishment in the EU, we have designated the following representative in the European Union pursuant to Art.&nbsp;27 GDPR:
 
-MJ Marketing LTD\
-Makedonias 5, Sunrise Complex, House 5\
-7080 Pyla, Larnaca, Cyprus\
-Registration number: HE 448541\
-VAT ID: CY60018021Q
+IT-Recht Kanzlei GmbH & Co. KG\
+Alter Messeplatz 2\
+80339 München, Germany\
+Phone: [+49 89 130 1433-0](tel:+498913014330)\
+Email: [dsgvo@it-recht-kanzlei.de](mailto:dsgvo@it-recht-kanzlei.de)
 
-MJ Marketing LTD is the point of contact for supervisory authorities and data subjects in the European Union regarding questions on the processing of personal data. You may also contact us directly with any data protection concerns.
+IT-Recht Kanzlei is the point of contact for supervisory authorities and data subjects in the European Union regarding questions on the processing of personal data. You may also contact us directly with any data protection concerns.
 
 ## 3. Collection and Processing of Data
 

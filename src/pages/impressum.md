@@ -51,13 +51,13 @@ Die Endung „.ltd“ unserer Internetadresse ist eine Domain-Endung und keine R
 
 ## Vertreter in der EU (Art. 27 DSGVO)
 
-MJ Marketing LTD\
-Makedonias 5, Sunrise Complex, House 5\
-7080 Pyla, Larnaca, Zypern\
-Registernummer: HE 448541\
-UID: CY60018021Q
+IT-Recht Kanzlei GmbH & Co. KG\
+Alter Messeplatz 2\
+80339 München, Deutschland\
+Telefon: [+49 89 130 1433-0](tel:+498913014330)\
+E-Mail: [dsgvo@it-recht-kanzlei.de](mailto:dsgvo@it-recht-kanzlei.de)
 
-Die MJ Marketing LTD ist Ansprechpartnerin für Aufsichtsbehörden und betroffene Personen in der Europäischen Union bei Fragen zur Verarbeitung personenbezogener Daten.
+Die IT-Recht Kanzlei ist Ansprechpartnerin für Aufsichtsbehörden und betroffene Personen in der Europäischen Union bei Fragen zur Verarbeitung personenbezogener Daten.
 
 ## Verbraucherstreitbeilegung
 

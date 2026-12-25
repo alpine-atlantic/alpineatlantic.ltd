@@ -18,13 +18,13 @@ E-Mail: [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd)
 
 Da wir keine Niederlassung in der EU haben, haben wir nach Art.&nbsp;27 DSGVO folgenden Vertreter in der Europäischen Union benannt:
 
-MJ Marketing LTD\
-Makedonias 5, Sunrise Complex, House 5\
-7080 Pyla, Larnaca, Zypern\
-Registernummer: HE 448541\
-UID: CY60018021Q
+IT-Recht Kanzlei GmbH & Co. KG\
+Alter Messeplatz 2\
+80339 München, Deutschland\
+Telefon: [+49 89 130 1433-0](tel:+498913014330)\
+E-Mail: [dsgvo@it-recht-kanzlei.de](mailto:dsgvo@it-recht-kanzlei.de)
 
-Die MJ Marketing LTD ist Ansprechpartnerin für Aufsichtsbehörden und betroffene Personen in der Europäischen Union bei Fragen zur Verarbeitung personenbezogener Daten. Sie können sich mit allen Anliegen zum Datenschutz auch direkt an uns wenden.
+Die IT-Recht Kanzlei ist Ansprechpartnerin für Aufsichtsbehörden und betroffene Personen in der Europäischen Union bei Fragen zur Verarbeitung personenbezogener Daten. Sie können sich mit allen Anliegen zum Datenschutz auch direkt an uns wenden.
 
 ## 3. Erhebung und Verarbeitung von Daten
 
