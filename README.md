@@ -24,7 +24,8 @@ es würde die Seite mit dem alten Stand überschreiben.
 | Branchen (Karten, Dropdown, Fußzeile) | `src/data/branches.ts` |
 | „Passen wir zusammen?“ | `src/data/fit.ts` |
 | Ablauf | `src/data/steps.ts` |
-| Projekte | `src/data/projects.ts` |
+| Projekte (die ersten `projekteVorne` offen, der Rest hinter „Alle Projekte anzeigen“) | `src/data/projects.ts` |
+| Namen der drei Checks (Menü, Karten, Wegweiser, Querverweise) – nur hier ändern | `src/data/checks.ts`, `src/data/en/checks.ts` |
 | Über uns | `src/data/about.ts` |
 | FAQ (Liste **und** FAQPage-Markup) | `src/data/faq.ts` |
 | Kontaktformular, Direktkontakt, Formularmeldungen | `src/data/contact.ts` |
@@ -45,6 +46,15 @@ Fließtext mit Link oder Fettdruck schreibt man als Liste, z. B.
 `src/data/seiten/` – Titel, Description, Kopf, Eckdaten, Inhaltsblöcke, FAQ, Abschlusskasten, Schema.org-Service.
 Alle zehn werden von einer Vorlage (`src/components/SubPage.astro`) gebaut, die Adresse steht als `path` in der Datei.
 **Neue Seite:** vorhandene Datei kopieren, `path` und Inhalte ändern – fertig, keine weitere Datei nötig.
+
+Felder für Sonderfälle: `notfall: true` (Anruf- und WhatsApp-Knopf statt Terminbuchung), `check` (Verweis auf die beiden
+anderen Checks), `og` (eigenes Vorschaubild; Quelle: `../alpine-atlantic-seo/og-leistungen-2026-12/rendern.js`).
+
+**Vorbereitet, noch nicht eingebunden** (erst mit echten, freigegebenen Inhalten): `SpsReferenz.astro`,
+`Preisorientierung.astro`, `Testimonials.astro` (erscheint auf der Startseite, sobald `src/data/testimonials.ts` Einträge hat).
+
+**Schwebender WhatsApp-Knopf:** ruht, solange ein anderer WhatsApp-Link sichtbar ist, auf Handy und Tablet auch bei
+sichtbarer Hauptüberschrift (`Footer.astro`).
 
 ## Sitemap
 

@@ -57,7 +57,7 @@ const schema = [
               <span class="mono"><time datetime={m.datum}>{datumLang(m.datum)}</time> · {m.marke}</span>
               <h3><a href={`${s.path}/${m.slug}`}>{m.titel}</a></h3>
               <p>{m.vorspann}</p>
-              <a class="textlink" href={`${s.path}/${m.slug}`} aria-label={`${s.liste.mehr}: ${m.titel}`}>{s.liste.mehr}<Icon name="arrow-right" class="ico-go" /></a>
+              <a class="textlink" href={`${s.path}/${m.slug}`}>{s.liste.mehr}<span class="sr-only">: {m.titel}</span><Icon name="arrow-right" class="ico-go" /></a>
             </li>
           ))}
         </ul>

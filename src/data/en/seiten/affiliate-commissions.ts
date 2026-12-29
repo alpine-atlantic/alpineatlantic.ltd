@@ -3,9 +3,9 @@ import type { SubPage } from '../../types';
 
 const seite: SubPage = {
   path: '/en/affiliate-commissions',
-  title: 'Affiliate Commission Checks: Match Returns & Cancellations | Alpine Atlantic',
+  title: 'Affiliate Commission & Returns Checks | Alpine Atlantic',
   description:
-    'Spot commissions on returned or cancelled orders automatically: reconciliation between your store and the affiliate network, set up for your store. With calculator.',
+    'Spot commissions on returned or cancelled orders automatically: we reconcile your store with the affiliate network. With a free commission calculator.',
   waText: 'Hello! I’d like to have our affiliate commissions reconciled with returns and cancellations.',
   breadcrumb: [
     { name: 'Services', href: '/en#leistungen' },

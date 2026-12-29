@@ -12,10 +12,11 @@ import Sicherheitscheck from './Sicherheitscheck.astro';
 import TwinLive from './TwinLive.astro';
 import PhpPruefer from './PhpPruefer.astro';
 import ProvisionsRechner from './ProvisionsRechner.astro';
+import AndereChecks from './AndereChecks.astro';
 import type { SubPage } from '../data/types';
 import { inhalte } from '../inhalte';
 import { breadcrumbList, service, article } from '../lib/schema';
-import { whatsappHref, mailHref } from '../lib/links';
+import { whatsappHref, mailHref, telHref, nbsp } from '../lib/links';
 
 interface Props {
   seite: SubPage;
@@ -43,8 +44,8 @@ const schema = [
   title={s.title}
   description={s.description}
   canonical={s.path}
-  ogImage={s.article?.ogImage}
-  ogImageAlt={s.article?.ogImageAlt}
+  ogImage={s.og?.image ?? s.article?.ogImage}
+  ogImageAlt={s.og?.alt ?? s.article?.ogImageAlt}
   faq={s.faq}
   schema={schema}
   waText={s.waText}
@@ -56,7 +57,13 @@ const schema = [
     <h1 id="hero-title" class="h1-wide">{s.hero.title}</h1>
     <div class="subhero-row">
       <p class="lead"><RichText value={s.hero.lead} /></p>
-      {s.heroCta
+      {s.notfall
+        ? <div class="notfall-wege">
+            <a href={telHref} class="btn"><Icon name="phone" />{t.notfall.anrufen}: {nbsp(site.phone.display)}</a>
+            <a href={whatsappHref(s.waText)} class="btn btn-outline" target="_blank" rel="noopener"><Icon name="message-chat" />{t.notfall.whatsapp}</a>
+            <a href={site.terminPage} class="textlink">{ui.headerCta.long}<Icon name="arrow-right" class="ico-go" /></a>
+          </div>
+        : s.heroCta
         ? <a href={s.heroCta.href} class="btn"><Icon name={s.heroCta.icon ?? 'edit'} />{s.heroCta.label}</a>
         : <a href={site.terminPage} class="btn"><Icon name="calendar" />{t.heroCta}</a>}
     </div>
@@ -68,6 +75,8 @@ const schema = [
   {s.werkzeug === 'twin' && <TwinLive />}
   {s.werkzeug === 'php' && <PhpPruefer />}
   {s.werkzeug === 'provision' && <ProvisionsRechner />}
+
+  {s.check && <AndereChecks aktuell={s.check} />}
 
   <section class="container sublayout" aria-label={s.layoutLabel}>
     <aside class="subnav">
@@ -96,13 +105,27 @@ const schema = [
         <p><RichText value={s.cta.text} /></p>
       </div>
       <div class="cta-actions">
-        <a href={site.terminPage} class="btn"><Icon name="calendar" />{t.ctaMain}</a>
-        <div class="cta-grid">
-          <a href={`${d.home}#kontakt`} class="btn btn-outline"><Icon name="edit" />{t.ctaForm}</a>
-          <a href={mailHref(s.cta.mailSubject)} class="btn btn-outline"><Icon name="mail" />{t.ctaMail}</a>
-          <a href={whatsappHref(s.waText)} class="btn btn-outline" target="_blank" rel="noopener"><Icon name="message-chat" />{t.ctaWhatsapp}</a>
-        </div>
-        <span class="cta-note">{site.email} · {t.phoneShort} {site.phone.display} · {t.ctaWhatsapp} {site.whatsapp.display}</span>
+        {s.notfall ? (
+          <div class="notfall-wege">
+            <a href={telHref} class="btn"><Icon name="phone" />{t.notfall.anrufen}: {nbsp(site.phone.display)}</a>
+            <a href={whatsappHref(s.waText)} class="btn btn-outline" target="_blank" rel="noopener"><Icon name="message-chat" />{t.notfall.whatsapp}</a>
+            <a href={site.terminPage} class="textlink">{ui.headerCta.long}<Icon name="arrow-right" class="ico-go" /></a>
+          </div>
+        ) : (
+          <Fragment>
+            <a href={site.terminPage} class="btn"><Icon name="calendar" />{t.ctaMain}</a>
+            <div class="cta-grid">
+              <a href={`${d.home}#kontakt`} class="btn btn-outline"><Icon name="edit" />{t.ctaForm}</a>
+              <a href={mailHref(s.cta.mailSubject)} class="btn btn-outline"><Icon name="mail" />{t.ctaMail}</a>
+              <a href={whatsappHref(s.waText)} class="btn btn-outline" target="_blank" rel="noopener"><Icon name="message-chat" />{t.ctaWhatsapp}</a>
+            </div>
+          </Fragment>
+        )}
+        <ul class="cta-note">
+          <li><a href={mailHref(s.cta.mailSubject)}>{site.email}</a></li>
+          <li>{t.phoneShort} <a href={telHref}>{nbsp(site.phone.display)}</a></li>
+          <li>{t.ctaWhatsapp} <a href={whatsappHref(s.waText)} target="_blank" rel="noopener">{nbsp(site.whatsapp.display)}</a></li>
+        </ul>
       </div>
     </div>
   </section>

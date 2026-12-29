@@ -7,6 +7,7 @@
  * (Einstufung je Meldung, Bedingungen der fünf kritischen im Volltext). Keine Angaben aus Drittberichten übernommen.
  */
 import type { SubPage } from '../types';
+import { checks } from '../checks';
 
 const MELDUNG = 'https://www.php.net/archive/2026.php#2026-12-17-1';
 const VORAB = 'https://www.php.net/archive/2026.php#2026-12-16-1';
@@ -275,7 +276,7 @@ const seite: SubPage = {
             { label: 'Serverwartung & Überwachung', href: '/serverwartung' },
             { label: 'Shopware-Entwicklung und Migration', href: '/shopware' },
             { label: 'Website, Shop, CRM & App', href: '/webentwicklung' },
-            { label: 'Kostenloser Sicherheitscheck', href: '/sicherheitscheck' },
+            checks.technik,
           ],
         },
       ],

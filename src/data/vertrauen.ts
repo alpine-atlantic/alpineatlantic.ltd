@@ -4,6 +4,7 @@
  * Keine Ergebniszahlen, solange keine ausgewertet sind. Kündigungsfrist wie in den AGB (Abschnitt Hosting und Wartung).
  */
 import type { Image, Link, Rich } from './types';
+import { checks } from './checks';
 
 export interface Stolperstein {
   title: string;
@@ -19,7 +20,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Der Browser warnt vor Ihrer Seite',
     text: 'Ein abgelaufenes Zertifikat oder eine Warnung von Google oder einem Virenscanner – und Besucher brechen ab, bevor sie Ihr Angebot sehen.',
-    link: { label: 'Website prüfen', href: '/website-pruefen' },
+    link: checks.technik,
   },
   {
     title: 'Veraltete Software auf dem Server',
@@ -29,7 +30,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Pflichtangaben mit Fehlern',
     text: 'Cookie-Banner, Impressum oder Datenschutzerklärung passen nicht zur Seite. Das kostet Vertrauen und kann Abmahnungen nach sich ziehen.',
-    link: { label: 'Kostenloser Website-Check', href: '/website-check' },
+    link: checks.pflicht,
   },
   {
     title: 'Niemand misst, woher Anfragen kommen',

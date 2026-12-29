@@ -1,6 +1,7 @@
 /** English version of site.ts: company data, contact channels, navigation, footer and meta defaults. */
 import type { Link } from '../types';
 import { site as de } from '../site';
+import { checks } from './checks';
 
 export const site = {
   ...de,
@@ -18,7 +19,7 @@ export const site = {
     ...de.meta,
     title: 'PLC, Software & AI Services for SMEs | Alpine Atlantic',
     description:
-      'IT and engineering services for industry and SMEs in Austria, Germany and Switzerland: PLC programming, software, AI automation, websites and server maintenance at a fixed price.',
+      'IT services for industry and SMEs in Austria, Germany and Switzerland: PLC programming, software, AI automation and websites at a fixed price.',
     ogImageAlt:
       'Alpine Atlantic – control engineering and software from a single source, IT services for Austria, Germany and Switzerland',
   },
@@ -73,6 +74,7 @@ export const ui = {
     phoneShort: 'Tel.',
     serviceArea: ['AT', 'DE', 'CH'],
     legalKicker: 'Legal',
+    notfall: { anrufen: 'Call now', whatsapp: 'Report the fault via WhatsApp' },
   },
 } as const;
 
@@ -80,7 +82,7 @@ export const ui = {
 export const header = {
   topbar: {
     available: 'Emergency hotline for downtime',
-    check: { label: 'Free website check', href: '/en/website-check' } as Link,
+    check: checks.pflicht as Link,
   },
   menuOpen: 'Menu',
   menuGroups: { services: 'Services', branches: 'Industries', company: 'Company' },
@@ -112,9 +114,9 @@ export const serviceMenu: { title: string; links: (Link & { hint: string; unter?
       { label: 'Affiliate commission checks', href: '/en/affiliate-commissions', hint: 'Matched against returns and cancellations', unter: true },
       { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo', hint: 'Get found – in AI answers, too' },
       { label: 'Server maintenance', href: '/en/server-maintenance', hint: 'Updates, backups, monitoring' },
-      { label: 'Website check', href: '/en/website-check', hint: 'Free and without obligation' },
-      { label: 'Security check', href: '/en/security-check', hint: 'TLS, headers, DNS – instantly', unter: true },
-      { label: 'Is this site safe?', href: '/en/website-safety-check', hint: 'Do Google or antivirus tools warn?', unter: true },
+      checks.pflicht,
+      checks.technik,
+      checks.ruf,
       { label: 'IT services & support', href: '/en#kontakt', hint: 'Emergency hotline for downtime' },
     ],
   },

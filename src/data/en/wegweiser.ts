@@ -1,5 +1,6 @@
 /** English version of src/data/wegweiser.ts (guide, billing models, free-tool callouts). */
 import type { Anliegen, Hinweis, Preismodell } from '../wegweiser';
+import { checks } from './checks';
 
 export const wegweiser = {
   legende: 'Your situation',
@@ -70,11 +71,11 @@ export const wegweiser = {
     {
       frage: 'We don’t know how secure our website is',
       titel: 'Check it yourself first – free, in seconds',
-      text: 'Our security check shows the state of your certificate, encryption, security headers and DNS. For cookie banners, legal notice and privacy policy there is our website check.',
-      abrechnung: 'Both checks free, fixes at a fixed price',
+      text: 'Our technical check shows the state of your certificate, encryption, security headers and DNS. For cookie banner, legal notice and privacy policy, request an issue list.',
+      abrechnung: 'Check and issue list free, fixes at a fixed price',
       links: [
-        { label: 'Security check', href: '/en/security-check' },
-        { label: 'Website check', href: '/en/website-check' },
+        checks.technik,
+        checks.pflicht,
       ],
     },
   ] satisfies Anliegen[],
@@ -121,13 +122,13 @@ export const hinweise = {
   sicherheitscheck: {
     tag: 'Free · no sign-up',
     titel: 'How secure is your website?',
-    text: 'Certificate, encryption, security headers and DNS: our security check shows the result within seconds.',
-    link: { label: 'Check a website', href: '/en/security-check' },
+    text: 'Certificate, encryption, security headers and DNS: our technical check shows the result within seconds.',
+    link: checks.technik,
   },
   websiteCheck: {
     tag: 'Free · no obligation',
     titel: 'Find legal pitfalls',
     text: 'Cookie banner, legal notice, privacy policy and withdrawal notice: we check your website for common errors and send you a written list of issues.',
-    link: { label: 'Request the website check', href: '/en/website-check' },
+    link: checks.pflicht,
   },
 } satisfies Record<string, Hinweis>;

@@ -5,8 +5,8 @@ import type { SubPage } from '../../types';
 
 const seite: SubPage = {
   path: '/en/data-center',
-  title: 'Data Center Digital Twin & DCIM Software – Live Demo | Alpine Atlantic',
-  description: 'Digital twin for your data center: simulate power chain, UPS, cooling and PUE, monitor equipment read-only via SNMP, alerting through Alertmanager. With a live demo.',
+  title: 'Data Center Digital Twin & DCIM Software | Alpine Atlantic',
+  description: 'Digital twin for your data center: simulate power chain, UPS, cooling and PUE, monitor equipment read-only via SNMP and raise alerts. With a live demo.',
   waText: 'Hello! I saw the data center demo and would like to talk about a digital twin for our facility.',
   breadcrumb: [{ name: 'Services', href: '/en#leistungen' }],
   breadcrumbName: 'Data center',
@@ -20,6 +20,7 @@ const seite: SubPage = {
   },
   heroCta: { label: 'View live demo', href: '#live', icon: 'arrow-down' },
   werkzeug: 'twin',
+  og: { image: '/assets/og-data-center.jpg', alt: 'Digital twin for your data center: simulate, monitor, alert – Alpine Atlantic' },
   layoutLabel: 'Digital twin and DCIM for data centers',
   facts: [
     { label: 'Modes', value: 'Simulation, live, replay' },

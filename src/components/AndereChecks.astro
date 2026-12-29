@@ -1,0 +1,19 @@
+---
+/** Auf jeder der drei Check-Seiten: Verweis auf die beiden anderen. Namen kommen aus data/checks.ts. */
+import type { CheckId } from '../data/checks';
+import { inhalte } from '../inhalte';
+import Icon from './Icon.astro';
+
+interface Props {
+  aktuell: CheckId;
+}
+
+const { checks, checksAndere } = inhalte(Astro.url);
+const andere = (Object.keys(checks) as CheckId[]).filter((id) => id !== Astro.props.aktuell).map((id) => checks[id]);
+---
+<nav class="container andere-checks" aria-labelledby="andere-checks-titel">
+  <span class="mono" id="andere-checks-titel">{checksAndere}</span>
+  <ul>
+    {andere.map((c) => <li><a href={c.href} class="textlink">{c.label}<Icon name="arrow-right" class="ico-go" /></a><span>{c.hint}</span></li>)}
+  </ul>
+</nav>

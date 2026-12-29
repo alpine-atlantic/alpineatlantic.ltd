@@ -20,6 +20,7 @@ const seite: SubPage = {
     title: 'KI-Automatisierung für KMU: Schluss mit Routinearbeit',
     lead: 'Jede Woche gehen in kleinen und mittleren Betrieben Stunden für Aufgaben verloren, die ein Computer zuverlässiger erledigen könnte. Wir digitalisieren Ihre Prozesse mit KI – pragmatisch, bezahlbar und ohne Ihre gewohnten Abläufe umzukrempeln.',
   },
+  og: { image: '/assets/og-ki-automatisierung.jpg', alt: 'KI-Automatisierung: Routinearbeit, die sich selbst erledigt – Alpine Atlantic' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },

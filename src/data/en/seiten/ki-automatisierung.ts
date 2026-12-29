@@ -20,6 +20,7 @@ const seite: SubPage = {
     title: 'AI Automation for SMEs: No More Busywork',
     lead: 'Every week, small and medium-sized businesses lose hours to tasks a computer could handle more reliably. We digitize your processes with AI – pragmatically, affordably and without turning your familiar workflows upside down.',
   },
+  og: { image: '/assets/og-ai-automation.jpg', alt: 'AI automation: routine work that runs on its own – Alpine Atlantic' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Fixed price after initial consultation' },

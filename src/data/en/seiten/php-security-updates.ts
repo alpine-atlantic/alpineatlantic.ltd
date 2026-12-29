@@ -6,6 +6,7 @@
  * advisories in github.com/php/php-src/security/advisories (same sources as the German page).
  */
 import type { SubPage } from '../../types';
+import { checks } from '../checks';
 
 const RELEASE = 'https://www.php.net/archive/2026.php#2026-12-17-1';
 const PREANNOUNCEMENT = 'https://www.php.net/archive/2026.php#2026-12-16-1';
@@ -274,7 +275,7 @@ const seite: SubPage = {
             { label: 'Server maintenance & monitoring', href: '/en/server-maintenance' },
             { label: 'Shopware development and migration', href: '/en/shopware' },
             { label: 'Websites, shops, CRM & apps', href: '/en/web-development' },
-            { label: 'Free security check', href: '/en/security-check' },
+            checks.technik,
           ],
         },
       ],

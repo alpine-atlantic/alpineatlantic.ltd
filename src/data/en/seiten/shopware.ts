@@ -1,5 +1,6 @@
 /** Subpage /en/shopware – Shopware services (store development, migration, plugins, integrations, support); English version of /shopware */
 import type { SubPage } from '../../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/en/shopware',
@@ -180,7 +181,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'SEO, GEO & Backlinks', href: '/en/web-development#seo' },
-            { label: 'Free website check', href: '/en/website-check' },
+            checks.pflicht,
           ],
         },
       ],

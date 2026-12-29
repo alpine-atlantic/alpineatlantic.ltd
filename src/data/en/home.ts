@@ -13,21 +13,21 @@ export const branches: Branch[] = [
     title: 'Machine & plant builders',
     text: 'PLC capacity when you need it, commissioning, retrospective documentation and machine data all the way into your ERP.',
     href: '/en/industries/machine-building',
-    more: 'Learn more',
+    more: 'More for machine & plant builders',
   },
   {
     tag: 'SMEs',
     title: 'Skilled trades & service firms',
     text: 'A website that gets found in your region, and less office work for quotes and invoices.',
     href: '/en/industries/trades-services',
-    more: 'Learn more',
+    more: 'More for trades & service firms',
   },
   {
     tag: 'Real estate',
     title: 'Agents & property managers',
     text: 'Property website and CRM in one: listings, contacts and viewings in one place, ads published online automatically.',
     href: '/en/industries/real-estate',
-    more: 'Learn more',
+    more: 'More for agents & property managers',
   },
 ];
 

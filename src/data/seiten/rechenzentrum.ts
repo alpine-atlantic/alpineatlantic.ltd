@@ -10,8 +10,8 @@ import type { SubPage } from '../types';
 
 const seite: SubPage = {
   path: '/rechenzentrum',
-  title: 'Digitaler Zwilling für Rechenzentren – Live-Demo | Alpine Atlantic',
-  description: 'Digitaler Zwilling für Ihr Rechenzentrum: Stromkette, USV, Kühlung und PUE simulieren, Anlagen per SNMP nur lesend überwachen, Alarme über Alertmanager. Mit Live-Demo.',
+  title: 'Digitaler Zwilling für Rechenzentren | Alpine Atlantic',
+  description: 'Digitaler Zwilling für Ihr Rechenzentrum: Stromkette, USV, Kühlung und PUE simulieren, Anlagen per SNMP nur lesend überwachen und alarmieren. Mit Live-Demo.',
   waText: 'Hallo! Ich habe die Rechenzentrums-Demo gesehen und möchte über einen digitalen Zwilling für unsere Anlage sprechen.',
   breadcrumb: [{ name: 'Leistungen', href: '/#leistungen' }],
   breadcrumbName: 'Rechenzentrum',
@@ -25,6 +25,7 @@ const seite: SubPage = {
   },
   heroCta: { label: 'Live-Demo ansehen', href: '#live', icon: 'arrow-down' },
   werkzeug: 'twin',
+  og: { image: '/assets/og-rechenzentrum.jpg', alt: 'Digitaler Zwilling für Ihr Rechenzentrum: simulieren, überwachen, alarmieren – Alpine Atlantic' },
   layoutLabel: 'Digitaler Zwilling und DCIM für Rechenzentren',
   facts: [
     { label: 'Betriebsarten', value: 'Simulation, Live, Wiedergabe' },

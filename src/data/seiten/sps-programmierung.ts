@@ -20,6 +20,7 @@ const seite: SubPage = {
     title: 'SPS-Programmierung: Steuerungen entwickeln, erweitern, retten',
     lead: 'Ob Neuentwicklung, Erweiterung einer bestehenden Anlage oder Fehlersuche unter Zeitdruck: Wir programmieren speicherprogrammierbare Steuerungen für Maschinen und Anlagen – sauber dokumentiert, zum Festpreis und bei Stillstand rund um die Uhr erreichbar.',
   },
+  og: { image: '/assets/og-sps-programmierung.jpg', alt: 'SPS-Programmierung: Steuerungen entwickeln, erweitern, retten – Alpine Atlantic' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Festpreis nach Analyse' },
@@ -192,7 +193,7 @@ const seite: SubPage = {
     },
     {
       q: 'Mit welchen SPS-Systemen arbeiten Sie?',
-      a: 'Wir arbeiten herstellerübergreifend mit den gängigen Plattformen und Entwicklungsumgebungen der Industrie, programmiert in den Sprachen nach IEC 61131-3. Nennen Sie uns Ihre Steuerung – in der kostenlosen Erstberatung klären wir, ob und wie wir helfen können.',
+      a: 'Wir arbeiten herstellerübergreifend, darunter mit Siemens (TIA Portal, STEP 7), Beckhoff TwinCAT und CODESYS-basierten Systemen. Programmiert wird in den Sprachen nach IEC 61131-3. Ist bei Ihnen eine andere Steuerung verbaut, nennen Sie uns den Typ – in der kostenlosen Erstberatung klären wir, ob und wie wir helfen können.',
     },
     {
       q: 'Was kostet SPS-Programmierung?',

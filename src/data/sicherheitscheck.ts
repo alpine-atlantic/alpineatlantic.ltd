@@ -7,6 +7,8 @@
  * gewinnt der erste Schlüssel (außer „standard“), dessen Wert im Ergebnis gesetzt ist; sonst „standard“.
  */
 
+import { checks } from './checks';
+
 export type Variante = string | ({ standard: string } & Record<string, string>);
 export interface PruefText {
   titel: string;
@@ -104,7 +106,7 @@ export const sicherheitscheck = {
       titel: 'Ihre eigene Website wird gemeldet?',
       text: 'Wir finden heraus, welcher Anbieter warnt und warum, prüfen die Seite auf echten Befall und beantragen die Neubewertung.',
       termin: 'Hilfe anfragen',
-      check: { label: 'Vollständigen Sicherheitscheck starten', href: '/sicherheitscheck' },
+      check: checks.technik,
     },
   },
   fehler: {

@@ -4,6 +4,7 @@
  * Alle Aussagen zu Preisen und Leistungen stammen aus den Leistungsseiten – bei Änderungen dort hier mitziehen.
  */
 import type { Link } from './types';
+import { checks } from './checks';
 
 export interface Anliegen {
   /** Auswahlknopf: die Lage aus Sicht des Besuchers */
@@ -86,11 +87,11 @@ export const wegweiser = {
     {
       frage: 'Wir wissen nicht, wie sicher unsere Website ist',
       titel: 'Erst selbst prüfen – kostenlos, in Sekunden',
-      text: 'Unser Sicherheitscheck zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht. Für Cookie-Banner, Impressum und Datenschutzerklärung gibt es den Website-Check.',
-      abrechnung: 'Beide Checks kostenlos, Behebung zum Festpreis',
+      text: 'Unser Technik-Check zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht. Für Cookie-Banner, Impressum und Datenschutzerklärung fordern Sie eine Mängelliste an.',
+      abrechnung: 'Check und Mängelliste kostenlos, Behebung zum Festpreis',
       links: [
-        { label: 'Sicherheitscheck', href: '/sicherheitscheck' },
-        { label: 'Website-Check', href: '/website-check' },
+        checks.technik,
+        checks.pflicht,
       ],
     },
   ] satisfies Anliegen[],
@@ -152,14 +153,14 @@ export const hinweise = {
   sicherheitscheck: {
     tag: 'Kostenlos · ohne Anmeldung',
     titel: 'Wie sicher ist Ihre Website?',
-    text: 'Zertifikat, Verschlüsselung, Sicherheits-Header und DNS: Unser Sicherheitscheck zeigt das Ergebnis in wenigen Sekunden.',
-    link: { label: 'Website prüfen', href: '/sicherheitscheck' },
+    text: 'Zertifikat, Verschlüsselung, Sicherheits-Header und DNS: Unser Technik-Check zeigt das Ergebnis in wenigen Sekunden.',
+    link: checks.technik,
   },
   websiteCheck: {
     tag: 'Kostenlos · unverbindlich',
     titel: 'Rechtliche Stolperfallen finden',
     text: 'Cookie-Banner, Impressum, Datenschutzerklärung und Widerrufsbelehrung: Wir prüfen Ihre Website auf typische Fehler und schicken Ihnen eine verständliche Mängelliste.',
-    link: { label: 'Website-Check anfordern', href: '/website-check' },
+    link: checks.pflicht,
   },
 } satisfies Record<string, Hinweis>;
 

@@ -28,6 +28,8 @@ export interface Mitteilung {
   /** Produkt oder Marke, um die es geht – erscheint als Überzeile */
   marke: string;
   titel: string;
+  /** Kurzer Seitentitel für <title> und Suchergebnisse (mit „ | Presse“ höchstens ca. 60 Zeichen); ohne Angabe gilt titel */
+  seitentitel?: string;
   /** Kurzfassung für Übersicht, Meta-Description und Vorspann */
   vorspann: string;
   abschnitte: Abschnitt[];
@@ -41,7 +43,7 @@ export const presseSeite = {
   path: '/presse',
   title: 'Presse und Neuigkeiten | Alpine Atlantic LLC',
   description:
-    'Pressemitteilungen der Alpine Atlantic LLC zu Inventurklar, VPU-Vorbereitung, MPU-Sicher, Drohnenklar und weiteren Produkten. Mit Pressekontakt und Unternehmensfakten.',
+    'Pressemitteilungen der Alpine Atlantic LLC zu Inventurklar, VPU-Vorbereitung, MPU-Sicher, Drohnenklar und mehr. Mit Pressekontakt und Unternehmensfakten.',
   pathline: { links: [{ label: 'Unternehmen', href: '/#ueber-uns' }], current: 'Presse' },
   hero: {
     kicker: 'Newsroom',
@@ -105,6 +107,7 @@ export const mitteilungen: Mitteilung[] = [
     ort: 'Albuquerque',
     marke: 'VPU-Vorbereitung Österreich',
     titel: 'VPU-Vorbereitung Österreich: Übungen für die Computertests jetzt auch auf Türkisch, Bosnisch/Kroatisch/Serbisch und Englisch',
+    seitentitel: 'VPU-Übungen jetzt auf Türkisch, BKS und Englisch',
     vorspann:
       'VPU-Vorbereitung Österreich hat den Übungsbereich seines Online-Trainings für die verkehrspsychologische Untersuchung (VPU) erweitert: Seit 9. Dezember 2026 lässt sich die Oberfläche von Deutsch auf Türkisch, Bosnisch/Kroatisch/Serbisch und Englisch umschalten.',
     abschnitte: [
@@ -152,6 +155,7 @@ export const mitteilungen: Mitteilung[] = [
     ort: 'Albuquerque',
     marke: 'Inventurklar',
     titel: 'Inventurklar stellt kostenlose Rechner für Lager und Inventur online',
+    seitentitel: 'Inventurklar: Gratis-Rechner für Lager und Inventur',
     vorspann:
       'Die Inventur-App Inventurklar bietet seit dem 10. Dezember 2026 vier kostenlose Lagerrechner und einen Generator für QR-Code-Etiketten an. Alles läuft im Browser, ohne Anmeldung. Die Eingaben werden weder gesendet noch gespeichert.',
     abschnitte: [

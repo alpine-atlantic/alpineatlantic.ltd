@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/plc-programming',
   title: 'PLC Programming & Control Engineering | Alpine Atlantic',
-  description: 'PLC programming services: new development, extensions, troubleshooting and documentation of control systems. Fixed price after analysis, emergency hotline for downtime.',
+  description: 'PLC programming services: new development, extensions, troubleshooting and documentation. Fixed price after analysis, emergency hotline for downtime.',
   waText: 'Hello! I have a question about PLC programming.',
   breadcrumb: [
     { name: 'Services', href: '/en#leistungen' },
@@ -20,6 +20,7 @@ const seite: SubPage = {
     title: 'PLC Programming: Build, Extend and Rescue Control Systems',
     lead: 'Whether it’s new development, extending an existing machine or tracking down a fault against the clock: we program programmable logic controllers for machines and plants – cleanly documented, at a fixed price, and reachable around the clock if a machine is down.',
   },
+  og: { image: '/assets/og-plc-programming.jpg', alt: 'PLC programming: control systems developed, extended, rescued – Alpine Atlantic' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Fixed price after analysis' },
@@ -192,7 +193,7 @@ const seite: SubPage = {
     },
     {
       q: 'Which PLC systems do you work with?',
-      a: 'We work across manufacturers with the industry’s common platforms and development environments, programming in the IEC 61131-3 languages. Tell us which controller you have – in the free initial consultation we’ll clarify whether and how we can help.',
+      a: 'We work across manufacturers, including Siemens (TIA Portal, STEP 7), Beckhoff TwinCAT and CODESYS-based systems, programming in the IEC 61131-3 languages. If you use a different controller, tell us the type – in the free initial consultation we’ll clarify whether and how we can help.',
     },
     {
       q: 'How much does PLC programming cost?',

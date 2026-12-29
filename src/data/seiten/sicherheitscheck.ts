@@ -6,6 +6,7 @@
  * nicht veröffentlicht (keine Rangliste, kein Siegel).
  */
 import type { SubPage } from '../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/sicherheitscheck',
@@ -13,16 +14,17 @@ const seite: SubPage = {
   description: 'Kostenloser Sicherheitscheck für Ihre Website: Verschlüsselung, Zertifikat, HTTPS, Sicherheits-Header und DNS – Ergebnis in Sekunden.',
   waText: 'Hallo! Ich habe den Sicherheitscheck für meine Website gemacht und würde das Ergebnis gerne besprechen.',
   breadcrumb: [{ name: 'Leistungen', href: '/#leistungen' }],
-  breadcrumbName: 'Sicherheitscheck',
-  pathline: { links: [{ label: 'Leistungen', href: '/#leistungen' }], current: 'Sicherheitscheck' },
+  breadcrumbName: 'Technik-Check',
+  check: 'technik',
+  pathline: { links: [{ label: 'Leistungen', href: '/#leistungen' }], current: 'Technik-Check' },
   hero: {
     title: 'Sicherheitscheck für Websites: Verschlüsselung, Header und Quantensicherheit',
     lead: [
-      'Wie gut ist Ihre Website abgesichert – und ist sie schon für die Zeit nach dem Quantencomputer gerüstet? Der Check prüft Zertifikat, TLS-Versionen, HTTPS-Pflicht, Sicherheits-Header und DNS. ',
+      'Der Technik-Check für Ihre eigene Website: Wie gut ist sie abgesichert – und ist sie schon für die Zeit nach dem Quantencomputer gerüstet? Der Check prüft Zertifikat, TLS-Versionen, HTTPS-Pflicht, Sicherheits-Header und DNS. ',
       { text: 'Kostenlos, ohne Anmeldung, Ergebnis in wenigen Sekunden.', strong: true },
     ],
   },
-  heroCta: { label: 'Website prüfen', href: '#pruefen' },
+  heroCta: { label: 'Technik-Check starten', href: '#pruefen', icon: 'arrow-down' },
   werkzeug: 'sicherheitscheck',
   layoutLabel: 'Erklärungen zum Sicherheitscheck',
   facts: [
@@ -47,7 +49,7 @@ const seite: SubPage = {
             [{ text: 'HTTPS-Pflicht:', strong: true }, ' Umleitung von HTTP auf HTTPS und HSTS mit ausreichender Laufzeit.'],
             [{ text: 'Sicherheits-Header:', strong: true }, ' Content Security Policy, X-Content-Type-Options, Schutz vor Einbettung, Referrer-Policy, Permissions-Policy, Cookie-Kennzeichen, Versionsangaben.'],
             [{ text: 'Weiteres:', strong: true }, ' Erreichbarkeit über IPv6, DNSSEC, CAA-Eintrag und security.txt nach RFC 9116.'],
-            [{ text: 'Einstufung durch Sicherheitsdienste:', strong: true }, ' Warnungen bei Google und Quad9, Domainalter und Links zu VirusTotal. Dieser Teil fließt nicht in die Punktzahl ein – die Ruf-Abfrage allein gibt es auch unter ', { text: 'Website prüfen', href: '/website-pruefen' }, '.'],
+            [{ text: 'Einstufung durch Sicherheitsdienste:', strong: true }, ' Warnungen bei Google und Quad9, Domainalter und Links zu VirusTotal. Dieser Teil fließt nicht in die Punktzahl ein – die Ruf-Abfrage allein, auch für fremde Websites, gibt es unter ', { text: checks.ruf.label, href: checks.ruf.href }],
           ],
         },
         { type: 'p', text: 'Jede bewertete Prüfung zählt gleich. Ein kritischer Fehler – etwa ein ungültiges Zertifikat oder fehlende HTTPS-Umleitung – bestimmt das Urteil unabhängig von der Punktzahl.' },
@@ -70,12 +72,11 @@ const seite: SubPage = {
       content: [
         { type: 'p', text: 'Der Check bewertet die Konfiguration von Server und Startseite, nicht die Sicherheit der Anwendung dahinter. Lücken im Code, veraltete Plugins, schwache Passwörter oder falsch vergebene Rechte findet nur eine Prüfung von innen oder ein Penetrationstest.' },
         { type: 'p', text: 'Einige Ergebnisse hängen von unserem Netz ab: Geprüft wird vom Rechenzentrum in Wien aus. Für DNSSEC, CAA und IPv6 fragen wir den validierenden Resolver Quad9 (gemeinnützige Stiftung mit Sitz in der Schweiz). Stehen mehrere Server hinter einer Domain, etwa bei Lastverteilern oder CDNs, können Ergebnisse zwischen zwei Prüfungen abweichen.' },
-        { type: 'p', text: 'Rechtliche Pflichtangaben wie Impressum, Datenschutzerklärung oder Cookie-Banner prüft dieser Check nicht – dafür gibt es unseren kostenlosen Website-Check.' },
+        { type: 'p', text: 'Rechtliche Pflichtangaben wie Impressum, Datenschutzerklärung oder Cookie-Banner prüft dieser Check nicht – dafür gibt es unsere kostenlose Mängelliste zu Pflichtangaben.' },
         {
           type: 'related',
           links: [
-            { label: 'Kostenloser Website-Check (Impressum, Cookies, Datenschutz)', href: '/website-check' },
-            { label: 'Website prüfen: Warnen Google oder Virenscanner?', href: '/website-pruefen' },
+            checks.pflicht,
             { label: 'Serverwartung: Updates, Backups, Überwachung', href: '/serverwartung' },
             { label: 'Website, Shop und App entwickeln lassen', href: '/webentwicklung' },
           ],

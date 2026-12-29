@@ -9,9 +9,9 @@ import type { SubPage } from '../types';
 
 const seite: SubPage = {
   path: '/affiliate-provisionen',
-  title: 'Affiliate-Provisionen prüfen: Abgleich mit Retouren | Alpine Atlantic',
+  title: 'Affiliate-Provisionen & Retouren prüfen | Alpine Atlantic',
   description:
-    'Provisionen für retournierte oder stornierte Bestellungen automatisch erkennen: Abgleich zwischen Shop und Affiliate-Netzwerk, eingerichtet für Ihren Shop. Mit Rechner.',
+    'Provisionen für retournierte oder stornierte Bestellungen automatisch erkennen: Abgleich zwischen Shop und Affiliate-Netzwerk für Ihren Shop. Mit Rechner.',
   waText: 'Hallo! Ich möchte Affiliate-Provisionen mit unseren Retouren und Stornos abgleichen lassen.',
   breadcrumb: [
     { name: 'Leistungen', href: '/#leistungen' },

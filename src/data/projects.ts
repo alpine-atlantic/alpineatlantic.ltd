@@ -7,10 +7,11 @@ export const factLabels = { branche: 'Branche', leistung: 'Leistung', website: '
 export interface Project {
   title: string;
   text: Rich;
-  branche: string;
-  leistung: string;
-  website: { label: string; href: string };
-  /** Ohne Bild erscheint das Projekt als Kurzkarte (z. B. wenn es oben schon als Fallstudie steht). */
+  /** Fakten unter dem Text; entfallen bei Kurzverweisen auf die Fallstudie. */
+  branche?: string;
+  leistung?: string;
+  website?: { label: string; href: string };
+  /** Ohne Bild erscheint das Projekt als schmaler Verweis über die ganze Breite (z. B. wenn es oben schon als Fallstudie steht). */
   image?: Image;
   /** Zusätzlicher Link unter den Fakten, z. B. zur Fallstudie */
   verweis?: Link;
@@ -29,6 +30,10 @@ function screenshot(name: string, alt: string): Image {
     decoding: 'async',
   };
 }
+
+/** So viele Projekte sind sofort sichtbar – die für Industrie und Mittelstand wichtigsten zuerst. Der Rest steckt in <details>. */
+export const projekteVorne = 3;
+export const projekteMehr = { zeigen: 'Alle Projekte anzeigen', ausblenden: 'Weniger Projekte anzeigen' };
 
 export const projects: Project[] = [
   {
@@ -50,28 +55,25 @@ export const projects: Project[] = [
   //   image: screenshot('projekt-industrie-referenz', 'TODO INHALT: Bildbeschreibung'),
   // },
   {
-    title: 'VPU-Vorbereitung',
-    text: 'Online-Trainingsplattform für die verkehrspsychologische Untersuchung in Österreich: Vorbereitung auf Gespräch und Computer-Leistungstests – 100 % online, mit interaktiven Übungen.',
-    branche: 'Verkehrspsychologie, E-Learning',
-    leistung: 'Webentwicklung, Online-Training, Bezahlabwicklung',
-    website: { label: 'vpu-vorbereitung.com', href: 'https://vpu-vorbereitung.com' },
-    image: screenshot('projekt-vpu-2026-12', 'Startseite der Online-Plattform VPU-Vorbereitung mit Foto eines Testplatzes und Knopf für das kostenlose Erstgespräch'),
-  },
-  {
-    title: 'Alpine Ride',
-    text: 'Transfer-Website mit Fixpreis-Rechner und Online-Buchung für einen Tiroler Transferdienst, in fünf Sprachen.',
-    branche: 'Tourismus, Transferdienst',
-    leistung: 'Website, Preisrechner, Online-Buchung',
-    website: { label: 'alpine-ride.at', href: 'https://alpine-ride.at' },
-    verweis: { label: 'Zur Fallstudie', href: '#fallstudie' },
-  },
-  {
     title: 'Prince Properties',
     text: 'Dreisprachige Website (Deutsch, Englisch, Thai) für eine Immobilienagentur in Pattaya: Objekte zum Kaufen und Mieten mit Fotos, Ratgeber für Käufer aus dem Ausland und Anfragen direkt an die Agentur.',
     branche: 'Immobilien, Thailand',
     leistung: 'Mehrsprachige Website, Server & Hosting',
     website: { label: 'prince.properties', href: 'https://www.prince.properties' },
     image: screenshot('projekt-prince-properties-2026', 'Startseite von Prince Properties mit nächtlichem Blick auf die Bucht von Pattaya'),
+  },
+  {
+    title: 'Alpine Ride',
+    text: 'Website, Fixpreis-Rechner und Onlinebuchung für einen Tiroler Transferdienst – Ausgangslage und Umsetzung stehen in der Fallstudie.',
+    verweis: { label: 'Zur Fallstudie', href: '#fallstudie' },
+  },
+  {
+    title: 'VPU-Vorbereitung',
+    text: 'Online-Trainingsplattform für die verkehrspsychologische Untersuchung in Österreich: Vorbereitung auf Gespräch und Computer-Leistungstests – 100 % online, mit interaktiven Übungen.',
+    branche: 'Verkehrspsychologie, E-Learning',
+    leistung: 'Webentwicklung, Online-Training, Bezahlabwicklung',
+    website: { label: 'vpu-vorbereitung.com', href: 'https://vpu-vorbereitung.com' },
+    image: screenshot('projekt-vpu-2026-12', 'Startseite der Online-Plattform VPU-Vorbereitung mit Foto eines Testplatzes und Knopf für das kostenlose Erstgespräch'),
   },
   {
     title: 'Daniela MyVoice',

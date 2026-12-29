@@ -15,11 +15,12 @@ const seite: SubPage = {
     { name: 'Services', href: '/en#leistungen' },
   ],
   breadcrumbName: 'Free Website Check',
+  check: 'pflicht',
   pathline: {
     links: [
       { label: 'Services', href: '/en#leistungen' },
     ],
-    current: '08 · Website Check',
+    current: '08 · Issue list for legal pages',
   },
   hero: {
     title: 'Free Website Check: Find Mistakes Before They Get Expensive',
@@ -28,7 +29,7 @@ const seite: SubPage = {
       { text: 'Free and without obligation.', strong: true },
     ],
   },
-  heroCta: { label: 'Request a website check', href: '/en#kontakt' },
+  heroCta: { label: 'Request the issue list', href: '/en#kontakt' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Free and without obligation' },

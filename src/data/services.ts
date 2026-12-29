@@ -1,6 +1,7 @@
 /** Leistungen: Schwerpunkt SPS (Nr. 01) und die weiteren Leistungen (Nr. 02 ff., fortlaufend nummeriert). */
 import type { Image, Link, Rich } from './types';
 import type { IconName } from '../lib/icons';
+import { checks } from './checks';
 
 export interface Service {
   title: string;
@@ -64,7 +65,7 @@ export const services: Service[] = [
     page: '/automotive-software',
     footerLabel: 'Engineering & Automotive',
     text: 'Engineering für Automatisierungsprojekte jeder Größe – vom Kleinprojekt bis zur Großanlage. Dazu Software für den Automotive-Bereich: konzipiert, umgesetzt, gründlich getestet.',
-    cta: { label: 'Mehr erfahren', href: '/automotive-software', ariaLabel: 'Mehr erfahren: Engineering und Automotive-Software' },
+    cta: { label: 'Mehr zu Engineering & Automotive', href: '/automotive-software' },
   },
   {
     title: 'Rechenzentrum & digitaler Zwilling',
@@ -72,7 +73,7 @@ export const services: Service[] = [
     page: '/rechenzentrum',
     footerLabel: 'Rechenzentrum & digitaler Zwilling',
     text: 'Digitaler Zwilling für Ihr Rechenzentrum: Stromkette, USV, Kühlung und PUE simulieren, Anlagen per SNMP nur lesend überwachen und bei Störungen alarmieren. Mit Live-Demo.',
-    cta: { label: 'Mehr erfahren', href: '/rechenzentrum', ariaLabel: 'Mehr erfahren: Rechenzentrum und digitaler Zwilling' },
+    cta: { label: 'Mehr zum digitalen Zwilling', href: '/rechenzentrum' },
   },
   {
     title: 'KI-Automatisierung',
@@ -80,7 +81,7 @@ export const services: Service[] = [
     page: '/ki-automatisierung',
     footerLabel: 'KI-Automatisierung',
     text: 'Wiederkehrende Arbeit automatisch erledigen lassen: Angebote, Rechnungen, Dokumente, Kundenservice. Mit KI dort, wo sie nachweisbar Zeit spart – ohne Ihre gewohnten Werkzeuge zu ersetzen.',
-    cta: { label: 'Mehr erfahren', href: '/ki-automatisierung', ariaLabel: 'Mehr erfahren: KI-Automatisierung' },
+    cta: { label: 'Mehr zur KI-Automatisierung', href: '/ki-automatisierung' },
   },
   {
     title: 'Webentwicklung: Website, Shop, CRM & App',
@@ -91,7 +92,7 @@ export const services: Service[] = [
       'Komplette Entwicklung aus einer Hand – Websites und Online-Shops, CRM-Tools nach Maß und mobile Apps, die schnell laden und auf die Abläufe Ihres Betriebs zugeschnitten sind. ',
       { text: 'Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.', strong: true },
     ],
-    cta: { label: 'Mehr erfahren', href: '/webentwicklung', ariaLabel: 'Mehr erfahren: Webentwicklung' },
+    cta: { label: 'Mehr zur Webentwicklung', href: '/webentwicklung' },
   },
   {
     title: 'SEO, GEO & Backlinks',
@@ -99,7 +100,7 @@ export const services: Service[] = [
     page: '/webentwicklung#seo',
     footerLabel: 'SEO, GEO & Backlinks',
     text: 'Gefunden werden – bei Google und in KI-Antworten: Suchmaschinenoptimierung auf Basis echter Suchdaten, Generative Engine Optimization für ChatGPT & Co. und seriöser Backlink-Aufbau.',
-    cta: { label: 'Mehr erfahren', href: '/webentwicklung#seo', ariaLabel: 'Mehr erfahren: SEO, GEO und Backlinks' },
+    cta: { label: 'Mehr zu SEO & GEO', href: '/webentwicklung#seo' },
   },
   {
     title: 'Serverwartung für Onlineshops & Websites',
@@ -107,18 +108,19 @@ export const services: Service[] = [
     page: '/serverwartung',
     footerLabel: 'Serverwartung',
     text: 'Updates, Backups, Sicherheit und Überwachung für Ihren Server, Ihren Shop und Ihre Website – damit nichts ausfällt und niemand nachts das Update vergisst.',
-    cta: { label: 'Mehr erfahren', href: '/serverwartung', ariaLabel: 'Mehr erfahren: Serverwartung' },
+    cta: { label: 'Mehr zur Serverwartung', href: '/serverwartung' },
   },
   {
-    title: 'Kostenloser Website-Check',
+    title: 'Kostenlose Mängelliste zu Pflichtangaben',
+    schemaName: 'Kostenloser Website-Check',
     icon: 'shield',
     page: '/website-check',
-    footerLabel: 'Website-Check (kostenlos)',
+    footerLabel: checks.pflicht.label,
     text: [
       'Cookie-Banner ohne „Ablehnen“-Knopf, unvollständiges Impressum, veralteter Link zur EU-Streitbeilegung: Wir prüfen Ihre Website auf häufige Fehler, die zu Abmahnungen oder Bußgeldern führen können, und schicken Ihnen eine verständliche Mängelliste. ',
       { text: 'Kostenlos und unverbindlich.', strong: true },
     ],
-    cta: { label: 'Mehr erfahren', href: '/website-check', ariaLabel: 'Mehr erfahren: kostenloser Website-Check' },
+    cta: { label: 'Mängelliste anfordern', href: '/website-check' },
   },
   {
     title: 'IT-Dienstleister & technischer Support',

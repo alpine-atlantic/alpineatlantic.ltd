@@ -4,7 +4,7 @@ import type { SubPage } from '../../types';
 const seite: SubPage = {
   path: '/en/plc-troubleshooting',
   title: 'PLC Troubleshooting: Machine Down? | Alpine Atlantic',
-  description: 'Controller showing faults, machine down? Systematic PLC troubleshooting remotely, on site by arrangement, available around the clock. Common causes and our approach.',
+  description: 'Controller showing faults, machine down? Systematic PLC troubleshooting via remote access, on site by arrangement. Available around the clock for downtime.',
   waText: 'Hello! Our machine is down – I need help with PLC troubleshooting.',
   waLabel: 'Report a fault',
   breadcrumb: [
@@ -22,6 +22,8 @@ const seite: SubPage = {
     title: 'PLC Troubleshooting: When Your Machine Is Down',
     lead: 'Every hour of downtime costs money. We track down faults in control systems systematically – usually the same day via remote access. An on-site visit can be arranged. Available around the clock, weekends included.',
   },
+  notfall: true,
+  og: { image: '/assets/og-plc-troubleshooting.jpg', alt: 'PLC troubleshooting: Machine down? Call now: +43 720 309667 – Alpine Atlantic' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Time and materials, hourly rate quoted up front' },

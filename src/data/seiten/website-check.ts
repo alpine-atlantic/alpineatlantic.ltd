@@ -15,11 +15,12 @@ const seite: SubPage = {
     { name: 'Leistungen', href: '/#leistungen' },
   ],
   breadcrumbName: 'Kostenloser Website-Check',
+  check: 'pflicht',
   pathline: {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '08 · Website-Check',
+    current: '08 · Mängelliste zu Pflichtangaben',
   },
   hero: {
     title: 'Kostenloser Website-Check: Fehler finden, bevor sie teuer werden',
@@ -28,7 +29,7 @@ const seite: SubPage = {
       { text: 'Kostenlos und unverbindlich.', strong: true },
     ],
   },
-  heroCta: { label: 'Website-Check anfordern', href: '/#kontakt' },
+  heroCta: { label: 'Mängelliste anfordern', href: '/#kontakt' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Kostenlos und unverbindlich' },

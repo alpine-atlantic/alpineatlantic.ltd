@@ -1,5 +1,6 @@
 /** Firmendaten, Kontaktwege, Navigation, Fußzeile und Meta-Standards. */
 import type { Link } from './types';
+import { checks } from './checks';
 
 export const site = {
   name: 'Alpine Atlantic LLC',
@@ -11,7 +12,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '64', icons: '3' },
+  assetVersion: { fonts: '5', style: '66', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -120,6 +121,8 @@ export const ui = {
     phoneShort: 'Tel.',
     serviceArea: ['AT', 'DE', 'CH'],
     legalKicker: 'Rechtliches',
+    /** Notfallseiten (SubPage.notfall): Knöpfe im Kopf und im Abschlusskasten */
+    notfall: { anrufen: 'Jetzt anrufen', whatsapp: 'Störung per WhatsApp melden' },
   },
 } as const;
 
@@ -127,7 +130,7 @@ export const ui = {
 export const header = {
   topbar: {
     available: 'Notfall-Hotline bei Stillstand',
-    check: { label: 'Kostenloser Website-Check', href: '/website-check' } as Link,
+    check: checks.pflicht as Link,
   },
   menuOpen: 'Menü',
   menuGroups: { services: 'Leistungen', branches: 'Branchen', company: 'Unternehmen' },
@@ -159,9 +162,9 @@ export const serviceMenu: { title: string; links: (Link & { hint: string; unter?
       { label: 'Affiliate-Provisionen prüfen', href: '/affiliate-provisionen', hint: 'Abgleich mit Retouren und Stornos', unter: true },
       { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo', hint: 'Gefunden werden – auch in KI-Antworten' },
       { label: 'Serverwartung', href: '/serverwartung', hint: 'Updates, Backups, Überwachung' },
-      { label: 'Website-Check', href: '/website-check', hint: 'Kostenlos und unverbindlich' },
-      { label: 'Sicherheitscheck', href: '/sicherheitscheck', hint: 'TLS, Header, DNS – sofort', unter: true },
-      { label: 'Website prüfen', href: '/website-pruefen', hint: 'Warnen Google oder Virenscanner?', unter: true },
+      checks.pflicht,
+      checks.technik,
+      checks.ruf,
       { label: 'IT-Dienstleister & Support', href: '/#kontakt', hint: 'Notfall-Hotline bei Stillstand' },
     ],
   },

@@ -15,6 +15,7 @@
  * Erfahrungsbericht (anonymisiert): eigenes Projekt, Anfang Dezember 2026, 4 Meldungen → 3 nach rund 12 Stunden weg.
  */
 import type { SubPage } from '../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/website-pruefen',
@@ -22,8 +23,9 @@ const seite: SubPage = {
   description: 'Kostenlos prüfen, ob Google oder Quad9 vor einer Website warnen und wie alt die Domain ist – plus Anleitung, was Betreiber bei einer falschen Warnung tun.',
   waText: 'Hallo! Vor meiner Website wird gewarnt, ich hätte gerne Hilfe bei der Neubewertung.',
   breadcrumb: [{ name: 'Leistungen', href: '/#leistungen' }],
-  breadcrumbName: 'Website prüfen',
-  pathline: { links: [{ label: 'Leistungen', href: '/#leistungen' }], current: 'Website prüfen' },
+  breadcrumbName: 'Fremde Website prüfen',
+  check: 'ruf',
+  pathline: { links: [{ label: 'Leistungen', href: '/#leistungen' }], current: 'Fremde Website prüfen' },
   hero: {
     title: 'Website prüfen: Warnt jemand vor dieser Seite?',
     lead: [
@@ -31,7 +33,7 @@ const seite: SubPage = {
       { text: 'Kostenlos, ohne Anmeldung – die Seite selbst wird dabei nicht aufgerufen.', strong: true },
     ],
   },
-  heroCta: { label: 'Website prüfen', href: '#pruefen', icon: 'arrow-down' },
+  heroCta: { label: 'Fremde Website prüfen', href: '#pruefen', icon: 'arrow-down' },
   werkzeug: 'ruf',
   layoutLabel: 'Erklärungen zur Website-Prüfung',
   facts: [
@@ -56,7 +58,7 @@ const seite: SubPage = {
             [{ text: 'Weitere Prüfseiten:', strong: true }, ' Direkte Links zu den vorhandenen Berichten bei VirusTotal, im Google Transparenzbericht und bei urlscan.io.'],
           ],
         },
-        { type: 'p', text: 'Die Website selbst rufen wir nicht auf, und wir reichen sie nirgends zur Analyse ein. Wie gut eine Seite technisch abgesichert ist – Zertifikat, Verschlüsselung, Sicherheits-Header –, zeigt unser ausführlicher Sicherheitscheck; die Ruf-Abfrage ist dort ebenfalls enthalten.' },
+        { type: 'p', text: 'Die Website selbst rufen wir nicht auf, und wir reichen sie nirgends zur Analyse ein. Wie gut eine Seite technisch abgesichert ist – Zertifikat, Verschlüsselung, Sicherheits-Header –, zeigt unser ausführlicher Technik-Check; die Ruf-Abfrage ist dort ebenfalls enthalten.' },
         { type: 'hinweis', hinweis: 'sicherheitscheck' },
       ],
     },
@@ -137,8 +139,7 @@ const seite: SubPage = {
         {
           type: 'related',
           links: [
-            { label: 'Kostenloser Sicherheitscheck (TLS, Header, DNS)', href: '/sicherheitscheck' },
-            { label: 'Kostenloser Website-Check (Impressum, Cookies, Datenschutz)', href: '/website-check' },
+            checks.technik,
             { label: 'Serverwartung: Updates, Backups, Überwachung', href: '/serverwartung' },
           ],
         },

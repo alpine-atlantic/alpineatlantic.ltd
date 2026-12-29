@@ -1,33 +1,24 @@
 ---
+/** Abschnitt „Projekte“: die ersten projekteVorne Karten offen, alle weiteren in <details> (im HTML, ohne JavaScript erreichbar). */
 import { inhalte } from '../inhalte';
-import { pad } from '../lib/links';
 import Section from './Section.astro';
-import Img from './Img.astro';
 import Icon from './Icon.astro';
-import RichText from './RichText.astro';
+import ProjektKarte from './ProjektKarte.astro';
 import Testimonials from './Testimonials.astro';
-const { projects, projectLabel, factLabels } = inhalte(Astro.url);
+const { projects, projekteVorne, projekteMehr } = inhalte(Astro.url);
+const weitere = projects.slice(projekteVorne);
 ---
 <Section id="projekte">
   <div class="projects">
-    {projects.map((p, i) => (
-      <article class:list={['project', { 'project-kurz': !p.image }]}>
-        {p.image && <div class="project-media">
-          <Img image={p.image} />
-        </div>}
-        <div class="project-text">
-          <span class="mono">{projectLabel} {pad(i + 1)}</span>
-          <h3>{p.title}</h3>
-          <p class="text"><RichText value={p.text} /></p>
-          <dl class="facts">
-            <dt>{factLabels.branche}</dt><dd>{p.branche}</dd>
-            <dt>{factLabels.leistung}</dt><dd>{p.leistung}</dd>
-            <dt>{factLabels.website}</dt><dd><a href={p.website.href} target="_blank" rel="noopener">{p.website.label}<Icon name="arrow-ext" /></a></dd>
-          </dl>
-          {p.verweis && <a href={p.verweis.href} class="textlink">{p.verweis.label}<Icon name="arrow-right" class="ico-go" /></a>}
-        </div>
-      </article>
-    ))}
+    {projects.slice(0, projekteVorne).map((p, i) => <ProjektKarte projekt={p} nummer={i + 1} />)}
   </div>
+  {weitere.length > 0 && (
+    <details class="projekte-mehr">
+      <summary class="btn btn-outline"><span class="mehr-zu">{projekteMehr.zeigen} ({projects.length})</span><span class="mehr-auf">{projekteMehr.ausblenden}</span><Icon name="chevron-down" class="ico-chevron" /></summary>
+      <div class="projects">
+        {weitere.map((p, i) => <ProjektKarte projekt={p} nummer={projekteVorne + i + 1} />)}
+      </div>
+    </details>
+  )}
   <Testimonials />
 </Section>

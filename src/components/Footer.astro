@@ -122,7 +122,26 @@ const mitAuswahl = Boolean(site.analyticsToken);
   </div>
 </footer>
 
-{waFloat && <a class="wa-float" href={whatsappHref(waText)} target="_blank" rel="noopener" aria-label={ui.waAria}><span class="dot" aria-hidden="true"></span>{waLabel}</a>}
+{waFloat && <a class="wa-float" href={whatsappHref(waText)} target="_blank" rel="noopener" aria-label={waLabel === ui.waFloat ? ui.waAria : `${waLabel} – ${ui.waAria}`}><span class="dot" aria-hidden="true"></span>{waLabel}</a>}
+{waFloat && (
+  <script is:inline>
+    // Der schwebende Knopf ruht, solange ein anderer WhatsApp-Link zu sehen ist – so verdeckt er keine Kontaktknöpfe.
+    // Auf Handy und Tablet ruht er auch am Seitenanfang, solange die Hauptüberschrift zu sehen ist.
+    (function () {
+      var knopf = document.querySelector('.wa-float');
+      if (!window.IntersectionObserver) return;
+      // Klasse → Ziele, die ihn ruhen lassen; „wa-anfang“ wirkt nur auf Handy und Tablet (style.css)
+      [['wa-ruht', 'main a[href^="https://wa.me/"], .site-footer a[href^="https://wa.me/"]'], ['wa-anfang', 'main h1']].forEach(function (r) {
+        var sichtbar = new Set();
+        var beobachter = new IntersectionObserver(function (eintraege) {
+          eintraege.forEach(function (e) { if (e.isIntersecting) sichtbar.add(e.target); else sichtbar.delete(e.target); });
+          knopf.classList.toggle(r[0], sichtbar.size > 0);
+        });
+        document.querySelectorAll(r[1]).forEach(function (z) { beobachter.observe(z); });
+      });
+    })();
+  </script>
+)}
 
 {mitAuswahl && (
   <section class="datenschutz" role="dialog" aria-modal="false" aria-labelledby="datenschutz-titel" aria-describedby="datenschutz-text" data-datenschutz hidden>

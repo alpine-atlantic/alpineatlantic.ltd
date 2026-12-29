@@ -1,6 +1,7 @@
 /** Gemeinsame Typen für alle Inhaltsdateien. */
 import type { IconName } from '../lib/icons';
 import type { FaqItem } from './faq';
+import type { CheckId } from './checks';
 
 export interface Image {
   src: string;
@@ -36,6 +37,32 @@ export interface KlickGrafikDaten {
   /** Werte in Prozent; der größte Wert füllt die Spur ganz. */
   balken: { label: string; wert: number }[];
   quellen: Rich;
+}
+
+/** SPS-Referenz (components/SpsReferenz.astro). Nur echte, freigegebene Projekte; anonymisiert ohne `kunde`. */
+export interface SpsReferenzDaten {
+  /** Überzeile, z. B. Branche und Region */
+  tag: string;
+  titel: string;
+  kunde?: string;
+  /** Hersteller, Typ und Entwicklungsumgebung */
+  steuerung: string;
+  ausgangslage: string[];
+  loesung: string[];
+  ergebnis: string[];
+  bild?: Image;
+  anonym?: boolean;
+}
+
+/** Eintrag der Preisorientierung (components/Preisorientierung.astro). */
+export interface PreisAb {
+  leistung: string;
+  /** Betrag in Euro */
+  ab: number;
+  /** Zusatz nach dem Betrag, z. B. „pro Monat“ */
+  einheit?: string;
+  /** Was für diesen Preis enthalten ist */
+  umfang: string;
 }
 
 /** Bausteine im Inhaltsbereich einer Unterseite. */
@@ -80,6 +107,12 @@ export interface SubPage {
   hero: { title: string; lead: Rich };
   /** Abweichender Knopf im Kopfbereich (Standard: Erstgespräch über Calendly); Symbol ohne Angabe: edit. */
   heroCta?: { label: string; href: string; icon?: IconName };
+  /** Notfallseite: Kopf und Abschluss zeigen Anrufen → WhatsApp → Termin (Textlink). Beschriftungen in ui.sub.notfall. */
+  notfall?: boolean;
+  /** Eine der drei Check-Seiten: zeigt unter dem Kopf die Verweise auf die beiden anderen (data/checks.ts). */
+  check?: CheckId;
+  /** Eigenes Vorschaubild (1200 × 630) für Facebook, LinkedIn und WhatsApp; ohne Angabe gilt das Bild der Startseite. */
+  og?: { image: string; alt: string };
   /** aria-label des Inhaltsbereichs */
   layoutLabel: string;
   /** Eckdaten unter dem Inhaltsverzeichnis */

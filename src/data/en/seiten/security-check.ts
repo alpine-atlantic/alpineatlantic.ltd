@@ -1,5 +1,6 @@
 /** English version of /sicherheitscheck (see src/data/seiten/sicherheitscheck.ts). */
 import type { SubPage } from '../../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/en/security-check',
@@ -7,16 +8,17 @@ const seite: SubPage = {
   description: 'Free security check for your website: encryption, certificate, HTTPS, security headers and DNS – results in seconds.',
   waText: 'Hello! I ran the security check for my website and would like to discuss the result.',
   breadcrumb: [{ name: 'Services', href: '/en#leistungen' }],
-  breadcrumbName: 'Security check',
-  pathline: { links: [{ label: 'Services', href: '/en#leistungen' }], current: 'Security check' },
+  breadcrumbName: 'Technical check',
+  check: 'technik',
+  pathline: { links: [{ label: 'Services', href: '/en#leistungen' }], current: 'Technical check' },
   hero: {
     title: 'Website security check: encryption, headers and quantum safety',
     lead: [
-      'How well is your website protected – and is it ready for the time after the quantum computer? The check covers certificate, TLS versions, HTTPS enforcement, security headers and DNS. ',
+      'The technical check for your own website: how well is it protected – and is it ready for the time after the quantum computer? The check covers certificate, TLS versions, HTTPS enforcement, security headers and DNS. ',
       { text: 'Free, no sign-up, results in a few seconds.', strong: true },
     ],
   },
-  heroCta: { label: 'Check a website', href: '#pruefen' },
+  heroCta: { label: 'Start the technical check', href: '#pruefen', icon: 'arrow-down' },
   werkzeug: 'sicherheitscheck',
   layoutLabel: 'About the security check',
   facts: [
@@ -68,8 +70,7 @@ const seite: SubPage = {
         {
           type: 'related',
           links: [
-            { label: 'Free website check (legal notice, cookies, privacy)', href: '/en/website-check' },
-            { label: 'Website safety check: do Google or antivirus tools warn?', href: '/en/website-safety-check' },
+            checks.pflicht,
             { label: 'Server maintenance: updates, backups, monitoring', href: '/en/server-maintenance' },
             { label: 'Website, shop and app development', href: '/en/web-development' },
           ],

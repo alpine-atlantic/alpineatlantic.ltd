@@ -6,6 +6,7 @@
  * December 2026 core update: announced 24.11.2026, not started as of 09.12.2026 – update timeline and FAQ once it starts.
  */
 import type { SubPage } from '../../types';
+import { checks } from '../checks';
 
 const DASHBOARD = 'https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/summary';
 const CORE_DOCS = 'https://developers.google.com/search/docs/appearance/core-updates';
@@ -303,7 +304,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'SEO, GEO & backlinks', href: '/en/web-development#seo' },
-            { label: 'Free website check', href: '/en/website-check' },
+            checks.pflicht,
             { label: 'Server maintenance & monitoring', href: '/en/server-maintenance' },
             { label: 'Website, shop, CRM & app', href: '/en/web-development' },
           ],

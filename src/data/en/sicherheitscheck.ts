@@ -1,5 +1,6 @@
 /** English texts of the security check tool (/en/security-check). Same structure as src/data/sicherheitscheck.ts. */
 import type { PruefText } from '../sicherheitscheck';
+import { checks } from './checks';
 
 export const sicherheitscheck = {
   form: {
@@ -85,7 +86,7 @@ export const sicherheitscheck = {
       titel: 'Your own website is being flagged?',
       text: 'We find out which vendor warns and why, check the site for an actual compromise and request the review.',
       termin: 'Ask for help',
-      check: { label: 'Run the full security check', href: '/en/security-check' },
+      check: checks.technik,
     },
   },
   fehler: {

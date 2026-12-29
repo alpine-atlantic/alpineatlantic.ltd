@@ -14,7 +14,7 @@ Albuquerque, NM 87110, USA\
 Registriert in New Mexico, USA, Entity ID 0008085271\
 Geschäftsführer: Ambrosius Schmidt\
 E-Mail: [info@alpineatlantic.ltd](mailto:info@alpineatlantic.ltd)\
-Telefon: +43&nbsp;720&nbsp;309667
+Telefon: [+43&nbsp;720&nbsp;309667](tel:+43720309667)
 
 ## 1. Geltungsbereich
 

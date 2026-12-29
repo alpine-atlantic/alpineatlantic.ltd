@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/sps-fehlersuche',
   title: 'SPS-Fehlersuche: Anlage steht still? | Alpine Atlantic',
-  description: 'Steuerung meldet Fehler, Anlage steht: systematische SPS-Fehlersuche per Fernzugriff, vor Ort nach Vereinbarung, rund um die Uhr erreichbar. Ursachen und Vorgehen.',
+  description: 'Steuerung meldet Fehler, Anlage steht: systematische SPS-Fehlersuche per Fernzugriff, vor Ort nach Vereinbarung. Bei Stillstand rund um die Uhr erreichbar.',
   waText: 'Hallo! Unsere Anlage steht – ich brauche Hilfe bei der SPS-Fehlersuche.',
   waLabel: 'Störung melden',
   breadcrumb: [
@@ -22,6 +22,8 @@ const seite: SubPage = {
     title: 'SPS-Fehlersuche: Wenn die Anlage steht',
     lead: 'Jede Stunde Stillstand kostet. Wir finden Fehler in Steuerungen systematisch – per Fernzugriff meist noch am selben Tag. Ein Einsatz vor Ort ist nach Vereinbarung möglich. Erreichbar rund um die Uhr, auch am Wochenende.',
   },
+  notfall: true,
+  og: { image: '/assets/og-sps-fehlersuche.jpg', alt: 'SPS-Fehlersuche: Anlage steht? Jetzt anrufen: +43 720 309667 – Alpine Atlantic' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Nach Aufwand, Stundensatz vorab' },

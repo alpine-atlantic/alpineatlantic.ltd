@@ -4,7 +4,7 @@ import type { SubPage } from '../types';
 const seite: SubPage = {
   path: '/sps-programmierer',
   title: 'Externer SPS-Programmierer gesucht? | Alpine Atlantic',
-  description: 'SPS-Programmierer auf Zeit für Maschinenbau, Instandhaltung und Betreiber: kurzfristig, per Fernzugriff, vor Ort nach Vereinbarung. Quellcode und Doku gehören Ihnen.',
+  description: 'SPS-Programmierer auf Zeit für Maschinenbau und Instandhaltung: kurzfristig, per Fernzugriff, vor Ort nach Vereinbarung. Quellcode und Doku gehören Ihnen.',
   waText: 'Hallo! Wir suchen einen externen SPS-Programmierer.',
   breadcrumb: [
     { name: 'SPS-Programmierung', href: '/sps-programmierung' },

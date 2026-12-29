@@ -23,6 +23,7 @@ const seite: SubPage = {
       { text: 'Websites bezahlen Sie auf Wunsch erst nach Fertigstellung.', strong: true },
     ],
   },
+  og: { image: '/assets/og-webentwicklung.jpg', alt: 'Webentwicklung: Website, Shop, CRM und App aus einer Hand – Alpine Atlantic' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Festpreis nach Erstgespräch' },

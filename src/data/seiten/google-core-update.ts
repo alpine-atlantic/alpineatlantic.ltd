@@ -7,6 +7,7 @@
  * Start am 09.12.2026 noch offen – nach dem Start Chronik und FAQ nachtragen.
  */
 import type { SubPage } from '../types';
+import { checks } from '../checks';
 
 const DASHBOARD = 'https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/summary';
 const CORE_DOKU = 'https://developers.google.com/search/docs/appearance/core-updates?hl=de';
@@ -304,7 +305,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo' },
-            { label: 'Kostenloser Website-Check', href: '/website-check' },
+            checks.pflicht,
             { label: 'Serverwartung & Überwachung', href: '/serverwartung' },
             { label: 'Website, Shop, CRM & App', href: '/webentwicklung' },
           ],

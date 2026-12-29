@@ -231,9 +231,19 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 
 .sps-media img, .about-figure img, .block figure img { border-radius: var(--uu-r-xl); }
 .project-media { border-radius: var(--uu-r-xl); }
-/* Kurzkarte ohne Bild (Projekt steht oben schon als Fallstudie) */
-.project-kurz { align-self: start; padding: 24px; border: 1px solid var(--linie); border-radius: var(--uu-r-xl); background: var(--flaeche); }
-.project-kurz .textlink { align-self: flex-start; }
+/* Verweis ohne Bild (Projekt steht oben schon als Fallstudie): schmaler Streifen über die ganze Breite */
+.project-kurz { grid-column: 1 / -1; flex-flow: row wrap; align-items: center; gap: 12px 32px; padding: 24px; border: 1px solid var(--linie); border-radius: var(--uu-r-xl); background: var(--flaeche); }
+.project-kurz .project-text { flex: 1 1 320px; gap: 8px; }
+.project-kurz .project-text h3 { font-size: 20px; }
+.project-kurz .text { font-size: 16px; }
+/* Weitere Projekte: aufklappbar ohne JavaScript */
+.projekte-mehr { margin-top: clamp(32px, 4vw, 48px); }
+.projekte-mehr > summary { display: flex; width: fit-content; margin: 0 auto; list-style: none; }
+.projekte-mehr > summary::-webkit-details-marker { display: none; }
+.projekte-mehr > summary .ico { transition: transform .15s; }
+.projekte-mehr[open] > summary .ico { transform: rotate(180deg); }
+.projekte-mehr[open] .mehr-zu, .projekte-mehr:not([open]) .mehr-auf { display: none; }
+.projekte-mehr > .projects { margin-top: clamp(32px, 4vw, 48px); }
 
 /* „Featured Icon“ (Stil „modern“): Leistungen, FAQ-Hinweis */
 .service-icon, .faq-hint-icon {
@@ -340,6 +350,7 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .preismodell dd { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte); }
 .preismodell .preismodell-hinweis { margin: auto 0 0; padding-top: 8px; display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.5 var(--sans); color: var(--tinte-2); }
 .preismodell-hinweis .ico { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--marke-weich); color: var(--akzent); stroke-width: 2.6; }
+.preismodell .preismodell-umfang { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
 .preismodelle-fuss { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font: 400 16px/1.55 var(--sans); color: var(--tinte-2); }
 
 /* ---------- „Ihre Zugänge bleiben Ihre“ (unter den Abrechnungsmodellen, Anker #zugaenge) ---------- */
@@ -407,11 +418,22 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .hinweis-breit .hinweis-text { flex: 1 1 260px; }
 .hinweis-breit .btn { margin-top: 0; }
 
+/* ---------- Notfallseiten (SPS-Fehlersuche): Anrufen, WhatsApp, Termin als Textlink ---------- */
+.notfall-wege { display: flex; flex-direction: column; align-items: stretch; gap: 12px; flex: 0 1 auto; }
+.notfall-wege .textlink { align-self: center; }
+
+/* ---------- Verweis auf die beiden anderen Checks (Sicherheitscheck, Website prüfen, Website-Check) ---------- */
+.andere-checks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding-top: clamp(24px, 3vw, 36px); }
+.andere-checks ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 40px; }
+.andere-checks li { display: flex; flex-direction: column; }
+.andere-checks li .textlink { padding: 4px 0; }
+.andere-checks li span { font: 400 14px/1.5 var(--sans); color: var(--tinte-2); }
+
 /* ---------- Klickflächen auf Touch-Breiten (Mobilprüfung 19.12.2026) ----------
    Unter 1024 px mindestens 44 px hoch: Fußzeilen- und Kontaktlinks, Textlinks in Karten, Projekt-Links,
    Abrechnungs-Link im Wegweiser, Termin-Knopf in der Kopfzeile. Inline-Links im Fließtext bleiben unverändert. */
 @media (max-width: 1023px) {
-  .footer-col li > a, .footer-linkbtn, .direct-item a, .facts dd a, .wegweiser-abrechnung a {
+  .footer-col li > a, .footer-linkbtn, .direct-item a, .facts dd a, .wegweiser-abrechnung a, .cta-note a {
     display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: .3em; min-height: 44px;
   }
   .footer-col li > a { min-width: 44px; }
@@ -422,4 +444,12 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 }
 @media (max-width: 360px) {
   .site-header .btn-header, .site-header .mnav-toggle { width: 44px; height: 44px; min-height: 44px; }
+}
+
+/* ---------- Touch-Geräte: Klickflächen mindestens 44 px hoch (WCAG 2.5.5) ---------- */
+@media (max-width: 1023px) {
+  .subnav nav { gap: 4px; }
+  .subnav nav a, .termin-contact a { display: flex; align-items: center; min-height: 44px; }
+  .termin-contact { gap: 4px; }
+  .site-header .wordmark, .presse-produkte a, .buch-text .buch-links a { min-height: 44px; }
 }

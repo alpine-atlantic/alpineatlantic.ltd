@@ -3,6 +3,7 @@
  * (18 December 2026). Sources: see src/data/seiten/website-pruefen.ts.
  */
 import type { SubPage } from '../../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/en/website-safety-check',
@@ -10,8 +11,9 @@ const seite: SubPage = {
   description: 'Check for free whether Google or Quad9 warn about a website and how old the domain is – plus a guide for site owners facing a false warning.',
   waText: 'Hello! My website is being flagged as dangerous and I would like help getting it reviewed.',
   breadcrumb: [{ name: 'Services', href: '/en#leistungen' }],
-  breadcrumbName: 'Website safety check',
-  pathline: { links: [{ label: 'Services', href: '/en#leistungen' }], current: 'Website safety check' },
+  breadcrumbName: 'Check another website',
+  check: 'ruf',
+  pathline: { links: [{ label: 'Services', href: '/en#leistungen' }], current: 'Check another website' },
   hero: {
     title: 'Website safety check: is anyone warning about this site?',
     lead: [
@@ -19,7 +21,7 @@ const seite: SubPage = {
       { text: 'Free, no sign-up – the site itself is not visited.', strong: true },
     ],
   },
-  heroCta: { label: 'Check a website', href: '#pruefen', icon: 'arrow-down' },
+  heroCta: { label: 'Check another website', href: '#pruefen', icon: 'arrow-down' },
   werkzeug: 'ruf',
   layoutLabel: 'About the website safety check',
   facts: [
@@ -125,8 +127,7 @@ const seite: SubPage = {
         {
           type: 'related',
           links: [
-            { label: 'Free security check (TLS, headers, DNS)', href: '/en/security-check' },
-            { label: 'Free website check (legal notice, cookies, privacy)', href: '/en/website-check' },
+            checks.technik,
             { label: 'Server maintenance: updates, backups, monitoring', href: '/en/server-maintenance' },
           ],
         },

@@ -1,9 +1,10 @@
 /** Unterseite /shopware – Shopware-Leistungen (Shop-Entwicklung, Migration, Plugins, Schnittstellen, Betreuung) */
 import type { SubPage } from '../types';
+import { checks } from '../checks';
 
 const seite: SubPage = {
   path: '/shopware',
-  title: 'Shopware-Entwicklung & Migration auf Shopware 6 | Alpine Atlantic',
+  title: 'Shopware 6: Entwicklung & Migration | Alpine Atlantic',
   description: 'Shopware 6 für KMU: neuer Shop, Umzug von Shopware 5, Plugins und Themes, ERP- und Zahlungsanbindung, Updates, Hosting und Shopware-SEO – zum Festpreis.',
   waText: 'Hallo! Ich interessiere mich für Shopware.',
   breadcrumb: [
@@ -180,7 +181,7 @@ const seite: SubPage = {
           type: 'related',
           links: [
             { label: 'SEO, GEO & Backlinks', href: '/webentwicklung#seo' },
-            { label: 'Kostenloser Website-Check', href: '/website-check' },
+            checks.pflicht,
           ],
         },
       ],

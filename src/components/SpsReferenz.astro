@@ -1,0 +1,42 @@
+---
+/**
+ * SPS-Referenz: Ausgangslage, Steuerung, Lösung, Ergebnis – Optik wie die Fallstudie auf der Startseite.
+ * NOCH NICHT EINGEBUNDEN (29.12.2026): erst verwenden, wenn ein echtes, freigegebenes Projekt vorliegt.
+ * Anonymisiert: `kunde` weglassen und `anonym` setzen, dann steht der Hinweis darunter. Nur belegte Ergebnisse eintragen.
+ *
+ * <SpsReferenz referenz={{ tag: '…', titel: '…', steuerung: '…', ausgangslage: ['…'], loesung: ['…'], ergebnis: ['…'], anonym: true }} />
+ */
+import type { SpsReferenzDaten } from '../data/types';
+import { inhalte } from '../inhalte';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  referenz: SpsReferenzDaten;
+}
+
+const { referenz: r } = Astro.props;
+const t =
+  inhalte(Astro.url).lang === 'en'
+    ? { ausgangslage: 'Starting point', steuerung: 'Controller', loesung: 'Solution', ergebnis: 'Result', kunde: 'Client', anonym: 'Anonymised at the client’s request.' }
+    : { ausgangslage: 'Ausgangslage', steuerung: 'Steuerung', loesung: 'Lösung', ergebnis: 'Ergebnis', kunde: 'Betrieb', anonym: 'Auf Wunsch des Betriebs anonymisiert.' };
+---
+<article class="fallstudie">
+  <div class="fallstudie-kopf">
+    <div class="fallstudie-text">
+      <span class="mono">{r.tag}</span>
+      <h3>{r.titel}</h3>
+      <dl class="facts">
+        {r.kunde && <Fragment><dt>{t.kunde}</dt><dd>{r.kunde}</dd></Fragment>}
+        <dt>{t.steuerung}</dt><dd>{r.steuerung}</dd>
+      </dl>
+    </div>
+    {r.bild && <div class="fallstudie-bild"><Img image={r.bild} /></div>}
+  </div>
+  <div class="fallstudie-listen">
+    <div class="fallstudie-vorher"><h4>{t.ausgangslage}</h4><ul>{r.ausgangslage.map((p) => <li><Icon name="minus" />{p}</li>)}</ul></div>
+    <div><h4>{t.loesung}</h4><ul>{r.loesung.map((p) => <li><Icon name="check" />{p}</li>)}</ul></div>
+    <div><h4>{t.ergebnis}</h4><ul>{r.ergebnis.map((p) => <li><Icon name="check" />{p}</li>)}</ul></div>
+  </div>
+  {r.anonym && <p class="fallstudie-hinweis">{t.anonym}</p>}
+</article>

@@ -23,6 +23,7 @@ const seite: SubPage = {
       { text: 'Websites can be paid for on completion.', strong: true },
     ],
   },
+  og: { image: '/assets/og-web-development.jpg', alt: 'Web development: website, shop, CRM and app from a single source – Alpine Atlantic' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Fixed price after initial consultation' },

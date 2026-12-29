@@ -1,0 +1,30 @@
+---
+/**
+ * Preisorientierung „ab … Euro“ – Karten wie die Abrechnungsmodelle auf der Startseite.
+ * NOCH NICHT EINGEBUNDEN (29.12.2026): erst verwenden, wenn die Beträge feststehen. `hinweis` ist Pflicht
+ * (z. B. netto/brutto und wovon der Preis abhängt), damit kein „ab“-Preis ohne Einordnung dasteht.
+ *
+ * <Preisorientierung preise={[{ leistung: '…', ab: 0, einheit: '…', umfang: '…' }]} hinweis="…" />
+ */
+import type { PreisAb } from '../data/types';
+import { inhalte } from '../inhalte';
+
+interface Props {
+  preise: PreisAb[];
+  hinweis: string;
+}
+
+const { preise, hinweis } = Astro.props;
+const en = inhalte(Astro.url).lang === 'en';
+const betrag = (n: number) => (en ? `from €${n.toLocaleString('en-GB')}` : `ab ${n.toLocaleString('de-DE')} Euro`);
+---
+<div class="preismodelle">
+  {preise.map((p) => (
+    <article class="preismodell">
+      <h3>{p.leistung}</h3>
+      <p class="preismodell-kurz">{betrag(p.ab)}{p.einheit && ` ${p.einheit}`}</p>
+      <p class="preismodell-umfang">{p.umfang}</p>
+    </article>
+  ))}
+</div>
+<p class="preismodelle-fuss">{hinweis}</p>

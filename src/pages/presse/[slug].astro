@@ -38,7 +38,7 @@ const schema = [
   },
 ];
 ---
-<BaseLayout title={`${m.titel} | Presse`} description={description} canonical={path} schema={schema} waText={s.waText} parents={[s.path]}>
+<BaseLayout title={`${m.seitentitel ?? m.titel} | Presse`} description={description} canonical={path} schema={schema} waText={s.waText} parents={[s.path]}>
   <section class="container subhero" aria-labelledby="hero-title">
     <nav class="pathline mono" aria-label={d.ui.sub.pathAria}>
       {s.pathline.links.map((l) => <Fragment><a href={l.href}>{l.label}</a><span aria-hidden="true">/</span></Fragment>)}

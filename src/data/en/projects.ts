@@ -1,9 +1,12 @@
 /** English project references. Images are shared with the German version; only texts differ. */
 import type { Project } from '../projects';
-import { projects as de } from '../projects';
+import { projects as de, projekteVorne as deVorne } from '../projects';
 
 export const projectLabel = 'Project';
 export const factLabels = { branche: 'Industry', leistung: 'Service', website: 'Website' };
+
+export const projekteVorne = deVorne;
+export const projekteMehr = { zeigen: 'Show all projects', ausblenden: 'Show fewer projects' };
 
 /** Same order as the German list – image, link and website label are taken from there. */
 const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis'> & { alt?: string })[] = [
@@ -23,25 +26,23 @@ const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis
   //   alt: 'TODO INHALT',
   // },
   {
-    title: 'VPU preparation',
-    text: 'Online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
-    branche: 'Traffic psychology, e-learning',
-    leistung: 'Web development, online training, payment processing',
-    alt: 'Home page of the VPU preparation platform with a photo of a test station and a button for the free initial call',
-  },
-  {
-    title: 'Alpine Ride',
-    text: 'Transfer website with a fixed-price calculator and online booking for a Tyrolean transfer service, in five languages.',
-    branche: 'Tourism, transfer service',
-    leistung: 'Website, price calculator, online booking',
-    verweis: { label: 'Read the case study', href: '#fallstudie' },
-  },
-  {
     title: 'Prince Properties',
     text: 'Trilingual website (German, English, Thai) for a real estate agency in Pattaya: properties to buy and rent with photos, guides for buyers from abroad, and inquiries sent straight to the agency.',
     branche: 'Real estate, Thailand',
     leistung: 'Multilingual website, server & hosting',
     alt: 'Home page of Prince Properties with a night view over the bay of Pattaya',
+  },
+  {
+    title: 'Alpine Ride',
+    text: 'Website, fixed-price calculator and online booking for a Tyrolean transfer service – the case study shows the starting point and what we delivered.',
+    verweis: { label: 'Read the case study', href: '#fallstudie' },
+  },
+  {
+    title: 'VPU preparation',
+    text: 'Online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
+    branche: 'Traffic psychology, e-learning',
+    leistung: 'Web development, online training, payment processing',
+    alt: 'Home page of the VPU preparation platform with a photo of a test station and a button for the free initial call',
   },
   {
     title: 'Daniela MyVoice',

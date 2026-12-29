@@ -1,6 +1,7 @@
 /** English versions of the home page blocks “Why no inquiries come in”, “Your accounts stay yours” and the Alpine Ride case study. */
 import type { Link, Rich } from '../types';
 import type { Stolperstein } from '../vertrauen';
+import { checks } from './checks';
 import { fallstudie as deFallstudie } from '../vertrauen';
 
 export const stolpersteine: Stolperstein[] = [
@@ -11,7 +12,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'The browser warns about your site',
     text: 'An expired certificate or a warning from Google or a virus scanner – and visitors leave before they see what you offer.',
-    link: { label: 'Website safety check', href: '/en/website-safety-check' },
+    link: checks.technik,
   },
   {
     title: 'Outdated software on the server',
@@ -21,7 +22,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Mistakes in the legal pages',
     text: 'The cookie banner, imprint or privacy policy don’t match the site. That costs trust and can lead to legal warnings.',
-    link: { label: 'Free website check', href: '/en/website-check' },
+    link: checks.pflicht,
   },
   {
     title: 'Nobody tracks where inquiries come from',
