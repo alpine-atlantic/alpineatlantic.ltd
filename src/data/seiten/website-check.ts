@@ -1,35 +1,36 @@
 /**
- * Unterseite /website-check – kostenloser technischer Website-Check.
+ * Unterseite /website-check – Pflichtangaben-Check (Suchbegriff im Text: „kostenloser Website-Check“).
  * Rechtsangaben am 02.11.2026 im RIS geprüft: § 165 Abs. 3 iVm § 188 Abs. 4 Z 24 TKG 2021 (bis 50.000 €),
  * § 26 ECG (bis 3.000 €), § 27 ECG (straflos bei fristgerechter Behebung), § 27 MedienG (bis 20.000 €),
  * § 12 FAGG (Rücktrittsfrist + 12 Monate). Praxisbeispiele bewusst anonymisiert (keine Namen, keine Adressen).
  */
 import type { SubPage } from '../types';
+import { pflichtAnfordern } from '../checks';
 
 const seite: SubPage = {
   path: '/website-check',
-  title: 'Kostenloser Website-Check für Betriebe | Alpine Atlantic',
-  description: 'Kostenloser Website-Check: Wir prüfen Cookie-Banner, Impressum, Datenschutz und Widerrufsbelehrung auf typische Fehler – mit schriftlicher Mängelliste.',
-  waText: 'Hallo! Ich hätte gerne den kostenlosen Website-Check für meine Website.',
+  title: 'Pflichtangaben-Check für Ihre Website | Alpine Atlantic',
+  description: 'Kostenloser Website-Check der Pflichtangaben: Impressum, Cookie-Banner, Datenschutz und Widerruf auf typische Fehler geprüft – mit schriftlicher Mängelliste.',
+  waText: 'Hallo! Ich hätte gerne den kostenlosen Pflichtangaben-Check für meine Website.',
   breadcrumb: [
     { name: 'Leistungen', href: '/#leistungen' },
   ],
-  breadcrumbName: 'Kostenloser Website-Check',
+  breadcrumbName: 'Pflichtangaben-Check',
   check: 'pflicht',
   pathline: {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
     ],
-    current: '08 · Mängelliste zu Pflichtangaben',
+    current: '08 · Pflichtangaben-Check',
   },
   hero: {
-    title: 'Kostenloser Website-Check: Fehler finden, bevor sie teuer werden',
+    title: 'Pflichtangaben-Check: Fehler finden, bevor sie teuer werden',
     lead: [
-      'Ein fehlender „Ablehnen“-Knopf im Cookie-Banner, ein unvollständiges Impressum, ein veralteter Link: Meistens steckt keine böse Absicht dahinter, sondern Schlampigkeit – und im Ernstfall kostet sie viel Geld. Wir sehen uns Ihre Website an und schicken Ihnen eine verständliche Mängelliste. ',
+      'Ein fehlender „Ablehnen“-Knopf im Cookie-Banner, ein unvollständiges Impressum, ein veralteter Link: Meistens steckt keine böse Absicht dahinter, sondern Schlampigkeit – und im Ernstfall kostet sie viel Geld. Unser kostenloser Website-Check zeigt, wo es hakt: Wir sehen uns Ihre Seite an und schicken Ihnen eine verständliche Mängelliste. ',
       { text: 'Kostenlos und unverbindlich.', strong: true },
     ],
   },
-  heroCta: { label: 'Mängelliste anfordern', href: '/#kontakt' },
+  heroCta: { label: pflichtAnfordern.label, href: '/#kontakt' },
   layoutLabel: 'Leistungsbeschreibung',
   facts: [
     { label: 'Preis', value: 'Kostenlos und unverbindlich' },
@@ -122,7 +123,7 @@ const seite: SubPage = {
     },
     {
       id: 'ablauf',
-      title: 'So läuft der kostenlose Check ab',
+      title: 'So läuft der kostenlose Website-Check ab',
       toc: 'Ablauf',
       content: [
         {
@@ -155,7 +156,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'Der Website-Check ist eine technische Prüfung auf häufige, bekannte Fehler. Er ist keine Rechtsberatung und ersetzt nicht die Prüfung durch eine Rechtsanwältin oder einen Rechtsanwalt. Wo eine rechtliche Bewertung nötig ist, sagen wir Ihnen das offen.',
+          text: 'Der Pflichtangaben-Check ist eine technische Prüfung auf häufige, bekannte Fehler. Er ist keine Rechtsberatung und ersetzt nicht die Prüfung durch eine Rechtsanwältin oder einen Rechtsanwalt. Wo eine rechtliche Bewertung nötig ist, sagen wir Ihnen das offen.',
         },
         {
           type: 'p',
@@ -180,11 +181,11 @@ const seite: SubPage = {
   ],
   faq: [
     {
-      q: 'Ist der Website-Check wirklich kostenlos?',
+      q: 'Ist der Pflichtangaben-Check wirklich kostenlos?',
       a: 'Ja. Sie bekommen die Mängelliste ohne Kosten und ohne Verpflichtung. Wenn Sie die Behebung von uns möchten, erhalten Sie dafür ein eigenes Festpreisangebot.',
     },
     {
-      q: 'Ist der Website-Check eine Rechtsberatung?',
+      q: 'Ist der Pflichtangaben-Check eine Rechtsberatung?',
       a: 'Nein. Wir prüfen technisch, ob typische Pflichtangaben und Einstellungen vorhanden sind und welche Dienste vor einer Einwilligung laden. Für eine verbindliche rechtliche Bewertung wenden Sie sich an eine Rechtsanwältin oder einen Rechtsanwalt.',
     },
     {
@@ -200,10 +201,10 @@ const seite: SubPage = {
   cta: {
     title: 'Website kostenlos prüfen lassen',
     text: 'Schicken Sie uns die Adresse Ihrer Website – Sie bekommen eine verständliche Mängelliste, kostenlos und unverbindlich.',
-    mailSubject: 'Kostenloser Website-Check',
+    mailSubject: 'Kostenloser Pflichtangaben-Check',
   },
   service: {
-    name: 'Kostenloser Website-Check',
+    name: 'Kostenloser Pflichtangaben-Check',
     serviceType: 'Website-Check',
     description: 'Kostenlose technische Prüfung von Websites auf häufige Fehler bei Cookie-Banner, Impressum, Datenschutzerklärung und Widerrufsbelehrung.',
   },

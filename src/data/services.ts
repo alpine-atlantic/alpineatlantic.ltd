@@ -1,7 +1,7 @@
 /** Leistungen: Schwerpunkt SPS (Nr. 01) und die weiteren Leistungen (Nr. 02 ff., fortlaufend nummeriert). */
 import type { Image, Link, Rich } from './types';
 import type { IconName } from '../lib/icons';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 
 export interface Service {
   title: string;
@@ -111,8 +111,7 @@ export const services: Service[] = [
     cta: { label: 'Mehr zur Serverwartung', href: '/serverwartung' },
   },
   {
-    title: 'Kostenlose Mängelliste zu Pflichtangaben',
-    schemaName: 'Kostenloser Website-Check',
+    title: 'Kostenloser Pflichtangaben-Check',
     icon: 'shield',
     page: '/website-check',
     footerLabel: checks.pflicht.label,
@@ -120,7 +119,7 @@ export const services: Service[] = [
       'Cookie-Banner ohne „Ablehnen“-Knopf, unvollständiges Impressum, veralteter Link zur EU-Streitbeilegung: Wir prüfen Ihre Website auf häufige Fehler, die zu Abmahnungen oder Bußgeldern führen können, und schicken Ihnen eine verständliche Mängelliste. ',
       { text: 'Kostenlos und unverbindlich.', strong: true },
     ],
-    cta: { label: 'Mängelliste anfordern', href: '/website-check' },
+    cta: pflichtAnfordern,
   },
   {
     title: 'IT-Dienstleister & technischer Support',

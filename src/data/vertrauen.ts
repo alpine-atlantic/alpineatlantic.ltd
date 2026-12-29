@@ -4,7 +4,7 @@
  * Keine Ergebniszahlen, solange keine ausgewertet sind. Kündigungsfrist wie in den AGB (Abschnitt Hosting und Wartung).
  */
 import type { Image, Link, Rich } from './types';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 
 export interface Stolperstein {
   title: string;
@@ -30,7 +30,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Pflichtangaben mit Fehlern',
     text: 'Cookie-Banner, Impressum oder Datenschutzerklärung passen nicht zur Seite. Das kostet Vertrauen und kann Abmahnungen nach sich ziehen.',
-    links: [checks.pflicht],
+    links: [pflichtAnfordern],
   },
   {
     title: 'Niemand misst, woher Anfragen kommen',
@@ -56,7 +56,7 @@ export const zugaenge = {
 };
 
 export const fallstudie = {
-  tag: 'Tourismus · Transferdienst · Tirol',
+  tag: 'Kundenprojekt · Transferdienst · Tirol',
   title: 'Alpine Ride: vom Start bei null zur Onlinebuchung',
   text: 'Ein Flughafen- und Skitransfer in Tirol hatte noch keinen Online-Auftritt. Wir haben Website, Buchung und Verwaltung von Grund auf gebaut und betreuen sie seitdem.' as Rich,
   vorherTitel: 'Ausgangslage',

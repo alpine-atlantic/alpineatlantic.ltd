@@ -2,10 +2,16 @@
 import type { Image, Link, Rich } from './types';
 
 export const projectLabel = 'Projekt';
-export const factLabels = { branche: 'Branche', leistung: 'Leistung', website: 'Website' };
+/** Bei eigenen Produkten und Projekten heißt es „Bereich“ und „Umfang“ statt „Branche“ und „Leistung“ – es gibt keinen Auftraggeber. */
+export const factLabels = { branche: 'Branche', leistung: 'Leistung', website: 'Website', eigenBranche: 'Bereich', eigenLeistung: 'Umfang' };
+
+/** Kennzeichnung auf der Karte. „kunde“ nur setzen, wenn der Auftrag belegt ist; ohne Angabe erscheint keine Kennzeichnung. */
+export type ProjektArt = 'produkt' | 'projekt' | 'kunde';
+export const projektArten: Record<ProjektArt, string> = { produkt: 'Eigenes Produkt', projekt: 'Eigenes Projekt', kunde: 'Kundenprojekt' };
 
 export interface Project {
   title: string;
+  art?: ProjektArt;
   text: Rich;
   /** Fakten unter dem Text; entfallen bei Kurzverweisen auf die Fallstudie. */
   branche?: string;
@@ -38,7 +44,8 @@ export const projekteMehr = { zeigen: 'Alle Projekte anzeigen', ausblenden: 'Wen
 export const projects: Project[] = [
   {
     title: 'Inventurklar',
-    text: 'Inventur-App für Produktions- und Lagerbetriebe: Etikett aufs Material kleben, mit dem Handy scannen, gezählte Menge eintragen. Die Bestandsliste zeigt, was da sein soll, was gezählt wurde und wo es abweicht. Listen kommen aus Excel und gehen als Excel-Datei mit Protokoll zurück ins Büro.',
+    art: 'produkt',
+    text: 'Unsere eigene Inventur-App für Produktions- und Lagerbetriebe: Etikett aufs Material kleben, mit dem Handy scannen, gezählte Menge eintragen. Die Bestandsliste zeigt, was da sein soll, was gezählt wurde und wo es abweicht. Listen kommen aus Excel und gehen als Excel-Datei mit Protokoll zurück ins Büro.',
     branche: 'Handwerk, Produktion, Lager',
     leistung: 'Web-App im Abo, Etikettendruck, Excel-Import und -Export',
     website: { label: 'inventurklar.com', href: 'https://inventurklar.com' },
@@ -55,7 +62,7 @@ export const projects: Project[] = [
   //   image: screenshot('projekt-industrie-referenz', 'TODO INHALT: Bildbeschreibung'),
   // },
   {
-    title: 'Prince Properties',
+    title: 'Prince Properties', // TODO INHALT: „kunde“ erst nach Bestätigung des Auftrags
     text: 'Dreisprachige Website (Deutsch, Englisch, Thai) für eine Immobilienagentur in Pattaya: Objekte zum Kaufen und Mieten mit Fotos, Ratgeber für Käufer aus dem Ausland und Anfragen direkt an die Agentur.',
     branche: 'Immobilien, Thailand',
     leistung: 'Mehrsprachige Website, Server & Hosting',
@@ -64,19 +71,21 @@ export const projects: Project[] = [
   },
   {
     title: 'Alpine Ride',
+    art: 'kunde', // Fallstudie in vertrauen.ts, Nennung mit dem Inhaber abgesprochen
     text: 'Website, Fixpreis-Rechner und Onlinebuchung für einen Tiroler Transferdienst – Ausgangslage und Umsetzung stehen in der Fallstudie.',
     verweis: { label: 'Zur Fallstudie', href: '#fallstudie' },
   },
   {
     title: 'VPU-Vorbereitung',
-    text: 'Online-Trainingsplattform für die verkehrspsychologische Untersuchung in Österreich: Vorbereitung auf Gespräch und Computer-Leistungstests – 100 % online, mit interaktiven Übungen.',
+    art: 'produkt',
+    text: 'Unsere eigene Online-Trainingsplattform für die verkehrspsychologische Untersuchung in Österreich: Vorbereitung auf Gespräch und Computer-Leistungstests – 100 % online, mit interaktiven Übungen.',
     branche: 'Verkehrspsychologie, E-Learning',
-    leistung: 'Webentwicklung, Online-Training, Bezahlabwicklung',
+    leistung: 'Website, Online-Training, Bezahlabwicklung',
     website: { label: 'vpu-vorbereitung.com', href: 'https://vpu-vorbereitung.com' },
     image: screenshot('projekt-vpu-2026-12', 'Startseite der Online-Plattform VPU-Vorbereitung mit Foto eines Testplatzes und Knopf für das kostenlose Erstgespräch'),
   },
   {
-    title: 'Daniela MyVoice',
+    title: 'Daniela MyVoice', // TODO INHALT: „kunde“ erst nach Bestätigung des Auftrags
     text: 'Website für die Sprecherin Daniela Rüttinger: Sprachaufnahmen für Imagefilm, Werbespot, Erklärvideo und Hörbuch auf Deutsch und Englisch, Hörproben, eine eigene Seite für Live-Musik und ein Formular für ein kostenloses Demo. Neu gebaut statt Baukasten-Seite, Anfragen landen in einem eigenen Verwaltungsbereich.',
     branche: 'Sprecherin, Sprachaufnahmen',
     leistung: 'Website, Anfrageformular, Server & Hosting',
@@ -85,7 +94,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Beet & Wasser',
-    text: 'Hochbeet-Magazin für Balkon, Terrasse und kleine Gärten: Ratgeber zu Planen, Befüllen und Bewässern, Lexikon, Rezepte und ein Rechner für die nötige Füllmenge. Themen und Aufbau nach Suchdaten geplant.',
+    art: 'projekt',
+    text: 'Unser eigenes Hochbeet-Magazin für Balkon, Terrasse und kleine Gärten: Ratgeber zu Planen, Befüllen und Bewässern, Lexikon, Rezepte und ein Rechner für die nötige Füllmenge. Themen und Aufbau nach Suchdaten geplant.',
     branche: 'Garten, Online-Magazin',
     leistung: 'Website, Füllmengen-Rechner, SEO',
     website: { label: 'beetundwasser.de', href: 'https://beetundwasser.de' },
@@ -93,8 +103,9 @@ export const projects: Project[] = [
   },
   {
     title: 'Schadensbörse',
+    art: 'projekt',
     text: [
-      'Verbraucher-Ratgeber für Deutschland mit über 100 Seiten zu Kündigungen, Schäden, Wohnen, Auto und Firmengründung, darunter eine Anleitung, wie man als Deutscher ',
+      'Unser eigener Verbraucher-Ratgeber für Deutschland mit über 100 Seiten zu Kündigungen, Schäden, Wohnen, Auto und Firmengründung, darunter eine Anleitung, wie man als Deutscher ',
       { text: 'eine US-LLC gründet', href: 'https://schadensboerse.de/us-llc-gruenden' },
       '. Statisch gebaut, mit Sofortsuche, Vorlagen und eigenem Kleinanzeigenmarkt.',
     ],
@@ -104,7 +115,7 @@ export const projects: Project[] = [
     image: screenshot('projekt-schadensboerse-2026-12', 'Startseite des Verbraucher-Ratgebers Schadensbörse mit Knopf zum kostenlosen Kündigungsschreiben'),
   },
   {
-    title: 'Mary Jane Austria',
+    title: 'Mary Jane Austria', // TODO INHALT: eigenes Projekt oder Kundenprojekt?
     text: 'Journal für Cannabiskultur in Österreich: Lexikon, Ratgeber, Rezepte mit Speisehanf und rechtliche Themen – mit dem Archiv der Initiative für faire THC-Grenzwerte im Straßenverkehr.',
     branche: 'Online-Magazin, Cannabiskultur',
     leistung: 'Magazin-Website, SEO',

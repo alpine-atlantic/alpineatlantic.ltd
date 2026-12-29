@@ -66,7 +66,7 @@ const seite: SubPage = {
       content: [
         { type: 'p', text: 'The check evaluates the configuration of server and home page, not the security of the application behind it. Flaws in the code, outdated plugins, weak passwords or wrong permissions can only be found by an inside review or a penetration test.' },
         { type: 'p', text: 'Some results depend on our network: checks run from our data centre in Vienna. For DNSSEC, CAA and IPv6 we query the validating resolver Quad9 (a non-profit foundation based in Switzerland). If several servers sit behind one domain, for example with load balancers or CDNs, results can differ between two checks.' },
-        { type: 'p', text: 'This check does not cover legal requirements such as legal notice, privacy policy or cookie banner – that is what our free website check is for.' },
+        { type: 'p', text: 'This check does not cover legal requirements such as legal notice, privacy policy or cookie banner – that is what our free Legal Pages Check is for.' },
         {
           type: 'related',
           links: [

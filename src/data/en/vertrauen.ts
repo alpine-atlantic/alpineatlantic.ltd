@@ -1,7 +1,7 @@
 /** English versions of the home page blocks “Your accounts stay yours” and the Alpine Ride case study, plus the cards “Why no inquiries come in” for /en/web-development. */
 import type { Link, Rich } from '../types';
 import type { Stolperstein } from '../vertrauen';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 import { fallstudie as deFallstudie } from '../vertrauen';
 
 export const stolpersteine: Stolperstein[] = [
@@ -22,7 +22,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Mistakes in the legal pages',
     text: 'The cookie banner, imprint or privacy policy don’t match the site. That costs trust and can lead to legal warnings.',
-    links: [checks.pflicht],
+    links: [pflichtAnfordern],
   },
   {
     title: 'Nobody tracks where inquiries come from',
@@ -49,7 +49,7 @@ export const zugaenge = {
 
 export const fallstudie = {
   ...deFallstudie,
-  tag: 'Tourism · transfer service · Tyrol',
+  tag: 'Client project · transfer service · Tyrol',
   title: 'Alpine Ride: from nothing online to online booking',
   text: 'An airport and ski transfer service in Tyrol had no online presence yet. We built the website, booking and admin from scratch and have looked after them ever since.' as Rich,
   vorherTitel: 'Starting point',

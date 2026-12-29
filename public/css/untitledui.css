@@ -236,6 +236,10 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .project-kurz .project-text { flex: 1 1 320px; gap: 8px; }
 .project-kurz .project-text h3 { font-size: 20px; }
 .project-kurz .text { font-size: 16px; }
+/* Kennzeichnung: eigenes Produkt, eigenes Projekt oder Kundenprojekt */
+.project-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 26px; }
+.project-art { padding: 3px 10px; border: 1px solid var(--rand-knopf); border-radius: 999px; background: var(--papier-2); font: 600 13px/18px var(--sans); color: var(--tinte); }
+
 /* Weitere Projekte: aufklappbar ohne JavaScript */
 .projekte-mehr { margin-top: clamp(32px, 4vw, 48px); }
 .projekte-mehr > summary { display: flex; width: fit-content; margin: 0 auto; list-style: none; }

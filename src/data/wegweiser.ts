@@ -87,8 +87,8 @@ export const wegweiser = {
     {
       frage: 'Wir wissen nicht, wie sicher unsere Website ist',
       titel: 'Erst selbst prüfen – kostenlos, in Sekunden',
-      text: 'Unser Technik-Check zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht. Für Cookie-Banner, Impressum und Datenschutzerklärung fordern Sie eine Mängelliste an.',
-      abrechnung: 'Check und Mängelliste kostenlos, Behebung zum Festpreis',
+      text: 'Unser Technik-Check zeigt, wie es um Zertifikat, Verschlüsselung, Sicherheits-Header und DNS steht. Für Cookie-Banner, Impressum und Datenschutzerklärung gibt es den Pflichtangaben-Check.',
+      abrechnung: 'Beide Checks kostenlos, Behebung zum Festpreis',
       links: [
         checks.technik,
         checks.pflicht,

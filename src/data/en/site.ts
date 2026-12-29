@@ -1,7 +1,7 @@
 /** English version of site.ts: company data, contact channels, navigation, footer and meta defaults. */
 import type { Link } from '../types';
 import { site as de } from '../site';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 
 export const site = {
   ...de,
@@ -82,7 +82,7 @@ export const ui = {
 export const header = {
   topbar: {
     available: 'Emergency hotline for downtime',
-    check: checks.pflicht as Link,
+    check: pflichtAnfordern,
   },
   menuOpen: 'Menu',
   menuGroups: { services: 'Services', branches: 'Industries', company: 'Company' },

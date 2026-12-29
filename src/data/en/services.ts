@@ -1,7 +1,7 @@
 /** English services: focus on PLC (no. 01) and further services (no. 02 onward). */
 import type { FocusService, Service } from '../services';
 import { focusService as de } from '../services';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 
 export const focusService: FocusService = {
   tag: 'Core service',
@@ -80,8 +80,7 @@ export const services: Service[] = [
     cta: { label: 'More on server maintenance', href: '/en/server-maintenance' },
   },
   {
-    title: 'Free issue list for your legal pages',
-    schemaName: 'Free website check',
+    title: 'Free Legal Pages Check',
     icon: 'shield',
     page: '/en/website-check',
     footerLabel: checks.pflicht.label,
@@ -89,7 +88,7 @@ export const services: Service[] = [
       'A cookie banner without a “Reject” button, an incomplete legal notice, an outdated link to EU dispute resolution: we check your website for common mistakes that can lead to legal warnings or fines, and send you a clear list of issues. ',
       { text: 'Free and without obligation.', strong: true },
     ],
-    cta: { label: 'Request the issue list', href: '/en/website-check' },
+    cta: pflichtAnfordern,
   },
   {
     title: 'IT services & technical support',

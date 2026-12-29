@@ -1,35 +1,36 @@
 /**
- * Subpage /en/website-check – free technical website check.
+ * Subpage /en/website-check – Legal Pages Check (search term kept in the copy: “free website check”).
  * Legal references checked in RIS on 02.11.2026: § 165 Abs. 3 iVm § 188 Abs. 4 Z 24 TKG 2021 (up to €50,000),
  * § 26 ECG (up to €3,000), § 27 ECG (no penalty if corrected within the deadline), § 27 MedienG (up to €20,000),
  * § 12 FAGG (withdrawal period + 12 months). Real-world examples deliberately anonymized (no names, no addresses).
  */
 import type { SubPage } from '../../types';
+import { pflichtAnfordern } from '../checks';
 
 const seite: SubPage = {
   path: '/en/website-check',
-  title: 'Free Website Check for Businesses | Alpine Atlantic',
-  description: 'Free website check: we review your cookie banner, legal notice, privacy policy and withdrawal notice for common errors – with a written list of issues.',
-  waText: 'Hi! I’d like the free website check for my website.',
+  title: 'Legal Pages Check for Your Website | Alpine Atlantic',
+  description: 'Free website check of your legal pages: legal notice, cookie banner, privacy policy and withdrawal notice checked for common errors – with a written issue list.',
+  waText: 'Hi! I’d like the free Legal Pages Check for my website.',
   breadcrumb: [
     { name: 'Services', href: '/en#leistungen' },
   ],
-  breadcrumbName: 'Free Website Check',
+  breadcrumbName: 'Legal Pages Check',
   check: 'pflicht',
   pathline: {
     links: [
       { label: 'Services', href: '/en#leistungen' },
     ],
-    current: '08 · Issue list for legal pages',
+    current: '08 · Legal Pages Check',
   },
   hero: {
-    title: 'Free Website Check: Find Mistakes Before They Get Expensive',
+    title: 'Legal Pages Check: Find Mistakes Before They Get Expensive',
     lead: [
-      'A missing “Reject” button in the cookie banner, an incomplete legal notice (imprint), an outdated link: usually there’s no bad intent behind it, just carelessness – and if it comes to the worst, it can cost a lot of money. We take a look at your website and send you a clear, easy-to-follow list of issues. ',
+      'A missing “Reject” button in the cookie banner, an incomplete legal notice (imprint), an outdated link: usually there’s no bad intent behind it, just carelessness – and if it comes to the worst, it can cost a lot of money. Our free website check shows what needs fixing: we take a look at your site and send you a clear, easy-to-follow list of issues. ',
       { text: 'Free and without obligation.', strong: true },
     ],
   },
-  heroCta: { label: 'Request the issue list', href: '/en#kontakt' },
+  heroCta: { label: pflichtAnfordern.label, href: '/en#kontakt' },
   layoutLabel: 'Service description',
   facts: [
     { label: 'Price', value: 'Free and without obligation' },
@@ -122,7 +123,7 @@ const seite: SubPage = {
     },
     {
       id: 'ablauf',
-      title: 'How the free check works',
+      title: 'How the free website check works',
       toc: 'Process',
       content: [
         {
@@ -155,7 +156,7 @@ const seite: SubPage = {
       content: [
         {
           type: 'p',
-          text: 'The website check is a technical review for common, well-known mistakes. It is not legal advice and is no substitute for a review by a lawyer. Where a legal assessment is needed, we’ll tell you so openly.',
+          text: 'The Legal Pages Check is a technical review for common, well-known mistakes. It is not legal advice and is no substitute for a review by a lawyer. Where a legal assessment is needed, we’ll tell you so openly.',
         },
         {
           type: 'p',
@@ -180,11 +181,11 @@ const seite: SubPage = {
   ],
   faq: [
     {
-      q: 'Is the website check really free?',
+      q: 'Is the Legal Pages Check really free?',
       a: 'Yes. You get the list of issues at no cost and with no obligation. If you’d like us to fix them, you’ll receive a separate fixed-price quote.',
     },
     {
-      q: 'Is the website check legal advice?',
+      q: 'Is the Legal Pages Check legal advice?',
       a: 'No. We check technically whether typical mandatory information and settings are in place and which services load before consent is given. For a binding legal assessment, please consult a lawyer.',
     },
     {
@@ -200,10 +201,10 @@ const seite: SubPage = {
   cta: {
     title: 'Get your website checked for free',
     text: 'Send us your website address – you’ll get a clear list of issues, free and without obligation.',
-    mailSubject: 'Free website check',
+    mailSubject: 'Free Legal Pages Check',
   },
   service: {
-    name: 'Free Website Check',
+    name: 'Free Legal Pages Check',
     serviceType: 'Website check',
     description: 'Free technical review of websites for common errors in the cookie banner, legal notice, privacy policy and withdrawal notice.',
   },

@@ -71,8 +71,8 @@ export const wegweiser = {
     {
       frage: 'We don’t know how secure our website is',
       titel: 'Check it yourself first – free, in seconds',
-      text: 'Our technical check shows the state of your certificate, encryption, security headers and DNS. For cookie banner, legal notice and privacy policy, request an issue list.',
-      abrechnung: 'Check and issue list free, fixes at a fixed price',
+      text: 'Our technical check shows the state of your certificate, encryption, security headers and DNS. For your cookie banner, legal notice and privacy policy, there is the Legal Pages Check.',
+      abrechnung: 'Both checks free, fixes at a fixed price',
       links: [
         checks.technik,
         checks.pflicht,

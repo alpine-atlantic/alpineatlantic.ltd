@@ -72,7 +72,7 @@ const seite: SubPage = {
       content: [
         { type: 'p', text: 'Der Check bewertet die Konfiguration von Server und Startseite, nicht die Sicherheit der Anwendung dahinter. Lücken im Code, veraltete Plugins, schwache Passwörter oder falsch vergebene Rechte findet nur eine Prüfung von innen oder ein Penetrationstest.' },
         { type: 'p', text: 'Einige Ergebnisse hängen von unserem Netz ab: Geprüft wird vom Rechenzentrum in Wien aus. Für DNSSEC, CAA und IPv6 fragen wir den validierenden Resolver Quad9 (gemeinnützige Stiftung mit Sitz in der Schweiz). Stehen mehrere Server hinter einer Domain, etwa bei Lastverteilern oder CDNs, können Ergebnisse zwischen zwei Prüfungen abweichen.' },
-        { type: 'p', text: 'Rechtliche Pflichtangaben wie Impressum, Datenschutzerklärung oder Cookie-Banner prüft dieser Check nicht – dafür gibt es unsere kostenlose Mängelliste zu Pflichtangaben.' },
+        { type: 'p', text: 'Rechtliche Pflichtangaben wie Impressum, Datenschutzerklärung oder Cookie-Banner prüft dieser Check nicht – dafür gibt es unseren kostenlosen Pflichtangaben-Check.' },
         {
           type: 'related',
           links: [

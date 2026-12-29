@@ -1,9 +1,10 @@
 /** English project references. Images are shared with the German version; only texts differ. */
-import type { Project } from '../projects';
+import type { Project, ProjektArt } from '../projects';
 import { projects as de, projekteVorne as deVorne } from '../projects';
 
 export const projectLabel = 'Project';
-export const factLabels = { branche: 'Industry', leistung: 'Service', website: 'Website' };
+export const factLabels = { branche: 'Industry', leistung: 'Service', website: 'Website', eigenBranche: 'Field', eigenLeistung: 'Scope' };
+export const projektArten: Record<ProjektArt, string> = { produkt: 'Our own product', projekt: 'Our own project', kunde: 'Client project' };
 
 export const projekteVorne = deVorne;
 export const projekteMehr = { zeigen: 'Show all projects', ausblenden: 'Show fewer projects' };
@@ -12,7 +13,7 @@ export const projekteMehr = { zeigen: 'Show all projects', ausblenden: 'Show few
 const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis'> & { alt?: string })[] = [
   {
     title: 'Inventurklar',
-    text: 'Stocktaking app for production and warehouse businesses: stick a label on the material, scan it with a phone, enter the counted quantity. The stock list shows what should be there, what was counted and where it differs. Lists come in from Excel and go back to the office as an Excel file with a log.',
+    text: 'Our own stocktaking app for production and warehouse businesses: stick a label on the material, scan it with a phone, enter the counted quantity. The stock list shows what should be there, what was counted and where it differs. Lists come in from Excel and go back to the office as an Excel file with a log.',
     branche: 'Trades, production, warehousing',
     leistung: 'Subscription web app, label printing, Excel import and export',
     alt: 'Home page of the stocktaking app Inventurklar with an example stock list',
@@ -39,9 +40,9 @@ const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis
   },
   {
     title: 'VPU preparation',
-    text: 'Online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
+    text: 'Our own online training platform for the Austrian traffic-psychology assessment (VPU): preparation for the interview and the computer-based performance tests – 100% online, with interactive exercises.',
     branche: 'Traffic psychology, e-learning',
-    leistung: 'Web development, online training, payment processing',
+    leistung: 'Website, online training, payment processing',
     alt: 'Home page of the VPU preparation platform with a photo of a test station and a button for the free initial call',
   },
   {
@@ -53,7 +54,7 @@ const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis
   },
   {
     title: 'Beet & Wasser',
-    text: 'Raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
+    text: 'Our own raised-bed magazine for balconies, terraces and small gardens: guides to planning, filling and watering, a glossary, recipes and a calculator for the amount of soil needed. Topics and structure planned from search data.',
     branche: 'Gardening, online magazine',
     leistung: 'Website, fill calculator, SEO',
     alt: 'Home page of the raised-bed magazine Beet & Wasser with an illustration of a gardener watering a raised bed',
@@ -61,7 +62,7 @@ const texte: (Pick<Project, 'title' | 'text' | 'branche' | 'leistung' | 'verweis
   {
     title: 'Schadensbörse',
     text: [
-      'Consumer guide for Germany with more than 100 pages on cancellations, damage claims, housing, cars and starting a business, including a guide to how Germans can ',
+      'Our own consumer guide for Germany with more than 100 pages on cancellations, damage claims, housing, cars and starting a business, including a guide to how Germans can ',
       { text: 'set up a US LLC', href: 'https://schadensboerse.de/us-llc-gruenden' },
       ' (in German). Built as a static site, with instant search, templates and its own classifieds market.',
     ],

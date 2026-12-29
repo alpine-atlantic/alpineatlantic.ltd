@@ -13,20 +13,21 @@ interface Props {
 }
 
 const { projekt: p, nummer } = Astro.props;
-const { projectLabel, factLabels } = inhalte(Astro.url);
+const { projectLabel, factLabels, projektArten } = inhalte(Astro.url);
+const eigen = p.art === 'produkt' || p.art === 'projekt';
 ---
 <article class:list={['project', { 'project-kurz': !p.image }]}>
   {p.image && <div class="project-media">
     <Img image={p.image} />
   </div>}
   <div class="project-text">
-    <span class="mono">{projectLabel} {pad(nummer)}</span>
+    <div class="project-kopf"><span class="mono">{projectLabel} {pad(nummer)}</span>{p.art && <span class="project-art">{projektArten[p.art]}</span>}</div>
     <h3>{p.title}</h3>
     <p class="text"><RichText value={p.text} /></p>
     {p.website && (
       <dl class="facts">
-        <dt>{factLabels.branche}</dt><dd>{p.branche}</dd>
-        <dt>{factLabels.leistung}</dt><dd>{p.leistung}</dd>
+        <dt>{eigen ? factLabels.eigenBranche : factLabels.branche}</dt><dd>{p.branche}</dd>
+        <dt>{eigen ? factLabels.eigenLeistung : factLabels.leistung}</dt><dd>{p.leistung}</dd>
         <dt>{factLabels.website}</dt><dd><a href={p.website.href} target="_blank" rel="noopener">{p.website.label}<Icon name="arrow-ext" /></a></dd>
       </dl>
     )}

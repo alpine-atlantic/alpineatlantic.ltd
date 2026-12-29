@@ -1,6 +1,6 @@
 /** Firmendaten, Kontaktwege, Navigation, Fußzeile und Meta-Standards. */
 import type { Link } from './types';
-import { checks } from './checks';
+import { checks, pflichtAnfordern } from './checks';
 
 export const site = {
   name: 'Alpine Atlantic LLC',
@@ -12,7 +12,7 @@ export const site = {
   themeColor: '#FFFFFF',
   themeColorDark: '#0F1C29',
   /** Bei jeder Änderung an einer CSS-Datei hochzählen – /assets und /css werden lange gecacht. */
-  assetVersion: { fonts: '5', style: '67', icons: '3' },
+  assetVersion: { fonts: '5', style: '68', icons: '3' },
   facebookDomainVerification: 'canmtllx26qnbbj6fpq2ttamka0brm',
   /**
    * Cloudflare Web Analytics (cookielos), Site-Token aus dem Dashboard. Geladen wird es nur nach Einwilligung
@@ -130,7 +130,7 @@ export const ui = {
 export const header = {
   topbar: {
     available: 'Notfall-Hotline bei Stillstand',
-    check: checks.pflicht as Link,
+    check: pflichtAnfordern,
   },
   menuOpen: 'Menü',
   menuGroups: { services: 'Leistungen', branches: 'Branchen', company: 'Unternehmen' },
