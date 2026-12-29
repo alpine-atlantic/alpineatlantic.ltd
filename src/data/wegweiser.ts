@@ -1,5 +1,5 @@
 /**
- * Startseite: Wegweiser „Was liegt gerade an?“, Abrechnungsmodelle und Hinweiskästen auf die kostenlosen Werkzeuge
+ * Startseite: Wegweiser „Was liegt gerade an?“, Abrechnungsmodelle; dazu der Hinweiskasten auf den Technik-Check
  * (Dezember 2026, Anregung organon-is.de, eigene Texte).
  * Alle Aussagen zu Preisen und Leistungen stammen aus den Leistungsseiten – bei Änderungen dort hier mitziehen.
  */
@@ -148,19 +148,13 @@ export interface Hinweis {
   link: Link;
 }
 
-/** Hinweiskästen auf die kostenlosen Werkzeuge (Startseite unter den Leistungen, Unterseiten per Baustein „hinweis“). */
+/** Hinweiskasten auf den Technik-Check, auf Unterseiten per Baustein „hinweis“. */
 export const hinweise = {
   sicherheitscheck: {
     tag: 'Kostenlos · ohne Anmeldung',
     titel: 'Wie sicher ist Ihre Website?',
     text: 'Zertifikat, Verschlüsselung, Sicherheits-Header und DNS: Unser Technik-Check zeigt das Ergebnis in wenigen Sekunden.',
     link: checks.technik,
-  },
-  websiteCheck: {
-    tag: 'Kostenlos · unverbindlich',
-    titel: 'Rechtliche Stolperfallen finden',
-    text: 'Cookie-Banner, Impressum, Datenschutzerklärung und Widerrufsbelehrung: Wir prüfen Ihre Website auf typische Fehler und schicken Ihnen eine verständliche Mängelliste.',
-    link: checks.pflicht,
   },
 } satisfies Record<string, Hinweis>;
 

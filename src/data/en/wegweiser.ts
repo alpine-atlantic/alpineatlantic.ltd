@@ -125,10 +125,4 @@ export const hinweise = {
     text: 'Certificate, encryption, security headers and DNS: our technical check shows the result within seconds.',
     link: checks.technik,
   },
-  websiteCheck: {
-    tag: 'Free · no obligation',
-    titel: 'Find legal pitfalls',
-    text: 'Cookie banner, legal notice, privacy policy and withdrawal notice: we check your website for common errors and send you a written list of issues.',
-    link: checks.pflicht,
-  },
 } satisfies Record<string, Hinweis>;

@@ -1,5 +1,5 @@
 /**
- * Startseite: „Warum keine Anfragen kommen“, „Ihre Zugänge bleiben Ihre“ und die Fallstudie Alpine Ride.
+ * Startseite: „Ihre Zugänge bleiben Ihre“ und die Fallstudie Alpine Ride. Dazu die Karten „Warum keine Anfragen kommen“ für /webentwicklung.
  * Fallstudie nur mit belegten Fakten (Projektnotizen alpine-ride, Stand 18.12.2026); Nennung mit Murat abgesprochen.
  * Keine Ergebniszahlen, solange keine ausgewertet sind. Kündigungsfrist wie in den AGB (Abschnitt Hosting und Wartung).
  */
@@ -9,7 +9,7 @@ import { checks } from './checks';
 export interface Stolperstein {
   title: string;
   text: string;
-  link?: Link;
+  links?: Link[];
 }
 
 export const stolpersteine: Stolperstein[] = [
@@ -20,17 +20,17 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Der Browser warnt vor Ihrer Seite',
     text: 'Ein abgelaufenes Zertifikat oder eine Warnung von Google oder einem Virenscanner – und Besucher brechen ab, bevor sie Ihr Angebot sehen.',
-    link: checks.technik,
+    links: [checks.technik, { label: 'Warnungen zur Domain prüfen', href: checks.ruf.href }],
   },
   {
     title: 'Veraltete Software auf dem Server',
     text: 'PHP, Shop oder Plugins bekommen keine Sicherheitsupdates mehr. Das fällt erst auf, wenn die Seite gehackt ist oder ausfällt.',
-    link: { label: 'PHP-Version prüfen', href: '/php-sicherheitsupdates' },
+    links: [{ label: 'PHP-Version prüfen', href: '/php-sicherheitsupdates' }],
   },
   {
     title: 'Pflichtangaben mit Fehlern',
     text: 'Cookie-Banner, Impressum oder Datenschutzerklärung passen nicht zur Seite. Das kostet Vertrauen und kann Abmahnungen nach sich ziehen.',
-    link: checks.pflicht,
+    links: [checks.pflicht],
   },
   {
     title: 'Niemand misst, woher Anfragen kommen',
@@ -39,7 +39,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Die Zugänge hat jemand anderes',
     text: 'Domain oder Server liegen beim früheren Webdienstleister. Jede kleine Änderung dauert dann Wochen.',
-    link: { label: 'Ihre Zugänge bleiben Ihre', href: '#zugaenge' },
+    links: [{ label: 'Ihre Zugänge bleiben Ihre', href: '/#zugaenge' }],
   },
 ];
 

@@ -1,4 +1,4 @@
-/** English versions of the home page blocks “Why no inquiries come in”, “Your accounts stay yours” and the Alpine Ride case study. */
+/** English versions of the home page blocks “Your accounts stay yours” and the Alpine Ride case study, plus the cards “Why no inquiries come in” for /en/web-development. */
 import type { Link, Rich } from '../types';
 import type { Stolperstein } from '../vertrauen';
 import { checks } from './checks';
@@ -12,17 +12,17 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'The browser warns about your site',
     text: 'An expired certificate or a warning from Google or a virus scanner – and visitors leave before they see what you offer.',
-    link: checks.technik,
+    links: [checks.technik, { label: 'Check the domain for warnings', href: checks.ruf.href }],
   },
   {
     title: 'Outdated software on the server',
     text: 'PHP, the shop or plugins no longer get security updates. Nobody notices until the site is hacked or goes down.',
-    link: { label: 'Check your PHP version', href: '/en/php-security-updates' },
+    links: [{ label: 'Check your PHP version', href: '/en/php-security-updates' }],
   },
   {
     title: 'Mistakes in the legal pages',
     text: 'The cookie banner, imprint or privacy policy don’t match the site. That costs trust and can lead to legal warnings.',
-    link: checks.pflicht,
+    links: [checks.pflicht],
   },
   {
     title: 'Nobody tracks where inquiries come from',
@@ -31,7 +31,7 @@ export const stolpersteine: Stolperstein[] = [
   {
     title: 'Someone else holds the keys',
     text: 'The domain or server sits with a former web provider. Every small change then takes weeks.',
-    link: { label: 'Your accounts stay yours', href: '#zugaenge' },
+    links: [{ label: 'Your accounts stay yours', href: '/en#zugaenge' }],
   },
 ];
 

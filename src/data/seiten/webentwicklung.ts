@@ -153,6 +153,14 @@ const seite: SubPage = {
       ],
     },
     {
+      id: 'stolpersteine',
+      title: 'Warum keine Anfragen kommen',
+      content: [
+        { type: 'p', text: 'Die häufigsten Gründe sind meist schnell behoben. Einige prüfen Sie mit unseren kostenlosen Werkzeugen gleich selbst.' },
+        { type: 'stolpersteine' },
+      ],
+    },
+    {
       id: 'seo',
       title: 'SEO, GEO und Backlinks: gefunden werden',
       content: [

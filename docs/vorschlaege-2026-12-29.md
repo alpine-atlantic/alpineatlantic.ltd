@@ -4,6 +4,11 @@ Drei Punkte aus dem Umbau vom 29.12.2026, die erst nach Entscheidung umgesetzt w
 
 ## 1. Startseite: Überschneidungen und Kürzungsvorschlag
 
+**Umgesetzt am 29.12.2026:** Punkt 1 und 2 des Vorschlags. Die Karten „Warum keine Anfragen kommen“ stehen auf
+`/webentwicklung#stolpersteine` (Baustein `stolpersteine`, Texte weiter in `vertrauen.ts`), die Hinweiskästen sind weg.
+Startseite: 11 Abschnitte, 15.504 / 23.934 px. Weitere Abschnitte vorerst nicht kürzen.
+Die Tabelle zeigt den Stand davor.
+
 Höhen gemessen bei 1440 / 390 px Breite, nach dem Umbau (Startseite gesamt 16.806 / 26.445 px, vorher 18.679 / 29.905 px).
 
 | Abschnitt | Höhe | Aufgabe |
@@ -47,8 +52,8 @@ unter `src/data/en/` sagen dasselbe und müssten mitgezogen werden.
 | „erreichen Sie uns auch um drei Uhr früh“ | `seiten/sps-programmierung.ts:170` |
 | „in der Regel innerhalb weniger Tage, per Fernzugriff oft am selben Tag“ | `seiten/sps-programmierer.ts:172`, `seiten/branchen-maschinen-anlagenbau.ts:113` |
 | „fast immer der günstigere Weg“ / „fast immer günstiger“ | `seiten/sps-fehlersuche.ts:180`, `seiten/shopware.ts:117` |
-| „Antwort in 24 Stunden“, „rund um die Uhr“ | Eckdaten aller Leistungsseiten, `faq.ts:25`, `hero.ts:47`, `contact.ts:54`, `sections.ts:47` |
-| „typischerweise in ein bis zwei Wochen online“ | `seiten/webentwicklung.ts:204`, `seiten/branchen-handwerk-dienstleister.ts:109` |
+| „Antwort in 24 Stunden“, „rund um die Uhr“ | Eckdaten aller Leistungsseiten, `faq.ts:25`, `hero.ts:47`, `contact.ts:54`, `sections.ts:40` |
+| „typischerweise in ein bis zwei Wochen online“ | `seiten/webentwicklung.ts:212`, `seiten/branchen-handwerk-dienstleister.ts:109` |
 | „Viele Automatisierungen amortisieren sich innerhalb weniger Monate“ | `seiten/ki-automatisierung.ts:114` |
 | „in Minuten statt Stunden“ | `seiten/ki-automatisierung.ts:82` |
 | „dort, wo sie nachweisbar Zeit spart“ | `services.ts:83` |
@@ -56,8 +61,8 @@ unter `src/data/en/` sagen dasselbe und müssten mitgezogen werden.
 | „die technischen Ursachen, die wir in der Praxis am häufigsten finden“ | `seiten/google-core-update.ts:155` |
 | „überstehen Updates erfahrungsgemäß deutlich besser“, „deutlich stabiler“ | `seiten/google-core-update.ts:180`, `:328` |
 | „Meistens steckt ein Google-Update dahinter“ | `seiten/google-core-update.ts:35` |
-| „Die häufigsten Gründe sind meist schnell behoben“ | `sections.ts:26` |
-| „Was Kunden uns vor dem ersten Gespräch fragen“ | `sections.ts:41` |
+| „Die häufigsten Gründe sind meist schnell behoben“ | `seiten/webentwicklung.ts:159` |
+| „Was Kunden uns vor dem ersten Gespräch fragen“ | `sections.ts:34` |
 | „Die meisten Punkte lassen sich in wenigen Stunden beheben“ | `seiten/sicherheitscheck.ts:91` |
 | „Zwei Beispiele aus der Praxis“ (zwei anonymisierte Betriebe) | `seiten/website-check.ts:87` |
 | „Aus eigener Erfahrung: Anfang Dezember 2026 meldeten vier Anbieter …“ | `seiten/website-pruefen.ts:112` |
@@ -71,7 +76,7 @@ Adresse: `/seo-geo`, englisch `/en/seo-geo`. Heute verlinkt die Leistung auf `/w
 Absatz mit Link. Suchbegriffe und Volumen sind noch nicht geprüft und sollten vor dem Schreiben feststehen.
 
 1. **Kopf:** „SEO und GEO: gefunden werden bei Google und in KI-Antworten“, Knopf Erstgespräch
-2. **Woran es liegt, wenn keine Anfragen kommen:** Platz für die Karten aus „Warum keine Anfragen kommen“ (Vorschlag 1)
+2. **Woran es liegt, wenn keine Anfragen kommen:** Karten von `/webentwicklung#stolpersteine` hierher verschieben
 3. **SEO – was wir tun:** Recherche mit echten Suchdaten, Technik, Inhalte
 4. **GEO – was das ist und was nicht:** klare Antworten, belegbare Fakten, strukturierte Daten; keine Zusage, zitiert zu werden
 5. **Backlinks:** Verzeichnisse, Partner, Fachbeiträge, Pressearbeit; kein gekaufter Link-Spam

@@ -368,15 +368,16 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 }
 .zugaenge .textlink { align-self: flex-start; }
 
-/* ---------- „Warum keine Anfragen kommen“ ---------- */
+/* ---------- „Warum keine Anfragen kommen“ (/webentwicklung) ---------- */
 .stolpersteine { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
 .stolpersteine li {
   display: flex; flex-direction: column; gap: 10px; padding: 24px;
   border: 1px solid var(--linie); border-radius: var(--uu-r-xl); background: var(--flaeche); box-shadow: var(--uu-shadow-xs);
 }
-.stolpersteine h3 { font: 600 18px/1.35 var(--sans); }
+.stolpersteine h3 { margin: 0; font: 600 18px/1.35 var(--sans); }
 .stolpersteine p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
-.stolpersteine .textlink { margin-top: auto; padding-top: 6px; align-self: flex-start; }
+.stolpersteine-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: auto; padding-top: 6px; }
+.stolpersteine-links .textlink { font-size: 14px; }
 
 /* ---------- Fallstudie ---------- */
 .fallstudie { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
@@ -397,10 +398,9 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
 .fallstudie-jetzt .ico { background: var(--marke-weich); }
 .fallstudie-hinweis { margin: 0; font: 400 14px/1.55 var(--sans); color: var(--tinte-2); max-width: 70ch; }
 
-/* ---------- Hinweiskästen auf kostenlose Werkzeuge (Startseite unter den Leistungen, Unterseiten) ---------- */
-.hinweise { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px); }
+/* ---------- Hinweiskasten auf den Technik-Check (Unterseiten) ---------- */
 .hinweis {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; padding: 28px;
   border: 1px solid var(--linie); border-radius: var(--uu-r-2xl); background: var(--papier-2);
 }
 .hinweis-icon {
@@ -409,14 +409,10 @@ html[data-theme="dark"] .theme-toggle .tt-hell { display: inline; }
   box-shadow: var(--uu-skeuo), var(--uu-shadow-xs);
 }
 .hinweis-icon .ico { width: 24px; height: 24px; }
-.hinweis .hinweis-text { display: flex; flex-direction: column; gap: 8px; }
+.hinweis .hinweis-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
 .hinweis .hinweis-text .mono { color: var(--akzent); }
 .hinweis .hinweis-text h3 { margin: 0; font: 600 20px/1.35 var(--sans); }
 .hinweis .hinweis-text p { margin: 0; font: 400 15px/1.55 var(--sans); color: var(--tinte-2); }
-.hinweis .btn { margin-top: auto; }
-.hinweis-breit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 20px 24px; }
-.hinweis-breit .hinweis-text { flex: 1 1 260px; }
-.hinweis-breit .btn { margin-top: 0; }
 
 /* ---------- Notfallseiten (SPS-Fehlersuche): Anrufen, WhatsApp, Termin als Textlink ---------- */
 .notfall-wege { display: flex; flex-direction: column; align-items: stretch; gap: 12px; flex: 0 1 auto; }

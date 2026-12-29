@@ -77,7 +77,9 @@ export type ContentNode =
   | { type: 'related'; links: Link[] }
   | { type: 'figure'; image: Image; caption: string }
   /** Hinweiskasten auf ein kostenloses Werkzeug (Texte in wegweiser.ts → hinweise) */
-  | { type: 'hinweis'; hinweis: 'sicherheitscheck' | 'websiteCheck' }
+  | { type: 'hinweis'; hinweis: 'sicherheitscheck' }
+  /** Karten „Warum keine Anfragen kommen“ (Texte in vertrauen.ts → stolpersteine) */
+  | { type: 'stolpersteine' }
   | { type: 'klickgrafik'; daten: KlickGrafikDaten };
 
 export interface Block {

@@ -123,13 +123,6 @@ export const sections = [
     title: 'What’s on your plate right now?',
     lead: 'Pick your situation – you’ll see right away how we help, how billing works and where to read more.',
   },
-  {
-    id: 'stolpersteine',
-    titleId: 'stolpersteine-title',
-    label: 'Common pitfalls',
-    title: 'Why no inquiries come in',
-    lead: 'The most common causes are usually quick to fix. You can check some of them yourself right now with our free tools.',
-  },
   { id: 'branchen', titleId: 'branchen-title', label: 'Industries', title: 'Where we feel at home', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Are we a good fit?', title: 'Honest up front: who we work for' },
   { id: 'ablauf', titleId: 'ablauf-title', label: 'Process', title: 'How working with us goes', lead: 'We work remotely: meetings by video or phone, access to your systems via secure connections.', className: 'band band-ton' },

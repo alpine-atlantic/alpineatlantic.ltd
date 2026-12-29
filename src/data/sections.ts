@@ -18,13 +18,6 @@ export const sections = [
     title: 'Was liegt bei Ihnen gerade an?',
     lead: 'Wählen Sie Ihre Lage – Sie sehen sofort, wie wir helfen, wie abgerechnet wird und wo Sie mehr erfahren.',
   },
-  {
-    id: 'stolpersteine',
-    titleId: 'stolpersteine-title',
-    label: 'Stolpersteine',
-    title: 'Warum keine Anfragen kommen',
-    lead: 'Die häufigsten Gründe sind meist schnell behoben. Einige prüfen Sie mit unseren kostenlosen Werkzeugen gleich selbst.',
-  },
   { id: 'branchen', titleId: 'branchen-title', label: 'Branchen', title: 'Wo wir zu Hause sind', className: 'band' },
   { id: 'passt', titleId: 'passt-title', label: 'Passen wir zusammen?', title: 'Ehrlich vorab: für wen wir arbeiten' },
   { id: 'ablauf', titleId: 'ablauf-title', label: 'Ablauf', title: 'So läuft eine Zusammenarbeit', lead: 'Wir arbeiten remote: Besprechungen per Video oder Telefon, Zugriff auf Ihre Systeme über gesicherte Verbindungen.', className: 'band band-ton' },

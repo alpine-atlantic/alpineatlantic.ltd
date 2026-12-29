@@ -153,6 +153,14 @@ const seite: SubPage = {
       ],
     },
     {
+      id: 'stolpersteine',
+      title: 'Why no inquiries come in',
+      content: [
+        { type: 'p', text: 'The most common causes are usually quick to fix. You can check some of them yourself right now with our free tools.' },
+        { type: 'stolpersteine' },
+      ],
+    },
+    {
       id: 'seo',
       title: 'SEO, GEO and Backlinks: Getting Found',
       content: [
