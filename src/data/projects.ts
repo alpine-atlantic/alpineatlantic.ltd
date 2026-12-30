@@ -62,7 +62,8 @@ export const projects: Project[] = [
   //   image: screenshot('projekt-industrie-referenz', 'TODO INHALT: Bildbeschreibung'),
   // },
   {
-    title: 'Prince Properties', // TODO INHALT: „kunde“ erst nach Bestätigung des Auftrags
+    title: 'Prince Properties',
+    art: 'kunde', // vom Geschäftsführer bestätigt am 29.12.2026
     text: 'Dreisprachige Website (Deutsch, Englisch, Thai) für eine Immobilienagentur in Pattaya: Objekte zum Kaufen und Mieten mit Fotos, Ratgeber für Käufer aus dem Ausland und Anfragen direkt an die Agentur.',
     branche: 'Immobilien, Thailand',
     leistung: 'Mehrsprachige Website, Server & Hosting',
@@ -85,7 +86,8 @@ export const projects: Project[] = [
     image: screenshot('projekt-vpu-2026-12', 'Startseite der Online-Plattform VPU-Vorbereitung mit Foto eines Testplatzes und Knopf für das kostenlose Erstgespräch'),
   },
   {
-    title: 'Daniela MyVoice', // TODO INHALT: „kunde“ erst nach Bestätigung des Auftrags
+    title: 'Daniela MyVoice',
+    art: 'kunde', // vom Geschäftsführer bestätigt am 29.12.2026
     text: 'Website für die Sprecherin Daniela Rüttinger: Sprachaufnahmen für Imagefilm, Werbespot, Erklärvideo und Hörbuch auf Deutsch und Englisch, Hörproben, eine eigene Seite für Live-Musik und ein Formular für ein kostenloses Demo. Neu gebaut statt Baukasten-Seite, Anfragen landen in einem eigenen Verwaltungsbereich.',
     branche: 'Sprecherin, Sprachaufnahmen',
     leistung: 'Website, Anfrageformular, Server & Hosting',
