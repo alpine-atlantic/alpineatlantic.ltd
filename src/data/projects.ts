@@ -117,7 +117,8 @@ export const projects: Project[] = [
     image: screenshot('projekt-schadensboerse-2026-12', 'Startseite des Verbraucher-Ratgebers Schadensbörse mit Knopf zum kostenlosen Kündigungsschreiben'),
   },
   {
-    title: 'Mary Jane Austria', // TODO INHALT: eigenes Projekt oder Kundenprojekt?
+    title: 'Mary Jane Austria',
+    art: 'projekt', // vom Geschäftsführer bestätigt am 30.12.2026
     text: 'Journal für Cannabiskultur in Österreich: Lexikon, Ratgeber, Rezepte mit Speisehanf und rechtliche Themen – mit dem Archiv der Initiative für faire THC-Grenzwerte im Straßenverkehr.',
     branche: 'Online-Magazin, Cannabiskultur',
     leistung: 'Magazin-Website, SEO',
