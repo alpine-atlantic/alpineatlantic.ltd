@@ -1,10 +1,10 @@
 /**
- * Ratgeber /google-core-update – Google-Updates 2026 und wie man seine Website schützt.
+ * Ratgeber /google-core-update – Google-Updates 2026/2027 und wie man seine Website schützt.
  * Keywords (DataForSEO, 09.12.2026): „google core update“ 720 DE / 50 AT, „google update 2026“ 260 DE,
  * „google core update 2026“ 170 DE, „google spam update“ 110 DE. „google update“ (9.900) meint fast immer Chrome/Android.
- * Daten und Zitate geprüft am 09.12.2026: Google Search Status Dashboard (Ranking-Vorfälle 2025/2026) und
- * developers.google.com/search/docs/appearance/core-updates. Dezember-Core-Update: am 24.11.2026 angekündigt,
- * Start am 09.12.2026 noch offen – nach dem Start Chronik und FAQ nachtragen.
+ * Zitate geprüft am 09.12.2026 (developers.google.com/search/docs/appearance/core-updates), Chronik am 01.01.2027
+ * (status.search.google.com/incidents.json). Januar-Core-Update: am 16.12.2026 angekündigt, am 01.01.2027 noch nicht
+ * gestartet – nach Start und Ende Kurzfassung, Chronik und FAQ nachtragen (auch englisch).
  */
 import type { SubPage } from '../types';
 import { checks } from '../checks';
@@ -16,12 +16,12 @@ const SPAM = 'https://developers.google.com/search/docs/essentials/spam-policies
 
 const seite: SubPage = {
   path: '/google-core-update',
-  title: 'Google Core Update 2026: Website schützen | Alpine Atlantic',
+  title: 'Google Core Update 2027: Website schützen | Alpine Atlantic',
   description:
-    'Alle Google-Updates 2026 im Überblick, woran Sie erkennen, ob Ihre Website betroffen ist, und sieben Wege, wie Sie sich vor Ranking-Verlusten schützen.',
+    'Core Update im Januar 2027 angekündigt: alle Google-Updates seit 2026, woran Sie erkennen, ob Ihre Website betroffen ist, und sieben Wege zum Schutz.',
   waText: 'Hallo! Meine Website hat nach einem Google-Update Besucher verloren. Können Sie sich das ansehen?',
   breadcrumb: [{ name: 'Webentwicklung', href: '/webentwicklung' }],
-  breadcrumbName: 'Google-Updates 2026',
+  breadcrumbName: 'Google-Updates 2027',
   pathline: {
     links: [
       { label: 'Leistungen', href: '/#leistungen' },
@@ -30,15 +30,15 @@ const seite: SubPage = {
     current: 'Ratgeber · Google-Updates',
   },
   hero: {
-    title: 'Google Core Update 2026: Was passiert ist und wie Sie Ihre Website schützen',
+    title: 'Google Core Update 2027: Was ansteht und wie Sie Ihre Website schützen',
     lead: [
-      'Gestern noch auf Seite 1, heute auf Seite 3 – und niemand hat etwas an der Website geändert. Meistens steckt ein Google-Update dahinter. Hier finden Sie alle Updates des Jahres, woran Sie erkennen, ob Sie betroffen sind, und was wirklich schützt. ',
+      'Gestern noch auf Seite 1, heute auf Seite 3 – und niemand hat etwas an der Website geändert. Meistens steckt ein Google-Update dahinter. Hier finden Sie das für Januar 2027 angekündigte Update, alle Updates des Jahres 2026, woran Sie erkennen, ob Sie betroffen sind, und was wirklich schützt. ',
       { text: 'Ohne Tricks, mit Googles eigenen Empfehlungen.', strong: true },
     ],
   },
   layoutLabel: 'Ratgeber Google-Updates',
   facts: [
-    { label: 'Stand', value: '9. Dezember 2026' },
+    { label: 'Stand', value: '1. Januar 2027' },
     { label: 'Quellen', value: [{ text: 'Google Search Status Dashboard', href: DASHBOARD, external: true }, ', Google Search Central'] },
     { label: 'Lesezeit', value: 'ca. 8 Minuten' },
     { label: 'Autor', value: 'Ambrosius Schmidt' },
@@ -52,7 +52,7 @@ const seite: SubPage = {
           type: 'checks',
           items: [
             'Google ändert seine Suche laufend. Mehrmals im Jahr kommt ein großes „Core Update“, dazu Spam-Updates und viele kleine Änderungen, die nicht angekündigt werden.',
-            '2026 gab es bisher drei Core Updates (März, Mai, November). Ein viertes für Dezember ist angekündigt, hat aber noch nicht begonnen.',
+            '2026 gab es vier Core Updates (März, Mai, November, Dezember). Das nächste hat Google für Januar 2027 angekündigt, am 1. Januar hatte es noch nicht begonnen.',
             'Core Updates bestrafen keine einzelnen Websites. Google bewertet neu, welche Seiten eine Suchanfrage am besten beantworten – wer verliert, wurde meist von anderen überholt.',
             'Schutz bieten keine Tricks, sondern Inhalte aus echter Erfahrung, saubere Technik und Kunden, die Sie auch ohne Google erreichen.',
             'Nach einem Einbruch: Ende des Updates abwarten, eine volle Woche Daten sammeln, dann gezielt prüfen. Schnellschüsse schaden mehr, als sie nützen.',
@@ -111,28 +111,32 @@ const seite: SubPage = {
     },
     {
       id: 'chronik',
-      title: 'Alle Google-Updates 2026 im Überblick',
-      toc: 'Updates 2026',
+      title: 'Alle Google-Updates seit 2026 im Überblick',
+      toc: 'Updates 2026 und 2027',
       content: [
         {
           type: 'p',
-          text: 'Diese Updates hat Google 2026 im Search Status Dashboard veröffentlicht. Die Daten beziehen sich auf Beginn und Ende des Ausrollens (US-Zeit).',
+          text: 'Diese Updates hat Google seit Anfang 2026 im Search Status Dashboard veröffentlicht. Die Daten beziehen sich auf Beginn und Ende des Ausrollens (US-Zeit).',
         },
         {
           type: 'ablauf',
           items: [
-            [{ text: 'Discover-Update Februar 2026:', strong: true }, ' 5. bis 26. Februar – nur Google Discover.'],
+            [{ text: 'Discover-Update Februar 2026:', strong: true }, ' 5. bis 27. Februar – nur Google Discover.'],
             [{ text: 'Spam-Update März 2026:', strong: true }, ' 24. bis 25. März, in weniger als einem Tag ausgerollt.'],
             [{ text: 'Core Update März 2026:', strong: true }, ' 27. März bis 8. April (rund 12 Tage).'],
             [{ text: 'Core Update Mai 2026:', strong: true }, ' 21. Mai bis 2. Juni (knapp 12 Tage).'],
             [{ text: 'Spam-Update Juni 2026:', strong: true }, ' 24. bis 26. Juni.'],
-            [{ text: 'Spam-Update August 2026:', strong: true }, ' 18. bis 20. August.'],
-            [{ text: 'Spam-Update September 2026:', strong: true }, ' 24. September bis Anfang Oktober (knapp 14 Tage).'],
+            [{ text: 'Spam-Update August 2026:', strong: true }, ' 18. bis 21. August.'],
+            [{ text: 'Spam-Update September 2026:', strong: true }, ' 24. September bis 8. Oktober (knapp 14 Tage).'],
             [{ text: 'Core Update November 2026:', strong: true }, ' 10. bis 24. November (knapp 14 Tage).'],
-            [{ text: 'Spam-Update Dezember 2026:', strong: true }, ' seit 8. Dezember.'],
             [
               { text: 'Core Update Dezember 2026:', strong: true },
-              ' am 24. November angekündigt – zum ersten Mal vorab. Google nennt als Schwerpunkte ein besseres Verständnis längerer, komplexer Fragen und bessere personalisierte Ergebnisse. Der Start war am 9. Dezember noch offen.',
+              ' 2. bis 18. Dezember (rund 16 Tage), am 24. November angekündigt – zum ersten Mal vorab. Google nennt als Schwerpunkte ein besseres Verständnis längerer, komplexer Fragen und bessere personalisierte Ergebnisse.',
+            ],
+            [{ text: 'Spam-Update Dezember 2026:', strong: true }, ' 8. bis 9. Dezember, in gut einem Tag ausgerollt.'],
+            [
+              { text: 'Core Update Januar 2027:', strong: true },
+              ' am 16. Dezember angekündigt, Start laut Google im Januar 2027. Schwerpunkt ist, wie Google Inhalte bewertet – auch ihre Aktualität –, vor allem bei längeren, komplexeren Fragen. Am 1. Januar war es noch nicht gestartet.',
             ],
           ],
         },
@@ -317,7 +321,7 @@ const seite: SubPage = {
   faq: [
     {
       q: 'Wie oft gibt es Google Core Updates?',
-      a: 'Google veröffentlicht mehrmals im Jahr ein Core Update. 2025 waren es drei (März, Juni, Dezember), 2026 bisher ebenfalls drei (März, Mai, November); ein viertes für Dezember 2026 ist angekündigt. Dazu kommen Spam-Updates und viele kleine, nicht angekündigte Änderungen.',
+      a: 'Google veröffentlicht mehrmals im Jahr ein Core Update. 2025 waren es drei (März, Juni, Dezember), 2026 vier (März, Mai, November, Dezember); das nächste ist für Januar 2027 angekündigt. Dazu kommen Spam-Updates und viele kleine, nicht angekündigte Änderungen.',
     },
     {
       q: 'Woran erkenne ich, ob gerade ein Google-Update läuft?',
@@ -348,9 +352,9 @@ const seite: SubPage = {
   article: {
     image: '/assets/google-core-update-schutz.webp',
     ogImage: '/assets/og-google-core-update.jpg',
-    ogImageAlt: 'Google Core Update 2026: Was passiert ist und wie Sie Ihre Website schützen – Ratgeber von Alpine Atlantic',
+    ogImageAlt: 'Google Core Update 2027: Was ansteht und wie Sie Ihre Website schützen – Ratgeber von Alpine Atlantic',
     datePublished: '2026-12-09',
-    dateModified: '2026-12-09',
+    dateModified: '2027-01-01',
   },
 };
 

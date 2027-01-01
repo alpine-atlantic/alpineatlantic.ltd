@@ -21,7 +21,8 @@ export const site = {
   analyticsToken: '04396602e05f416b97f172359322cb5d',
   /** Registrierung der LLC – wie im Impressum */
   registration: { state: 'New Mexico', entityId: '0008085271' },
-  year: 2026,
+  /** Jahr in der Fußzeile: Jahr des letzten Builds, nach Neujahr also einmal neu veröffentlichen */
+  year: new Date().getFullYear(),
 
   email: 'info@alpineatlantic.ltd',
   phone: { e164: '+43720309667', display: '+43 720 309667' },

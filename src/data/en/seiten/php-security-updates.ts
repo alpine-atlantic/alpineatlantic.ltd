@@ -3,7 +3,8 @@
  * (English version of /php-sicherheitsupdates). Keywords (DataForSEO, 18.12.2026): “php vulnerability” 49,500 US /
  * 6,600 GB, “php cve” 2,400 US, “php update” 1,600 US, “php security” 1,300 US, “php security update” 480 US,
  * “php 8.2 eol” 210 US, “php supported versions” 140 US. Facts checked on 18.12.2026 against php.net and the 15
- * advisories in github.com/php/php-src/security/advisories (same sources as the German page).
+ * advisories in github.com/php/php-src/security/advisories (same sources as the German page);
+ * end of support for 8.2 and current versions checked again on 01.01.2027.
  */
 import type { SubPage } from '../../types';
 import { checks } from '../checks';
@@ -18,7 +19,7 @@ const seite: SubPage = {
   path: '/en/php-security-updates',
   title: 'PHP Vulnerabilities: December 17, 2026 Update | Alpine Atlantic',
   description:
-    'PHP 8.2.37 to 8.6.1 fix 15 vulnerabilities, five of them critical. Who is affected, what to check now and why PHP 8.2 reaches end of life this year.',
+    'PHP 8.2.37 to 8.6.1 fix 15 vulnerabilities, five of them critical. Who is affected, what to check now and why PHP 8.2 no longer receives updates.',
   waText: 'Hello! I would like to have the PHP security update installed on our server. Can you take care of it?',
   breadcrumb: [{ name: 'Server maintenance', href: '/en/server-maintenance' }],
   breadcrumbName: 'PHP security updates',
@@ -32,7 +33,7 @@ const seite: SubPage = {
   hero: {
     title: 'PHP security updates of December 17, 2026: What to check now',
     lead: [
-      'The PHP project has fixed 15 vulnerabilities in all supported versions and rates five of them as critical. This guide explains when those flaws apply, how to check your server and why PHP 8.2 now has an expiry date. ',
+      'In December, the PHP project fixed 15 vulnerabilities in all versions supported at the time and rates five of them as critical. This guide explains when those flaws apply, how to check your server and what it means that support for PHP 8.2 ended on December 31. ',
       { text: 'Everything taken directly from the PHP project’s own advisories.', strong: true },
     ],
   },
@@ -40,7 +41,7 @@ const seite: SubPage = {
   werkzeug: 'php',
   layoutLabel: 'Guide to PHP security updates',
   facts: [
-    { label: 'Updated', value: 'December 18, 2026' },
+    { label: 'Updated', value: 'January 1, 2027' },
     {
       label: 'Sources',
       value: [
@@ -63,7 +64,7 @@ const seite: SubPage = {
             'PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 were released on December 17, 2026. Each of them fixes the same 15 vulnerabilities.',
             'Five are rated critical, three high and seven moderate. According to PHP, the critical ones only apply with non-default configuration or uncommon setups.',
             'Install the update anyway: it is rarely certain whether one of the conditions applies, and the other ten flaws have far looser requirements.',
-            'PHP 8.2 receives security updates only until December 31, 2026. If you still run 8.2, plan the upgrade now.',
+            'PHP 8.2 has received no security updates since December 31, 2026. If you still run 8.2, upgrade now.',
             'Restart PHP-FPM or Apache after updating – until then, the old version keeps running in memory.',
           ],
         },
@@ -104,7 +105,7 @@ const seite: SubPage = {
         {
           type: 'checks',
           items: [
-            [{ text: 'PHP 8.2 → 8.2.37:', strong: true }, ' security updates until December 31, 2026.'],
+            [{ text: 'PHP 8.2 → 8.2.37:', strong: true }, ' final version, support ended on December 31, 2026.'],
             [{ text: 'PHP 8.3 → 8.3.38:', strong: true }, ' security updates until December 31, 2027.'],
             [{ text: 'PHP 8.4 → 8.4.29:', strong: true }, ' security updates until December 31, 2028.'],
             [{ text: 'PHP 8.5 → 8.5.14:', strong: true }, ' security updates until December 31, 2029.'],
@@ -116,7 +117,7 @@ const seite: SubPage = {
           text: [
             'The dates come from the list of ',
             { text: 'supported versions', href: VERSIONS, external: true },
-            ' on php.net. PHP 8.1 and older are no longer listed – the PHP project does not fix anything in them anymore.',
+            ' on php.net. PHP 8.2 and older are no longer listed – the PHP project does not fix anything in them anymore.',
           ],
         },
       ],
@@ -214,12 +215,12 @@ const seite: SubPage = {
     },
     {
       id: 'php-82',
-      title: 'PHP 8.2: security updates end on December 31',
+      title: 'PHP 8.2: no more security updates since December 31',
       toc: 'End of PHP 8.2',
       content: [
         {
           type: 'p',
-          text: 'According to php.net, support for PHP 8.2 ends on December 31, 2026. A website keeps running after that, but the PHP project will no longer fix new vulnerabilities. Some Linux distributions and vendors ship their own fixes for older versions – whether and for how long depends on the vendor.',
+          text: 'According to php.net, support for PHP 8.2 ended on December 31, 2026. A website keeps running, but the PHP project no longer fixes new vulnerabilities. Some Linux distributions and vendors ship their own fixes for older versions – whether and for how long depends on the vendor.',
         },
         {
           type: 'p',
@@ -296,8 +297,8 @@ const seite: SubPage = {
       a: 'Version 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 is a clear sign. Many Linux distributions keep their own version numbers and only backport the fixes, though. If in doubt, ask your host to confirm in writing that the fixes of December 17, 2026 are installed.',
     },
     {
-      q: 'What happens to PHP 8.2 after December 31, 2026?',
-      a: 'Your website keeps running, but the PHP project no longer releases security updates for 8.2. New vulnerabilities stay open unless your Linux distribution or vendor ships its own fixes. Plan the upgrade now.',
+      q: 'Is PHP 8.2 still supported?',
+      a: 'No, support ended on December 31, 2026. Your website keeps running, but the PHP project no longer releases security updates for 8.2. New vulnerabilities stay open unless your Linux distribution or vendor ships its own fixes. Plan the upgrade now.',
     },
     {
       q: 'Which PHP version should I upgrade to?',
@@ -318,7 +319,7 @@ const seite: SubPage = {
     ogImage: '/assets/og-php-sicherheitsupdates.jpg',
     ogImageAlt: 'PHP security updates of December 17, 2026: What to check now – guide by Alpine Atlantic',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-18',
+    dateModified: '2027-01-01',
   },
 };
 

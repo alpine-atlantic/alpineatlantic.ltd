@@ -5,6 +5,7 @@
  * Fakten geprüft am 18.12.2026 an der Quelle: php.net (Meldung 17.12., Vorankündigung 16.12., ChangeLog-8 für alle
  * fünf Versionen, supported-versions.php) und die 15 Sicherheitsmeldungen in github.com/php/php-src/security/advisories
  * (Einstufung je Meldung, Bedingungen der fünf kritischen im Volltext). Keine Angaben aus Drittberichten übernommen.
+ * Supportende von 8.2 und aktuelle Versionen erneut geprüft am 01.01.2027.
  */
 import type { SubPage } from '../types';
 import { checks } from '../checks';
@@ -19,7 +20,7 @@ const seite: SubPage = {
   path: '/php-sicherheitsupdates',
   title: 'PHP-Sicherheitslücken: Update vom 17.12.2026 | Alpine Atlantic',
   description:
-    'PHP 8.2.37 bis 8.6.1 schließen 15 Lücken, fünf davon kritisch. Wer betroffen ist, was Sie jetzt prüfen und warum PHP 8.2 zum Jahresende ausläuft.',
+    'PHP 8.2.37 bis 8.6.1 schließen 15 Lücken, fünf davon kritisch. Wer betroffen ist, was Sie prüfen und warum PHP 8.2 keine Updates mehr bekommt.',
   waText: 'Hallo! Ich möchte das PHP-Sicherheitsupdate auf unserem Server einspielen lassen. Können Sie das übernehmen?',
   breadcrumb: [{ name: 'Serverwartung', href: '/serverwartung' }],
   breadcrumbName: 'PHP-Sicherheitsupdates',
@@ -33,7 +34,7 @@ const seite: SubPage = {
   hero: {
     title: 'PHP-Sicherheitsupdates vom 17. Dezember 2026: Was Sie jetzt prüfen sollten',
     lead: [
-      'Das PHP-Projekt hat für alle unterstützten Versionen 15 Sicherheitslücken geschlossen, fünf davon stuft es als kritisch ein. Hier steht, unter welchen Bedingungen die Lücken greifen, wie Sie Ihren Server prüfen und warum PHP 8.2 jetzt ein Ablaufdatum hat. ',
+      'Das PHP-Projekt hat im Dezember für alle damals unterstützten Versionen 15 Sicherheitslücken geschlossen, fünf davon stuft es als kritisch ein. Hier steht, unter welchen Bedingungen die Lücken greifen, wie Sie Ihren Server prüfen und was es bedeutet, dass die Unterstützung für PHP 8.2 am 31. Dezember geendet hat. ',
       { text: 'Alle Angaben direkt aus den Meldungen des PHP-Projekts.', strong: true },
     ],
   },
@@ -41,7 +42,7 @@ const seite: SubPage = {
   werkzeug: 'php',
   layoutLabel: 'Ratgeber PHP-Sicherheitsupdates',
   facts: [
-    { label: 'Stand', value: '18. Dezember 2026' },
+    { label: 'Stand', value: '1. Januar 2027' },
     {
       label: 'Quellen',
       value: [
@@ -64,7 +65,7 @@ const seite: SubPage = {
             'Am 17. Dezember 2026 sind PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 und 8.6.1 erschienen. Jede dieser Versionen schließt dieselben 15 Sicherheitslücken.',
             'Fünf Lücken sind als kritisch eingestuft, drei als hoch, sieben als mittel. Die kritischen greifen laut PHP nur bei Einstellungen, die nicht voreingestellt sind, oder bei ungewöhnlichem Aufbau.',
             'Das Update sollte trotzdem auf jeden Server: Ob eine der Bedingungen zutrifft, weiß oft niemand genau, und die übrigen zehn Lücken haben keine so engen Voraussetzungen.',
-            'PHP 8.2 bekommt nur noch bis 31. Dezember 2026 Sicherheitsupdates. Wer 8.2 einsetzt, sollte jetzt den Umstieg planen.',
+            'PHP 8.2 bekommt seit dem 31. Dezember 2026 keine Sicherheitsupdates mehr. Wer 8.2 noch einsetzt, sollte jetzt umsteigen.',
             'Nach dem Einspielen PHP-FPM oder Apache neu starten – vorher läuft im Speicher weiter die alte Version.',
           ],
         },
@@ -105,7 +106,7 @@ const seite: SubPage = {
         {
           type: 'checks',
           items: [
-            [{ text: 'PHP 8.2 → 8.2.37:', strong: true }, ' Sicherheitsupdates bis 31. Dezember 2026.'],
+            [{ text: 'PHP 8.2 → 8.2.37:', strong: true }, ' letzte Version, Unterstützung am 31. Dezember 2026 beendet.'],
             [{ text: 'PHP 8.3 → 8.3.38:', strong: true }, ' Sicherheitsupdates bis 31. Dezember 2027.'],
             [{ text: 'PHP 8.4 → 8.4.29:', strong: true }, ' Sicherheitsupdates bis 31. Dezember 2028.'],
             [{ text: 'PHP 8.5 → 8.5.14:', strong: true }, ' Sicherheitsupdates bis 31. Dezember 2029.'],
@@ -117,7 +118,7 @@ const seite: SubPage = {
           text: [
             'Die Daten stammen aus der Übersicht der ',
             { text: 'unterstützten Versionen', href: VERSIONEN, external: true },
-            ' auf php.net. PHP 8.1 und ältere Versionen stehen dort nicht mehr – sie bekommen vom PHP-Projekt überhaupt keine Korrekturen mehr.',
+            ' auf php.net. PHP 8.2 und ältere Versionen stehen dort nicht mehr – sie bekommen vom PHP-Projekt überhaupt keine Korrekturen mehr.',
           ],
         },
       ],
@@ -215,12 +216,12 @@ const seite: SubPage = {
     },
     {
       id: 'php-82',
-      title: 'PHP 8.2: Sicherheitsupdates nur noch bis Silvester',
+      title: 'PHP 8.2: seit Jahresende keine Sicherheitsupdates mehr',
       toc: 'Ende von PHP 8.2',
       content: [
         {
           type: 'p',
-          text: 'Laut php.net endet die Unterstützung für PHP 8.2 am 31. Dezember 2026. Danach läuft eine Website zwar weiter, neue Lücken werden vom PHP-Projekt aber nicht mehr geschlossen. Manche Linux-Distributionen und Anbieter liefern für ältere Versionen eigene Korrekturen – ob und wie lange, hängt vom jeweiligen Anbieter ab.',
+          text: 'Die Unterstützung für PHP 8.2 endete laut php.net am 31. Dezember 2026. Eine Website läuft damit zwar weiter, neue Lücken schließt das PHP-Projekt aber nicht mehr. Manche Linux-Distributionen und Anbieter liefern für ältere Versionen eigene Korrekturen – ob und wie lange, hängt vom jeweiligen Anbieter ab.',
         },
         {
           type: 'p',
@@ -297,8 +298,8 @@ const seite: SubPage = {
       a: 'Die Versionsnummer 8.2.37, 8.3.38, 8.4.29, 8.5.14 oder 8.6.1 ist ein klares Zeichen. Viele Linux-Distributionen behalten aber ihre eigene Nummer und bauen nur die Korrekturen ein. Lassen Sie sich im Zweifel schriftlich bestätigen, dass die Korrekturen vom 17. Dezember 2026 eingespielt sind.',
     },
     {
-      q: 'Was passiert nach dem 31. Dezember 2026 mit PHP 8.2?',
-      a: 'Die Website läuft weiter, das PHP-Projekt veröffentlicht für 8.2 aber keine Sicherheitsupdates mehr. Neue Lücken bleiben damit offen, sofern nicht Ihre Linux-Distribution oder Ihr Anbieter eigene Korrekturen liefert. Planen Sie den Umstieg deshalb jetzt.',
+      q: 'Wird PHP 8.2 noch unterstützt?',
+      a: 'Nein, die Unterstützung endete am 31. Dezember 2026. Ihre Website läuft weiter, das PHP-Projekt veröffentlicht für 8.2 aber keine Sicherheitsupdates mehr. Neue Lücken bleiben damit offen, sofern nicht Ihre Linux-Distribution oder Ihr Anbieter eigene Korrekturen liefert. Planen Sie den Umstieg deshalb jetzt.',
     },
     {
       q: 'Auf welche PHP-Version soll ich umsteigen?',
@@ -319,7 +320,7 @@ const seite: SubPage = {
     ogImage: '/assets/og-php-sicherheitsupdates.jpg',
     ogImageAlt: 'PHP-Sicherheitsupdates vom 17. Dezember 2026: Was Sie jetzt prüfen sollten – Ratgeber von Alpine Atlantic',
     datePublished: '2026-12-18',
-    dateModified: '2026-12-18',
+    dateModified: '2027-01-01',
   },
 };
 
